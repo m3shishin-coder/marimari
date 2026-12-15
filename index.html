@@ -1011,12 +1011,11 @@ html.ym .ydetail .card>.phw .ph,html.ym .ydetail .card>.dot .ph{max-width:520px}
 .hd .langsel{margin-left:auto;margin-right:8px}
 @media(max-width:899px){.hd .logo{margin-right:auto}.hd .langsel{margin-left:0;margin-right:6px}.langsel .lbtn{padding:0 10px;font-size:13px;gap:5px}.langsel .car{display:none}}
 @media(max-width:360px){.langsel .lab{display:none}}
-.gate .langbar{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;top:110px;z-index:5;display:flex;align-items:center;gap:6px;max-width:calc(100% - 20px);padding:6px 8px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 4px 16px rgba(0,0,0,.25);color:var(--ink)}
+.gate .langbar{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:6px;max-width:calc(100% - 20px);padding:6px 8px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 4px 16px rgba(0,0,0,.25);color:var(--ink)}
 .gate .langbar .gl{width:20px;height:20px;flex:none;margin-left:4px}
 .gate .langbar ul{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin:0;padding:0;list-style:none}
 .gate .langbar button{width:auto;min-height:40px;padding:0 10px;gap:6px;font-size:13px;border-radius:999px}
 .gate .langbar button[aria-pressed=true]{background:var(--red);color:#fff}
-@media(min-width:900px) and (min-aspect-ratio:1/1){.gate .langbar{top:72px}}
 @media(max-width:520px){.gate .langbar{border-radius:20px;padding:4px 6px}.gate .langbar .gl{display:none}.gate .langbar button{padding:0 8px;gap:5px;font-size:12px;min-height:34px}.gate .langbar .flag{width:18px}}
 html[data-lang=zh] *,html[data-lang=ja] *{word-break:normal!important;line-break:strict}
 html[data-lang] .tubs span,html[data-lang] .card b{overflow-wrap:anywhere}
