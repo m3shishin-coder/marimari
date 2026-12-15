@@ -194,7 +194,7 @@ html.gate-open{overflow:hidden}
  <a class="disc l" href="#brand"><b>브랜드<br>소개</b><small>바로가기 <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></small></a>
  <a class="disc r" href="#menu"><b>메뉴/<br>매장안내</b><small>바로가기 <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></small></a>
  <div class="awn" aria-hidden="true"></div>
- <div class="bar"><span class="mark"><span>MARI MARI</span><small>닭강정</small></span><a class="ticket" id="naver" href="https://naver.me/FFqd7lYw" target="_blank" rel="noopener">네이버 입장 쿠폰받기<small>NAVER PLACE</small></a></div>
+ <div class="bar"><label class="langsel g"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg><select aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="zh">中文</option><option value="vi">Tiếng Việt</option><option value="ja">日本語</option></select></label><span class="mark"><span>MARI MARI</span><small>닭강정</small></span><a class="ticket" id="naver" href="https://naver.me/FFqd7lYw" target="_blank" rel="noopener">네이버 입장 쿠폰받기<small>NAVER PLACE</small></a></div>
 </div>
 <noscript><style>.gate{display:none!important}html.gate-open{overflow:auto}</style></noscript>
 <script>
@@ -278,6 +278,7 @@ html.gate-open{overflow:hidden}
   <a class="logo" href="#top" aria-label="마리마리닭강정 처음으로"><img src="img/logo-h.png" width="176" height="120" alt="MARI MARI 닭강정"></a>
   <nav class="pgsw" aria-label="페이지"><a href="#brand" data-go="brand">브랜드 소개</a><a href="#menu" data-go="menu">메뉴/매장안내</a></nav>
   <nav class="nav sub" aria-label="이 페이지 바로가기"><a data-pg="brand" href="#brand">BRAND<span>브랜드</span></a><a data-pg="brand" href="#why">WHY<span>왜 마리마리</span></a><a data-pg="brand" href="#kitchen">KITCHEN<span>주방</span></a><a data-pg="brand" href="#character">CHARACTER<span>캐릭터</span></a><a data-pg="brand" href="#identity">IDENTITY<span>로고·유니폼</span></a><a data-pg="menu" href="#menu">MENU<span>메뉴</span></a><a data-pg="menu" href="#order">ORDER<span>주문 안내</span></a><a data-pg="menu" href="#faq">FAQ<span>자주 묻는 질문</span></a><a data-pg="menu" href="#store">STORE<span>매장</span></a></nav>
+  <label class="langsel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg><select aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="zh">中文</option><option value="vi">Tiếng Việt</option><option value="ja">日本語</option></select></label>
   <a class="btn r" href="tel:041-417-5957">전화 주문</a>
  </div>
  <nav class="pgsw m" aria-label="페이지"><a href="#brand" data-go="brand">브랜드 소개</a><a href="#menu" data-go="menu">메뉴/매장안내</a></nav>
@@ -995,6 +996,26 @@ html.ym .ydetail .card>.phw .ph,html.ym .ydetail .card>.dot .ph{max-width:520px}
 @media(max-width:759px){.ft .fw{width:112px}.ft .mgr{width:120px}.ft .fun{gap:6px}}
 @media(min-width:760px){.ft .fun{grid-template-columns:auto auto auto;grid-template-areas:"vk fw mgr" "bye bye bye"}.ft .vk{grid-area:vk;width:170px}}
 </style>
+<style>
+/* 언어 선택 */
+.langsel{position:relative;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 10px;border-radius:999px;box-shadow:inset 0 0 0 2px var(--line);color:var(--ink);background:#fff;flex:none}
+.langsel svg{width:18px;height:18px;flex:none}
+.langsel select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:600 14px/1 Pretendard,system-ui,sans-serif;color:inherit;padding:10px 2px;cursor:pointer;max-width:96px}
+.langsel select:focus-visible{outline:none}.langsel:focus-within{box-shadow:inset 0 0 0 2px var(--red)}
+.hd .langsel{margin-left:auto;margin-right:8px}
+.gate .langsel.g{position:absolute;right:12px;top:calc(var(--ah,40px) + 12px);z-index:3;background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(0,0,0,.2)}
+@media(max-width:899px){.hd .logo{margin-right:auto}.hd .langsel{margin-left:0}}
+html[data-lang=zh] *,html[data-lang=ja] *{word-break:normal!important;line-break:strict}
+html[data-lang] .tubs span,html[data-lang] .card b{overflow-wrap:anywhere}
+html[data-lang=vi]{--t:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--n:"Segoe UI",Roboto,Arial,sans-serif}
+html[data-lang=vi] body,html[data-lang=vi] .calc *{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html[data-lang=zh]{--t:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+html[data-lang=ja]{--t:"Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo","Noto Sans JP",sans-serif}
+html.ym[data-lang=en] .ydetail .fl::before{content:"Pick a flavor · no extra charge"}
+html.ym[data-lang=zh] .ydetail .fl::before{content:"选择口味 · 换口味不加价"}
+html.ym[data-lang=vi] .ydetail .fl::before{content:"Chọn vị · đổi vị không tính thêm"}
+html.ym[data-lang=ja] .ydetail .fl::before{content:"味を選ぶ · 味の変更は追加料金なし"}
+</style>
 <footer class="ft">
  <div class="w">
   <div class="fun">
@@ -1100,7 +1121,7 @@ html.ym .ydetail .card>.phw .ph,html.ym .ydetail .card>.dot .ph{max-width:520px}
   const pick=c=>{ cards.forEach(x=>{ x.classList.toggle('sel',x===c); x.setAttribute('aria-pressed',x===c?'true':'false'); });
    const k=c.cloneNode(true); k.classList.remove('sel'); k.removeAttribute('role'); k.removeAttribute('tabindex'); k.removeAttribute('aria-pressed'); k.querySelectorAll('img').forEach(i=>i.loading='eager');
    det.innerHTML=''; det.appendChild(k);
-   if((c.dataset.k==='g'||c.querySelector('img[src*="m-combo"]'))&&sizeBox){ const z=document.createElement('div'); z.className='ysize'; z.innerHTML='<h3>양 고르기</h3>'; z.appendChild(sizeBox.querySelector('ol').cloneNode(true)); const n=sizeBox.querySelector('.note'); if(n) z.appendChild(n.cloneNode(true)); det.appendChild(z); } };
+   if((c.dataset.k==='g'||c.querySelector('img[src*="m-combo"]'))&&sizeBox){ const z=document.createElement('div'); z.className='ysize'; z.innerHTML='<h3>양 고르기</h3>'; z.appendChild(sizeBox.querySelector('ol').cloneNode(true)); const n=sizeBox.querySelector('.note'); if(n) z.appendChild(n.cloneNode(true)); det.appendChild(z); } if(window.mmI18nRefresh) mmI18nRefresh(det); };
   cards.forEach(c=>{ c.setAttribute('role','button'); c.setAttribute('tabindex','0'); const b=c.querySelector('b'); if(b) c.setAttribute('aria-label',(b.childNodes[0]||b).textContent.trim()+' 자세히 보기');
    c.addEventListener('click',()=>{ pick(c); if(innerWidth<900) wrap.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); });
    c.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); c.click(); } }); });
@@ -1145,6 +1166,43 @@ html.ym .ydetail .card>.phw .ph,html.ym .ydetail .card>.dot .ph{max-width:520px}
   if(window.IntersectionObserver) new IntersectionObserver(es=>{ const v=es[0].isIntersecting; if(v&&!on){ on=true; requestAnimationFrame(draw); } on=v; }).observe(box);
  }
 }
+</script>
+<script>
+/* 언어 바꾸기: 같은 페이지의 글을 그 자리에서 바꿈 */
+(() => {
+ const SEL='h1,h2,h3,h4,p,li,dt,dd,summary,figcaption,button,a,label,small,b,span,em,q,i,strong,th,td,div.lb';
+ const HAN=/[가-힣]/, MEDIA='img,picture,video,iframe', DYN='.bulbs,.bl', SV='⟦svg⟧';
+ const keys=[], kix=new Map();
+ const keyOf=el=>{ const c=el.cloneNode(true); c.querySelectorAll(DYN).forEach(n=>n.remove()); c.querySelectorAll('svg').forEach(n=>n.replaceWith(SV)); return c.innerHTML.replace(/\s+/g,' ').trim(); };
+ const idOf=k=>{ if(!kix.has(k)){ kix.set(k,keys.length); keys.push(k); } return kix.get(k); };
+ const scan=root=>{ const out=[]; const walk=el=>{ for(const ch of el.children){ if(/^(SCRIPT|STYLE|svg|SVG|NOSCRIPT|TEMPLATE|VIDEO)$/.test(ch.tagName)||ch.classList.contains('langsel')) continue;
+    if(ch.hasAttribute('data-i18n')){ out.push(ch); continue; }
+    if(ch.matches(SEL)&&HAN.test(ch.textContent)&&!ch.querySelector(MEDIA)){ ch.setAttribute('data-i18n',idOf(keyOf(ch))); out.push(ch); }
+    else walk(ch); } }; walk(root); return out; };
+ const ATTRS=['alt','aria-label'];
+ let D={}, cur='ko';
+ const setBlock=el=>{ const k=keys[+el.getAttribute('data-i18n')]; if(k==null) return;
+   const t=cur==='ko'?k:((D[cur]&&D[cur].b[k])||k);
+   const svgs=[...el.querySelectorAll('svg')].map(s=>s.outerHTML), dyn=[...el.querySelectorAll(DYN)];
+   let i=0; el.innerHTML=t.split(SV).reduce((a,p,j)=>a+(j?(svgs[i++]||''):'')+p,''); dyn.forEach(n=>el.appendChild(n));
+   el.querySelectorAll('[data-i18n]').forEach(n=>n.removeAttribute('data-i18n')); };
+ const setAttrs=root=>{ root.querySelectorAll(ATTRS.map(a=>'['+a+']').join(',')).forEach(e=>{ for(const a of ATTRS){ if(!e.hasAttribute(a)) continue;
+   const o=e.getAttribute('data-i18n-'+a)??e.getAttribute(a); if(!HAN.test(o)) continue; e.setAttribute('data-i18n-'+a,o);
+   e.setAttribute(a,cur==='ko'?o:((D[cur]&&D[cur].a[o])||o)); } }); };
+ const apply=(root=document.body)=>{ scan(root).forEach(setBlock); setAttrs(root);
+   document.documentElement.lang=cur==='zh'?'zh-Hans':cur; document.documentElement.dataset.lang=cur;
+   if(D[cur]&&D[cur].title) document.title=D[cur].title; else if(window.__t0) document.title=window.__t0;
+   document.querySelectorAll('.langsel select').forEach(s=>{ s.value=cur; }); };
+ const load=l=>l==='ko'||D[l]?Promise.resolve():fetch('i18n/'+l+'.json').then(r=>r.json()).then(j=>{ D[l]=j; });
+ window.mmLang=l=>load(l).then(()=>{ cur=l; try{ localStorage.setItem('mm-lang',l); }catch(e){} apply(); }).catch(()=>{});
+ window.mmI18nRefresh=root=>apply(root||document.body);
+ window.mmI18nCollect=()=>{ scan(document.body); const at=[]; document.querySelectorAll('[alt],[aria-label]').forEach(e=>{ for(const a of ATTRS){ const v=e.getAttribute(a); if(v&&HAN.test(v)&&!at.includes(v)) at.push(v);} }); return {blocks:keys.slice(),attrs:at}; };
+ window.__t0=document.title;
+ document.querySelectorAll('.langsel select').forEach(s=>s.addEventListener('change',()=>mmLang(s.value)));
+ let saved='ko'; try{ saved=localStorage.getItem('mm-lang')||'ko'; }catch(e){}
+ const q=new URLSearchParams(location.search).get('lang'); if(q) saved=q;
+ if(saved!=='ko') mmLang(saved); else scan(document.body);
+})();
 </script>
 </body>
 </html>
