@@ -79,13 +79,13 @@ a{color:inherit;text-decoration:none}img,svg{display:block}
 
 <style>
 .lb{display:block;font:700 15px/1 var(--n);letter-spacing:.16em;color:var(--red)}
-.blk{position:relative;padding:clamp(108px,16vw,168px) 0}
+.blk{position:relative;padding:clamp(64px,12vw,168px) 0}
 .blk h2{font-size:clamp(34px,9vw,56px);margin-top:12px}
 .stk{position:absolute;top:22px;width:clamp(58px,15vw,84px);height:auto;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(43,26,20,.16))}
 .stk.r{right:var(--pad);rotate:8deg}.stk.l{left:var(--pad);rotate:-8deg}
 @media(min-width:900px){.stk{top:34px}}
 .blk .lead{margin-top:14px;color:var(--sub);font-size:17px;max-width:30em}
-.red{background:var(--red);color:#fff}.red .lb{color:#FFD7D2}.red .lead{color:#FFE3DF}
+.red{background:var(--red);color:#fff}.red .lb{color:#FFD7D2}.red .lead{color:#fff}
 </style>
 <style>
 /* 놀이공원 테마 (안쪽): 섹션 사이 천막, 입장권 모양 라벨, 전구 간판 */
@@ -106,7 +106,7 @@ a{color:inherit;text-decoration:none}img,svg{display:block}
  mask:radial-gradient(circle 14px at 0 58px,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 58px,transparent 98%,#000) right/51% 100% no-repeat}
 .hero .price{position:relative;margin-top:26px;margin-bottom:6px}
 .bl{position:absolute;inset:0;pointer-events:none}
-.bl i{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:#FFE7A0;box-shadow:0 0 6px 2px rgba(255,200,61,.85);animation:bulb 1s steps(1) infinite}
+.bl i{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:#FFE7A0;box-shadow:0 0 6px 2px rgba(255,200,61,.85);animation:bulb 1s steps(1) 3}
 .bl i:nth-child(odd){animation-delay:.5s}
 .ft .bye{position:relative;display:inline-block;margin:0 0 34px 10px;padding:14px 28px;border-radius:999px;background:#fff;color:var(--red);font:400 clamp(22px,5vw,30px)/1 var(--t)}
 @media(prefers-reduced-motion:reduce){.bl i{animation:none}}
@@ -176,12 +176,12 @@ html.gate-open{overflow:hidden}
 .gate .bar{top:34px}
 @media(min-width:900px) and (min-aspect-ratio:1/1){.gate .bar{top:48px}}
 .gate .bulbs{position:absolute;inset:-7px;pointer-events:none}
-.gate .bulbs i{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#FFE7A0;box-shadow:0 0 6px 2px rgba(255,200,61,.85);transform:rotate(var(--a)) translateY(calc(var(--d) / -2 - 7px));animation:bulb 1s steps(1) infinite}
+.gate .bulbs i{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#FFE7A0;box-shadow:0 0 6px 2px rgba(255,200,61,.85);transform:rotate(var(--a)) translateY(calc(var(--d) / -2 - 7px));animation:bulb 1s steps(1) 3}
 .gate .bulbs i:nth-child(odd){animation-delay:.5s}
 @keyframes bulb{50%{background:#8a6a2a;box-shadow:none}}
 .gate .ticket{position:relative;min-height:46px;padding:0 22px;border:0;cursor:pointer;color:#fff;background:var(--yel);color:var(--ink);font:400 16px/1 var(--t);display:flex;align-items:center;gap:10px;
  -webkit-mask:radial-gradient(circle 8px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 8px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat}
-.gate .ticket small{font:700 10px/1 var(--n);letter-spacing:.12em;padding-left:10px;border-left:2px dashed rgba(43,26,20,.45)}
+.gate .ticket small{font:700 12px/1 var(--n);letter-spacing:.12em;padding-left:10px;border-left:2px dashed rgba(43,26,20,.45)}
 .gate .ticket:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .cft{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
 .cft i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:cft 1.4s cubic-bezier(.2,.6,.4,1) forwards}
@@ -194,7 +194,7 @@ html.gate-open{overflow:hidden}
  <a class="disc l" href="#brand"><b>브랜드<br>소개</b><small>바로가기 <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></small></a>
  <a class="disc r" href="#menu"><b>메뉴/<br>매장안내</b><small>바로가기 <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></small></a>
  <div class="awn" aria-hidden="true"></div>
- <div class="langbar" role="group" aria-label="Language"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg><ul><li><button type="button" data-l="ko" lang="ko"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><g transform="translate(15 10)"><circle r="5" fill="#CD2E3A"/><path d="M-5 0a5 5 0 0 0 10 0a2.5 2.5 0 0 0-5 0a2.5 2.5 0 0 1-5 0z" fill="#0047A0" transform="rotate(33.7)"/></g><g fill="#000"><g transform="translate(15 10) rotate(-56.3) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="5" height=".8"/><rect x="-2.5" y="-.4" width="5" height=".8"/><rect x="-2.5" y=".8" width="5" height=".8"/></g><g transform="translate(15 10) rotate(56.3) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="5" height=".8"/><rect x="-2.5" y="-.4" width="2.2" height=".8"/><rect x=".3" y="-.4" width="2.2" height=".8"/><rect x="-2.5" y=".8" width="5" height=".8"/></g><g transform="translate(15 10) rotate(123.7) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="2.2" height=".8"/><rect x=".3" y="-1.6" width="2.2" height=".8"/><rect x="-2.5" y="-.4" width="5" height=".8"/><rect x="-2.5" y=".8" width="2.2" height=".8"/><rect x=".3" y=".8" width="2.2" height=".8"/></g><g transform="translate(15 10) rotate(-123.7) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="2.2" height=".8"/><rect x=".3" y="-1.6" width="2.2" height=".8"/><rect x="-2.5" y="-.4" width="2.2" height=".8"/><rect x=".3" y="-.4" width="2.2" height=".8"/><rect x="-2.5" y=".8" width="2.2" height=".8"/><rect x=".3" y=".8" width="2.2" height=".8"/></g></g></svg><span>한국어</span></button></li><li><button type="button" data-l="en" lang="en"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#B22234"/><rect y="3.077" width="30" height="1.538" fill="#B22234"/><rect y="6.154" width="30" height="1.538" fill="#B22234"/><rect y="9.231" width="30" height="1.538" fill="#B22234"/><rect y="12.308" width="30" height="1.538" fill="#B22234"/><rect y="15.385" width="30" height="1.538" fill="#B22234"/><rect y="18.462" width="30" height="1.538" fill="#B22234"/><rect width="13" height="10.769" fill="#3C3B6E"/><circle cx="1.2" cy="1.1" r=".38" fill="#fff"/><circle cx="3.4" cy="1.1" r=".38" fill="#fff"/><circle cx="5.6" cy="1.1" r=".38" fill="#fff"/><circle cx="7.8" cy="1.1" r=".38" fill="#fff"/><circle cx="10.0" cy="1.1" r=".38" fill="#fff"/><circle cx="12.2" cy="1.1" r=".38" fill="#fff"/><circle cx="2.3" cy="2.3" r=".38" fill="#fff"/><circle cx="4.5" cy="2.3" r=".38" fill="#fff"/><circle cx="6.7" cy="2.3" r=".38" fill="#fff"/><circle cx="8.9" cy="2.3" r=".38" fill="#fff"/><circle cx="11.1" cy="2.3" r=".38" fill="#fff"/><circle cx="1.2" cy="3.5" r=".38" fill="#fff"/><circle cx="3.4" cy="3.5" r=".38" fill="#fff"/><circle cx="5.6" cy="3.5" r=".38" fill="#fff"/><circle cx="7.8" cy="3.5" r=".38" fill="#fff"/><circle cx="10.0" cy="3.5" r=".38" fill="#fff"/><circle cx="12.2" cy="3.5" r=".38" fill="#fff"/><circle cx="2.3" cy="4.7" r=".38" fill="#fff"/><circle cx="4.5" cy="4.7" r=".38" fill="#fff"/><circle cx="6.7" cy="4.7" r=".38" fill="#fff"/><circle cx="8.9" cy="4.7" r=".38" fill="#fff"/><circle cx="11.1" cy="4.7" r=".38" fill="#fff"/><circle cx="1.2" cy="5.9" r=".38" fill="#fff"/><circle cx="3.4" cy="5.9" r=".38" fill="#fff"/><circle cx="5.6" cy="5.9" r=".38" fill="#fff"/><circle cx="7.8" cy="5.9" r=".38" fill="#fff"/><circle cx="10.0" cy="5.9" r=".38" fill="#fff"/><circle cx="12.2" cy="5.9" r=".38" fill="#fff"/><circle cx="2.3" cy="7.1" r=".38" fill="#fff"/><circle cx="4.5" cy="7.1" r=".38" fill="#fff"/><circle cx="6.7" cy="7.1" r=".38" fill="#fff"/><circle cx="8.9" cy="7.1" r=".38" fill="#fff"/><circle cx="11.1" cy="7.1" r=".38" fill="#fff"/><circle cx="1.2" cy="8.3" r=".38" fill="#fff"/><circle cx="3.4" cy="8.3" r=".38" fill="#fff"/><circle cx="5.6" cy="8.3" r=".38" fill="#fff"/><circle cx="7.8" cy="8.3" r=".38" fill="#fff"/><circle cx="10.0" cy="8.3" r=".38" fill="#fff"/><circle cx="12.2" cy="8.3" r=".38" fill="#fff"/><circle cx="2.3" cy="9.5" r=".38" fill="#fff"/><circle cx="4.5" cy="9.5" r=".38" fill="#fff"/><circle cx="6.7" cy="9.5" r=".38" fill="#fff"/><circle cx="8.9" cy="9.5" r=".38" fill="#fff"/><circle cx="11.1" cy="9.5" r=".38" fill="#fff"/><circle cx="1.2" cy="10.7" r=".38" fill="#fff"/><circle cx="3.4" cy="10.7" r=".38" fill="#fff"/><circle cx="5.6" cy="10.7" r=".38" fill="#fff"/><circle cx="7.8" cy="10.7" r=".38" fill="#fff"/><circle cx="10.0" cy="10.7" r=".38" fill="#fff"/><circle cx="12.2" cy="10.7" r=".38" fill="#fff"/></svg><span>English</span></button></li><li><button type="button" data-l="zh" lang="zh-Hans"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#EE1C25"/><path d="M5.00 2.00 L5.67 4.07 L7.85 4.07 L6.09 5.35 L6.76 7.43 L5.00 6.15 L3.24 7.43 L3.91 5.35 L2.15 4.07 L4.33 4.07Z" fill="#FFFF00"/><path d="M10.39 1.08 L10.33 1.80 L11.00 2.09 L10.29 2.25 L10.22 2.97 L9.85 2.35 L9.14 2.52 L9.62 1.97 L9.25 1.34 L9.91 1.63Z" fill="#FFFF00"/><path d="M12.71 3.29 L12.38 3.94 L12.89 4.45 L12.17 4.34 L11.84 4.99 L11.73 4.27 L11.01 4.16 L11.66 3.83 L11.55 3.11 L12.06 3.62Z" fill="#FFFF00"/><path d="M12.94 6.66 L12.37 7.11 L12.62 7.79 L12.01 7.38 L11.44 7.83 L11.64 7.13 L11.04 6.72 L11.76 6.70 L11.97 6.00 L12.21 6.68Z" fill="#FFFF00"/><path d="M10.34 8.06 L10.32 8.79 L11.00 9.03 L10.30 9.24 L10.28 9.96 L9.87 9.36 L9.17 9.56 L9.62 8.99 L9.21 8.38 L9.89 8.63Z" fill="#FFFF00"/></svg><span>中文</span></button></li><li><button type="button" data-l="vi" lang="vi"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#DA251D"/><path d="M15.00 4.60 L16.35 8.75 L20.71 8.75 L17.18 11.31 L18.53 15.45 L15.00 12.89 L11.47 15.45 L12.82 11.31 L9.29 8.75 L13.65 8.75Z" fill="#FFFF00"/></svg><span>Tiếng Việt</span></button></li><li><button type="button" data-l="ja" lang="ja"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#BC002D"/></svg><span>日本語</span></button></li></ul></div>
+ <div class="langbar" role="group" aria-label="Language"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg><ul><li><button type="button" data-l="ko" data-s="한" lang="ko"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><g transform="translate(15 10)"><circle r="5" fill="#CD2E3A"/><path d="M-5 0a5 5 0 0 0 10 0a2.5 2.5 0 0 0-5 0a2.5 2.5 0 0 1-5 0z" fill="#0047A0" transform="rotate(33.7)"/></g><g fill="#000"><g transform="translate(15 10) rotate(-56.3) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="5" height=".8"/><rect x="-2.5" y="-.4" width="5" height=".8"/><rect x="-2.5" y=".8" width="5" height=".8"/></g><g transform="translate(15 10) rotate(56.3) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="5" height=".8"/><rect x="-2.5" y="-.4" width="2.2" height=".8"/><rect x=".3" y="-.4" width="2.2" height=".8"/><rect x="-2.5" y=".8" width="5" height=".8"/></g><g transform="translate(15 10) rotate(123.7) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="2.2" height=".8"/><rect x=".3" y="-1.6" width="2.2" height=".8"/><rect x="-2.5" y="-.4" width="5" height=".8"/><rect x="-2.5" y=".8" width="2.2" height=".8"/><rect x=".3" y=".8" width="2.2" height=".8"/></g><g transform="translate(15 10) rotate(-123.7) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="2.2" height=".8"/><rect x=".3" y="-1.6" width="2.2" height=".8"/><rect x="-2.5" y="-.4" width="2.2" height=".8"/><rect x=".3" y="-.4" width="2.2" height=".8"/><rect x="-2.5" y=".8" width="2.2" height=".8"/><rect x=".3" y=".8" width="2.2" height=".8"/></g></g></svg><span>한국어</span></button></li><li><button type="button" data-l="en" data-s="EN" lang="en"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#B22234"/><rect y="3.077" width="30" height="1.538" fill="#B22234"/><rect y="6.154" width="30" height="1.538" fill="#B22234"/><rect y="9.231" width="30" height="1.538" fill="#B22234"/><rect y="12.308" width="30" height="1.538" fill="#B22234"/><rect y="15.385" width="30" height="1.538" fill="#B22234"/><rect y="18.462" width="30" height="1.538" fill="#B22234"/><rect width="13" height="10.769" fill="#3C3B6E"/><circle cx="1.2" cy="1.1" r=".38" fill="#fff"/><circle cx="3.4" cy="1.1" r=".38" fill="#fff"/><circle cx="5.6" cy="1.1" r=".38" fill="#fff"/><circle cx="7.8" cy="1.1" r=".38" fill="#fff"/><circle cx="10.0" cy="1.1" r=".38" fill="#fff"/><circle cx="12.2" cy="1.1" r=".38" fill="#fff"/><circle cx="2.3" cy="2.3" r=".38" fill="#fff"/><circle cx="4.5" cy="2.3" r=".38" fill="#fff"/><circle cx="6.7" cy="2.3" r=".38" fill="#fff"/><circle cx="8.9" cy="2.3" r=".38" fill="#fff"/><circle cx="11.1" cy="2.3" r=".38" fill="#fff"/><circle cx="1.2" cy="3.5" r=".38" fill="#fff"/><circle cx="3.4" cy="3.5" r=".38" fill="#fff"/><circle cx="5.6" cy="3.5" r=".38" fill="#fff"/><circle cx="7.8" cy="3.5" r=".38" fill="#fff"/><circle cx="10.0" cy="3.5" r=".38" fill="#fff"/><circle cx="12.2" cy="3.5" r=".38" fill="#fff"/><circle cx="2.3" cy="4.7" r=".38" fill="#fff"/><circle cx="4.5" cy="4.7" r=".38" fill="#fff"/><circle cx="6.7" cy="4.7" r=".38" fill="#fff"/><circle cx="8.9" cy="4.7" r=".38" fill="#fff"/><circle cx="11.1" cy="4.7" r=".38" fill="#fff"/><circle cx="1.2" cy="5.9" r=".38" fill="#fff"/><circle cx="3.4" cy="5.9" r=".38" fill="#fff"/><circle cx="5.6" cy="5.9" r=".38" fill="#fff"/><circle cx="7.8" cy="5.9" r=".38" fill="#fff"/><circle cx="10.0" cy="5.9" r=".38" fill="#fff"/><circle cx="12.2" cy="5.9" r=".38" fill="#fff"/><circle cx="2.3" cy="7.1" r=".38" fill="#fff"/><circle cx="4.5" cy="7.1" r=".38" fill="#fff"/><circle cx="6.7" cy="7.1" r=".38" fill="#fff"/><circle cx="8.9" cy="7.1" r=".38" fill="#fff"/><circle cx="11.1" cy="7.1" r=".38" fill="#fff"/><circle cx="1.2" cy="8.3" r=".38" fill="#fff"/><circle cx="3.4" cy="8.3" r=".38" fill="#fff"/><circle cx="5.6" cy="8.3" r=".38" fill="#fff"/><circle cx="7.8" cy="8.3" r=".38" fill="#fff"/><circle cx="10.0" cy="8.3" r=".38" fill="#fff"/><circle cx="12.2" cy="8.3" r=".38" fill="#fff"/><circle cx="2.3" cy="9.5" r=".38" fill="#fff"/><circle cx="4.5" cy="9.5" r=".38" fill="#fff"/><circle cx="6.7" cy="9.5" r=".38" fill="#fff"/><circle cx="8.9" cy="9.5" r=".38" fill="#fff"/><circle cx="11.1" cy="9.5" r=".38" fill="#fff"/><circle cx="1.2" cy="10.7" r=".38" fill="#fff"/><circle cx="3.4" cy="10.7" r=".38" fill="#fff"/><circle cx="5.6" cy="10.7" r=".38" fill="#fff"/><circle cx="7.8" cy="10.7" r=".38" fill="#fff"/><circle cx="10.0" cy="10.7" r=".38" fill="#fff"/><circle cx="12.2" cy="10.7" r=".38" fill="#fff"/></svg><span>English</span></button></li><li><button type="button" data-l="zh" data-s="中" lang="zh-Hans"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#EE1C25"/><path d="M5.00 2.00 L5.67 4.07 L7.85 4.07 L6.09 5.35 L6.76 7.43 L5.00 6.15 L3.24 7.43 L3.91 5.35 L2.15 4.07 L4.33 4.07Z" fill="#FFFF00"/><path d="M10.39 1.08 L10.33 1.80 L11.00 2.09 L10.29 2.25 L10.22 2.97 L9.85 2.35 L9.14 2.52 L9.62 1.97 L9.25 1.34 L9.91 1.63Z" fill="#FFFF00"/><path d="M12.71 3.29 L12.38 3.94 L12.89 4.45 L12.17 4.34 L11.84 4.99 L11.73 4.27 L11.01 4.16 L11.66 3.83 L11.55 3.11 L12.06 3.62Z" fill="#FFFF00"/><path d="M12.94 6.66 L12.37 7.11 L12.62 7.79 L12.01 7.38 L11.44 7.83 L11.64 7.13 L11.04 6.72 L11.76 6.70 L11.97 6.00 L12.21 6.68Z" fill="#FFFF00"/><path d="M10.34 8.06 L10.32 8.79 L11.00 9.03 L10.30 9.24 L10.28 9.96 L9.87 9.36 L9.17 9.56 L9.62 8.99 L9.21 8.38 L9.89 8.63Z" fill="#FFFF00"/></svg><span>中文</span></button></li><li><button type="button" data-l="vi" data-s="VI" lang="vi"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#DA251D"/><path d="M15.00 4.60 L16.35 8.75 L20.71 8.75 L17.18 11.31 L18.53 15.45 L15.00 12.89 L11.47 15.45 L12.82 11.31 L9.29 8.75 L13.65 8.75Z" fill="#FFFF00"/></svg><span>Tiếng Việt</span></button></li><li><button type="button" data-l="th" data-s="TH" lang="th"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#A51931"/><rect y="3.33" width="30" height="13.34" fill="#F4F5F8"/><rect y="6.67" width="30" height="6.66" fill="#2D2A4A"/></svg><span>ไทย</span></button></li><li><button type="button" data-l="uz" data-s="UZ" lang="uz"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#1EB53A"/><rect width="30" height="13.6" fill="#CE1126"/><rect width="30" height="13.1" fill="#fff"/><rect width="30" height="6.9" fill="#CE1126"/><rect width="30" height="6.4" fill="#0099B5"/><circle cx="4.6" cy="3.2" r="2.1" fill="#fff"/><circle cx="5.4" cy="3.2" r="1.8" fill="#0099B5"/><circle cx="8.3" cy="4.6" r=".45" fill="#fff"/><circle cx="9.7" cy="4.6" r=".45" fill="#fff"/><circle cx="11.1" cy="4.6" r=".45" fill="#fff"/><circle cx="9.7" cy="3.2" r=".45" fill="#fff"/><circle cx="11.1" cy="3.2" r=".45" fill="#fff"/><circle cx="11.1" cy="1.8" r=".45" fill="#fff"/></svg><span>Oʻzbekcha</span></button></li><li><button type="button" data-l="fil" data-s="PH" lang="fil"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="10" fill="#0038A8"/><rect y="10" width="30" height="10" fill="#CE1126"/><path d="M0 0L17.32 10L0 20Z" fill="#fff"/><circle cx="5.8" cy="10" r="2.1" fill="#FCD116"/><circle cx="1.7" cy="2.7" r=".75" fill="#FCD116"/><circle cx="1.7" cy="17.3" r=".75" fill="#FCD116"/><circle cx="14.2" cy="10" r=".75" fill="#FCD116"/></svg><span>Filipino</span></button></li></ul></div>
  <div class="bar"><span class="mark"><span>MARI MARI</span><small>닭강정</small></span><a class="ticket" id="naver" href="https://naver.me/FFqd7lYw" target="_blank" rel="noopener">네이버 입장 쿠폰받기<small>NAVER PLACE</small></a></div>
 </div>
 <noscript><style>.gate{display:none!important}html.gate-open{overflow:auto}</style></noscript>
@@ -279,7 +279,7 @@ html.gate-open{overflow:hidden}
   <a class="logo" href="#top" aria-label="마리마리닭강정 처음으로"><img src="img/logo-h.png" width="176" height="120" alt="MARI MARI 닭강정"></a>
   <nav class="pgsw" aria-label="페이지"><a href="#brand" data-go="brand">브랜드 소개</a><a href="#menu" data-go="menu">메뉴/매장안내</a></nav>
   <nav class="nav sub" aria-label="이 페이지 바로가기"><a data-pg="brand" href="#brand">BRAND<span>브랜드</span></a><a data-pg="brand" href="#why">WHY<span>왜 마리마리</span></a><a data-pg="brand" href="#kitchen">KITCHEN<span>주방</span></a><a data-pg="brand" href="#character">CHARACTER<span>캐릭터</span></a><a data-pg="brand" href="#identity">IDENTITY<span>로고·유니폼</span></a><a data-pg="menu" href="#menu">MENU<span>메뉴</span></a><a data-pg="menu" href="#order">ORDER<span>주문 안내</span></a><a data-pg="menu" href="#faq">FAQ<span>자주 묻는 질문</span></a><a data-pg="menu" href="#store">STORE<span>매장</span></a></nav>
-  <div class="langsel"><button type="button" class="lbtn" aria-haspopup="true" aria-expanded="false"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="lab">언어선택</span><span class="cur"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><g transform="translate(15 10)"><circle r="5" fill="#CD2E3A"/><path d="M-5 0a5 5 0 0 0 10 0a2.5 2.5 0 0 0-5 0a2.5 2.5 0 0 1-5 0z" fill="#0047A0" transform="rotate(33.7)"/></g><g fill="#000"><g transform="translate(15 10) rotate(-56.3) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="5" height=".8"/><rect x="-2.5" y="-.4" width="5" height=".8"/><rect x="-2.5" y=".8" width="5" height=".8"/></g><g transform="translate(15 10) rotate(56.3) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="5" height=".8"/><rect x="-2.5" y="-.4" width="2.2" height=".8"/><rect x=".3" y="-.4" width="2.2" height=".8"/><rect x="-2.5" y=".8" width="5" height=".8"/></g><g transform="translate(15 10) rotate(123.7) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="2.2" height=".8"/><rect x=".3" y="-1.6" width="2.2" height=".8"/><rect x="-2.5" y="-.4" width="5" height=".8"/><rect x="-2.5" y=".8" width="2.2" height=".8"/><rect x=".3" y=".8" width="2.2" height=".8"/></g><g transform="translate(15 10) rotate(-123.7) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="2.2" height=".8"/><rect x=".3" y="-1.6" width="2.2" height=".8"/><rect x="-2.5" y="-.4" width="2.2" height=".8"/><rect x=".3" y="-.4" width="2.2" height=".8"/><rect x="-2.5" y=".8" width="2.2" height=".8"/><rect x=".3" y=".8" width="2.2" height=".8"/></g></g></svg></span><svg class="car" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul class="lmenu" hidden><li><button type="button" data-l="ko" lang="ko"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><g transform="translate(15 10)"><circle r="5" fill="#CD2E3A"/><path d="M-5 0a5 5 0 0 0 10 0a2.5 2.5 0 0 0-5 0a2.5 2.5 0 0 1-5 0z" fill="#0047A0" transform="rotate(33.7)"/></g><g fill="#000"><g transform="translate(15 10) rotate(-56.3) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="5" height=".8"/><rect x="-2.5" y="-.4" width="5" height=".8"/><rect x="-2.5" y=".8" width="5" height=".8"/></g><g transform="translate(15 10) rotate(56.3) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="5" height=".8"/><rect x="-2.5" y="-.4" width="2.2" height=".8"/><rect x=".3" y="-.4" width="2.2" height=".8"/><rect x="-2.5" y=".8" width="5" height=".8"/></g><g transform="translate(15 10) rotate(123.7) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="2.2" height=".8"/><rect x=".3" y="-1.6" width="2.2" height=".8"/><rect x="-2.5" y="-.4" width="5" height=".8"/><rect x="-2.5" y=".8" width="2.2" height=".8"/><rect x=".3" y=".8" width="2.2" height=".8"/></g><g transform="translate(15 10) rotate(-123.7) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="2.2" height=".8"/><rect x=".3" y="-1.6" width="2.2" height=".8"/><rect x="-2.5" y="-.4" width="2.2" height=".8"/><rect x=".3" y="-.4" width="2.2" height=".8"/><rect x="-2.5" y=".8" width="2.2" height=".8"/><rect x=".3" y=".8" width="2.2" height=".8"/></g></g></svg><span>한국어</span></button></li><li><button type="button" data-l="en" lang="en"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#B22234"/><rect y="3.077" width="30" height="1.538" fill="#B22234"/><rect y="6.154" width="30" height="1.538" fill="#B22234"/><rect y="9.231" width="30" height="1.538" fill="#B22234"/><rect y="12.308" width="30" height="1.538" fill="#B22234"/><rect y="15.385" width="30" height="1.538" fill="#B22234"/><rect y="18.462" width="30" height="1.538" fill="#B22234"/><rect width="13" height="10.769" fill="#3C3B6E"/><circle cx="1.2" cy="1.1" r=".38" fill="#fff"/><circle cx="3.4" cy="1.1" r=".38" fill="#fff"/><circle cx="5.6" cy="1.1" r=".38" fill="#fff"/><circle cx="7.8" cy="1.1" r=".38" fill="#fff"/><circle cx="10.0" cy="1.1" r=".38" fill="#fff"/><circle cx="12.2" cy="1.1" r=".38" fill="#fff"/><circle cx="2.3" cy="2.3" r=".38" fill="#fff"/><circle cx="4.5" cy="2.3" r=".38" fill="#fff"/><circle cx="6.7" cy="2.3" r=".38" fill="#fff"/><circle cx="8.9" cy="2.3" r=".38" fill="#fff"/><circle cx="11.1" cy="2.3" r=".38" fill="#fff"/><circle cx="1.2" cy="3.5" r=".38" fill="#fff"/><circle cx="3.4" cy="3.5" r=".38" fill="#fff"/><circle cx="5.6" cy="3.5" r=".38" fill="#fff"/><circle cx="7.8" cy="3.5" r=".38" fill="#fff"/><circle cx="10.0" cy="3.5" r=".38" fill="#fff"/><circle cx="12.2" cy="3.5" r=".38" fill="#fff"/><circle cx="2.3" cy="4.7" r=".38" fill="#fff"/><circle cx="4.5" cy="4.7" r=".38" fill="#fff"/><circle cx="6.7" cy="4.7" r=".38" fill="#fff"/><circle cx="8.9" cy="4.7" r=".38" fill="#fff"/><circle cx="11.1" cy="4.7" r=".38" fill="#fff"/><circle cx="1.2" cy="5.9" r=".38" fill="#fff"/><circle cx="3.4" cy="5.9" r=".38" fill="#fff"/><circle cx="5.6" cy="5.9" r=".38" fill="#fff"/><circle cx="7.8" cy="5.9" r=".38" fill="#fff"/><circle cx="10.0" cy="5.9" r=".38" fill="#fff"/><circle cx="12.2" cy="5.9" r=".38" fill="#fff"/><circle cx="2.3" cy="7.1" r=".38" fill="#fff"/><circle cx="4.5" cy="7.1" r=".38" fill="#fff"/><circle cx="6.7" cy="7.1" r=".38" fill="#fff"/><circle cx="8.9" cy="7.1" r=".38" fill="#fff"/><circle cx="11.1" cy="7.1" r=".38" fill="#fff"/><circle cx="1.2" cy="8.3" r=".38" fill="#fff"/><circle cx="3.4" cy="8.3" r=".38" fill="#fff"/><circle cx="5.6" cy="8.3" r=".38" fill="#fff"/><circle cx="7.8" cy="8.3" r=".38" fill="#fff"/><circle cx="10.0" cy="8.3" r=".38" fill="#fff"/><circle cx="12.2" cy="8.3" r=".38" fill="#fff"/><circle cx="2.3" cy="9.5" r=".38" fill="#fff"/><circle cx="4.5" cy="9.5" r=".38" fill="#fff"/><circle cx="6.7" cy="9.5" r=".38" fill="#fff"/><circle cx="8.9" cy="9.5" r=".38" fill="#fff"/><circle cx="11.1" cy="9.5" r=".38" fill="#fff"/><circle cx="1.2" cy="10.7" r=".38" fill="#fff"/><circle cx="3.4" cy="10.7" r=".38" fill="#fff"/><circle cx="5.6" cy="10.7" r=".38" fill="#fff"/><circle cx="7.8" cy="10.7" r=".38" fill="#fff"/><circle cx="10.0" cy="10.7" r=".38" fill="#fff"/><circle cx="12.2" cy="10.7" r=".38" fill="#fff"/></svg><span>English</span></button></li><li><button type="button" data-l="zh" lang="zh-Hans"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#EE1C25"/><path d="M5.00 2.00 L5.67 4.07 L7.85 4.07 L6.09 5.35 L6.76 7.43 L5.00 6.15 L3.24 7.43 L3.91 5.35 L2.15 4.07 L4.33 4.07Z" fill="#FFFF00"/><path d="M10.39 1.08 L10.33 1.80 L11.00 2.09 L10.29 2.25 L10.22 2.97 L9.85 2.35 L9.14 2.52 L9.62 1.97 L9.25 1.34 L9.91 1.63Z" fill="#FFFF00"/><path d="M12.71 3.29 L12.38 3.94 L12.89 4.45 L12.17 4.34 L11.84 4.99 L11.73 4.27 L11.01 4.16 L11.66 3.83 L11.55 3.11 L12.06 3.62Z" fill="#FFFF00"/><path d="M12.94 6.66 L12.37 7.11 L12.62 7.79 L12.01 7.38 L11.44 7.83 L11.64 7.13 L11.04 6.72 L11.76 6.70 L11.97 6.00 L12.21 6.68Z" fill="#FFFF00"/><path d="M10.34 8.06 L10.32 8.79 L11.00 9.03 L10.30 9.24 L10.28 9.96 L9.87 9.36 L9.17 9.56 L9.62 8.99 L9.21 8.38 L9.89 8.63Z" fill="#FFFF00"/></svg><span>中文</span></button></li><li><button type="button" data-l="vi" lang="vi"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#DA251D"/><path d="M15.00 4.60 L16.35 8.75 L20.71 8.75 L17.18 11.31 L18.53 15.45 L15.00 12.89 L11.47 15.45 L12.82 11.31 L9.29 8.75 L13.65 8.75Z" fill="#FFFF00"/></svg><span>Tiếng Việt</span></button></li><li><button type="button" data-l="ja" lang="ja"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#BC002D"/></svg><span>日本語</span></button></li></ul></div>
+  <div class="langsel"><button type="button" class="lbtn" aria-haspopup="true" aria-expanded="false"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="lab">언어선택</span><span class="cur"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><g transform="translate(15 10)"><circle r="5" fill="#CD2E3A"/><path d="M-5 0a5 5 0 0 0 10 0a2.5 2.5 0 0 0-5 0a2.5 2.5 0 0 1-5 0z" fill="#0047A0" transform="rotate(33.7)"/></g><g fill="#000"><g transform="translate(15 10) rotate(-56.3) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="5" height=".8"/><rect x="-2.5" y="-.4" width="5" height=".8"/><rect x="-2.5" y=".8" width="5" height=".8"/></g><g transform="translate(15 10) rotate(56.3) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="5" height=".8"/><rect x="-2.5" y="-.4" width="2.2" height=".8"/><rect x=".3" y="-.4" width="2.2" height=".8"/><rect x="-2.5" y=".8" width="5" height=".8"/></g><g transform="translate(15 10) rotate(123.7) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="2.2" height=".8"/><rect x=".3" y="-1.6" width="2.2" height=".8"/><rect x="-2.5" y="-.4" width="5" height=".8"/><rect x="-2.5" y=".8" width="2.2" height=".8"/><rect x=".3" y=".8" width="2.2" height=".8"/></g><g transform="translate(15 10) rotate(-123.7) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="2.2" height=".8"/><rect x=".3" y="-1.6" width="2.2" height=".8"/><rect x="-2.5" y="-.4" width="2.2" height=".8"/><rect x=".3" y="-.4" width="2.2" height=".8"/><rect x="-2.5" y=".8" width="2.2" height=".8"/><rect x=".3" y=".8" width="2.2" height=".8"/></g></g></svg></span><svg class="car" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul class="lmenu" hidden><li><button type="button" data-l="ko" data-s="한" lang="ko"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><g transform="translate(15 10)"><circle r="5" fill="#CD2E3A"/><path d="M-5 0a5 5 0 0 0 10 0a2.5 2.5 0 0 0-5 0a2.5 2.5 0 0 1-5 0z" fill="#0047A0" transform="rotate(33.7)"/></g><g fill="#000"><g transform="translate(15 10) rotate(-56.3) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="5" height=".8"/><rect x="-2.5" y="-.4" width="5" height=".8"/><rect x="-2.5" y=".8" width="5" height=".8"/></g><g transform="translate(15 10) rotate(56.3) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="5" height=".8"/><rect x="-2.5" y="-.4" width="2.2" height=".8"/><rect x=".3" y="-.4" width="2.2" height=".8"/><rect x="-2.5" y=".8" width="5" height=".8"/></g><g transform="translate(15 10) rotate(123.7) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="2.2" height=".8"/><rect x=".3" y="-1.6" width="2.2" height=".8"/><rect x="-2.5" y="-.4" width="5" height=".8"/><rect x="-2.5" y=".8" width="2.2" height=".8"/><rect x=".3" y=".8" width="2.2" height=".8"/></g><g transform="translate(15 10) rotate(-123.7) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="2.2" height=".8"/><rect x=".3" y="-1.6" width="2.2" height=".8"/><rect x="-2.5" y="-.4" width="2.2" height=".8"/><rect x=".3" y="-.4" width="2.2" height=".8"/><rect x="-2.5" y=".8" width="2.2" height=".8"/><rect x=".3" y=".8" width="2.2" height=".8"/></g></g></svg><span>한국어</span></button></li><li><button type="button" data-l="en" data-s="EN" lang="en"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#B22234"/><rect y="3.077" width="30" height="1.538" fill="#B22234"/><rect y="6.154" width="30" height="1.538" fill="#B22234"/><rect y="9.231" width="30" height="1.538" fill="#B22234"/><rect y="12.308" width="30" height="1.538" fill="#B22234"/><rect y="15.385" width="30" height="1.538" fill="#B22234"/><rect y="18.462" width="30" height="1.538" fill="#B22234"/><rect width="13" height="10.769" fill="#3C3B6E"/><circle cx="1.2" cy="1.1" r=".38" fill="#fff"/><circle cx="3.4" cy="1.1" r=".38" fill="#fff"/><circle cx="5.6" cy="1.1" r=".38" fill="#fff"/><circle cx="7.8" cy="1.1" r=".38" fill="#fff"/><circle cx="10.0" cy="1.1" r=".38" fill="#fff"/><circle cx="12.2" cy="1.1" r=".38" fill="#fff"/><circle cx="2.3" cy="2.3" r=".38" fill="#fff"/><circle cx="4.5" cy="2.3" r=".38" fill="#fff"/><circle cx="6.7" cy="2.3" r=".38" fill="#fff"/><circle cx="8.9" cy="2.3" r=".38" fill="#fff"/><circle cx="11.1" cy="2.3" r=".38" fill="#fff"/><circle cx="1.2" cy="3.5" r=".38" fill="#fff"/><circle cx="3.4" cy="3.5" r=".38" fill="#fff"/><circle cx="5.6" cy="3.5" r=".38" fill="#fff"/><circle cx="7.8" cy="3.5" r=".38" fill="#fff"/><circle cx="10.0" cy="3.5" r=".38" fill="#fff"/><circle cx="12.2" cy="3.5" r=".38" fill="#fff"/><circle cx="2.3" cy="4.7" r=".38" fill="#fff"/><circle cx="4.5" cy="4.7" r=".38" fill="#fff"/><circle cx="6.7" cy="4.7" r=".38" fill="#fff"/><circle cx="8.9" cy="4.7" r=".38" fill="#fff"/><circle cx="11.1" cy="4.7" r=".38" fill="#fff"/><circle cx="1.2" cy="5.9" r=".38" fill="#fff"/><circle cx="3.4" cy="5.9" r=".38" fill="#fff"/><circle cx="5.6" cy="5.9" r=".38" fill="#fff"/><circle cx="7.8" cy="5.9" r=".38" fill="#fff"/><circle cx="10.0" cy="5.9" r=".38" fill="#fff"/><circle cx="12.2" cy="5.9" r=".38" fill="#fff"/><circle cx="2.3" cy="7.1" r=".38" fill="#fff"/><circle cx="4.5" cy="7.1" r=".38" fill="#fff"/><circle cx="6.7" cy="7.1" r=".38" fill="#fff"/><circle cx="8.9" cy="7.1" r=".38" fill="#fff"/><circle cx="11.1" cy="7.1" r=".38" fill="#fff"/><circle cx="1.2" cy="8.3" r=".38" fill="#fff"/><circle cx="3.4" cy="8.3" r=".38" fill="#fff"/><circle cx="5.6" cy="8.3" r=".38" fill="#fff"/><circle cx="7.8" cy="8.3" r=".38" fill="#fff"/><circle cx="10.0" cy="8.3" r=".38" fill="#fff"/><circle cx="12.2" cy="8.3" r=".38" fill="#fff"/><circle cx="2.3" cy="9.5" r=".38" fill="#fff"/><circle cx="4.5" cy="9.5" r=".38" fill="#fff"/><circle cx="6.7" cy="9.5" r=".38" fill="#fff"/><circle cx="8.9" cy="9.5" r=".38" fill="#fff"/><circle cx="11.1" cy="9.5" r=".38" fill="#fff"/><circle cx="1.2" cy="10.7" r=".38" fill="#fff"/><circle cx="3.4" cy="10.7" r=".38" fill="#fff"/><circle cx="5.6" cy="10.7" r=".38" fill="#fff"/><circle cx="7.8" cy="10.7" r=".38" fill="#fff"/><circle cx="10.0" cy="10.7" r=".38" fill="#fff"/><circle cx="12.2" cy="10.7" r=".38" fill="#fff"/></svg><span>English</span></button></li><li><button type="button" data-l="zh" data-s="中" lang="zh-Hans"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#EE1C25"/><path d="M5.00 2.00 L5.67 4.07 L7.85 4.07 L6.09 5.35 L6.76 7.43 L5.00 6.15 L3.24 7.43 L3.91 5.35 L2.15 4.07 L4.33 4.07Z" fill="#FFFF00"/><path d="M10.39 1.08 L10.33 1.80 L11.00 2.09 L10.29 2.25 L10.22 2.97 L9.85 2.35 L9.14 2.52 L9.62 1.97 L9.25 1.34 L9.91 1.63Z" fill="#FFFF00"/><path d="M12.71 3.29 L12.38 3.94 L12.89 4.45 L12.17 4.34 L11.84 4.99 L11.73 4.27 L11.01 4.16 L11.66 3.83 L11.55 3.11 L12.06 3.62Z" fill="#FFFF00"/><path d="M12.94 6.66 L12.37 7.11 L12.62 7.79 L12.01 7.38 L11.44 7.83 L11.64 7.13 L11.04 6.72 L11.76 6.70 L11.97 6.00 L12.21 6.68Z" fill="#FFFF00"/><path d="M10.34 8.06 L10.32 8.79 L11.00 9.03 L10.30 9.24 L10.28 9.96 L9.87 9.36 L9.17 9.56 L9.62 8.99 L9.21 8.38 L9.89 8.63Z" fill="#FFFF00"/></svg><span>中文</span></button></li><li><button type="button" data-l="vi" data-s="VI" lang="vi"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#DA251D"/><path d="M15.00 4.60 L16.35 8.75 L20.71 8.75 L17.18 11.31 L18.53 15.45 L15.00 12.89 L11.47 15.45 L12.82 11.31 L9.29 8.75 L13.65 8.75Z" fill="#FFFF00"/></svg><span>Tiếng Việt</span></button></li><li><button type="button" data-l="th" data-s="TH" lang="th"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#A51931"/><rect y="3.33" width="30" height="13.34" fill="#F4F5F8"/><rect y="6.67" width="30" height="6.66" fill="#2D2A4A"/></svg><span>ไทย</span></button></li><li><button type="button" data-l="uz" data-s="UZ" lang="uz"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#1EB53A"/><rect width="30" height="13.6" fill="#CE1126"/><rect width="30" height="13.1" fill="#fff"/><rect width="30" height="6.9" fill="#CE1126"/><rect width="30" height="6.4" fill="#0099B5"/><circle cx="4.6" cy="3.2" r="2.1" fill="#fff"/><circle cx="5.4" cy="3.2" r="1.8" fill="#0099B5"/><circle cx="8.3" cy="4.6" r=".45" fill="#fff"/><circle cx="9.7" cy="4.6" r=".45" fill="#fff"/><circle cx="11.1" cy="4.6" r=".45" fill="#fff"/><circle cx="9.7" cy="3.2" r=".45" fill="#fff"/><circle cx="11.1" cy="3.2" r=".45" fill="#fff"/><circle cx="11.1" cy="1.8" r=".45" fill="#fff"/></svg><span>Oʻzbekcha</span></button></li><li><button type="button" data-l="fil" data-s="PH" lang="fil"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="10" fill="#0038A8"/><rect y="10" width="30" height="10" fill="#CE1126"/><path d="M0 0L17.32 10L0 20Z" fill="#fff"/><circle cx="5.8" cy="10" r="2.1" fill="#FCD116"/><circle cx="1.7" cy="2.7" r=".75" fill="#FCD116"/><circle cx="1.7" cy="17.3" r=".75" fill="#FCD116"/><circle cx="14.2" cy="10" r=".75" fill="#FCD116"/></svg><span>Filipino</span></button></li></ul></div>
   <a class="btn r" href="tel:041-417-5957">전화 주문</a>
  </div>
  <nav class="pgsw m" aria-label="페이지"><a href="#brand" data-go="brand">브랜드 소개</a><a href="#menu" data-go="menu">메뉴/매장안내</a></nav>
@@ -294,7 +294,7 @@ html.gate-open{overflow:hidden}
 .hero .art video{width:100%;height:100%;object-fit:cover;display:block}
 .hero .price{display:inline-flex;align-items:baseline;gap:8px;margin-top:18px;padding:10px 20px;border-radius:999px;background:var(--red);color:#fff;font:400 16px/1 var(--t)}
 .hero .price b{font:700 24px/1 var(--n)}
-.hero .lb{margin-top:20px}
+.hero h1{margin-top:20px}
 .hero .mc{display:block;width:clamp(128px,36vw,190px);height:auto;margin:0 auto 6px;overflow:visible;animation:bob 3.2s ease-in-out infinite alternate}
 .hero .mc .fl{transform-box:fill-box;transform-origin:50% 100%;animation:fire 2.4s ease-in-out infinite alternate}
 .hero .mc .ey{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5s infinite}
@@ -320,7 +320,6 @@ html.gate-open{overflow:hidden}
   <div class="txt">
    <img class="mc" src="img/mari.png" width="355" height="431" alt="빨간 불꽃 방패 앞에 선 흰 닭, 마리마리 캐릭터" fetchpriority="high">
    <p class="price">후라이드 한마리 500g <b>9,900</b>원</p>
-   <span class="lb">MARI MARI 닭강정</span>
    <h1>아빠가 딸을 위해<br>만든 <em>닭강정</em></h1>
    <p class="sub"><b>100% 통닭다리살</b> 순살,<br>주문 즉시 버무려 <b>10분 픽업</b></p>
    <div class="acts"><a class="btn r" href="tel:041-417-5957">전화 주문하기</a><a class="btn o" href="#menu">메뉴 보기</a></div>
@@ -339,10 +338,9 @@ html.gate-open{overflow:hidden}
 </style>
 <section class="blk brand" id="brand">
  <div class="w">
-  <div><span class="lb">BRAND STORY</span><h2>딸이 너무 좋아해서<br>만들었어요</h2></div>
+  <div><h2>딸이 너무 좋아해서<br>만들었어요</h2></div>
   <div class="posters">
    <figure><img src="img/poster-daughter.jpg" width="900" height="1272" alt="마리마리 포스터: 닭강정을 너무 좋아하는 딸을 위해 아빠가 만들었습니다. 우리 딸이 맛있게 먹는다고 생각하고 만듭니다." loading="lazy"></figure>
-   <figure><img src="img/poster-10min.jpg" width="900" height="1272" alt="마리마리 포스터: 가장 맛있어지는 시간 10분. 마리마리닭강정은 양념을 미리 버무리지 않습니다. 주문이 들어오면 튀기고, 양념을 버무립니다." loading="lazy"></figure>
   </div>
  </div>
 </section>
@@ -359,10 +357,8 @@ html.gate-open{overflow:hidden}
 @media(min-width:900px){.why .list{grid-template-columns:repeat(5,minmax(0,1fr))}.why li:last-child{grid-column:auto}}
 </style>
 <section class="blk why" id="why">
- <img class="stk l park" src="img/balloons.svg" width="140" height="160" alt="" loading="lazy">
  <div class="w">
-  <span class="lb">WHY MARI MARI</span>
-  <h2>마리마리가<br>지키는 다섯 가지</h2>
+  <div class="hd2"><h2>마리마리가<br>지키는 다섯 가지</h2><img class="pk" src="img/balloons.svg" width="140" height="160" alt="" loading="lazy"></div>
   <ul class="list">
    <li><span class="k">다리살<br>100%</span><h3>100% 통닭다리살 순살</h3><p>닭다리살만 통으로 씁니다. 뼈 없는 순살이라 먹기 편합니다.</p></li>
    <li><span class="k">매장<br>직접</span><h3>매장에서 직접 손질·염지</h3><p>닭은 매장에서 직접 손질하고, 튀기기 전에 5시간 동안 물염지를 합니다.</p></li>
@@ -396,18 +392,18 @@ html.gate-open{overflow:hidden}
 .card .ph{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:18px}
 .card.big .dot{overflow:hidden;height:auto;border-radius:22px;background:#fff}.card.big .dot .phw,.card.big .dot .ph{border-radius:0}
 .card.big .p{color:#fff;font-size:clamp(48px,14vw,72px)}.card.big .p span{font-size:22px}
-.card.big b{font-size:clamp(28px,7.4vw,40px)}.card.big small{color:#FFE3DF;font-size:15px}
+.card.big b{font-size:clamp(28px,7.4vw,40px)}.card.big small{color:#fff;font-size:15px}
 .card.big .bd{background:#fff;color:var(--red)}
 .card.wide{grid-column:1/-1}
 .card q{display:block;font:400 16px/1.5 var(--t);quotes:"“" "”"}
 .card .pr{justify-self:start;padding:5px 12px;border-radius:999px;background:var(--red);color:#fff;font-size:14px;font-weight:700}
-.card[hidden]{display:none}
+.card[hidden],html.ym .train .card[hidden]{display:none!important}
 .size,.dip{margin-top:44px;border-top:3px solid var(--red);padding-top:28px}
 .size h3,.dip h3{font-size:clamp(26px,7vw,36px);color:var(--red)}
 .size ol{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .size li{display:grid;justify-items:center;gap:4px;padding:16px 6px;border-radius:24px;box-shadow:inset 0 0 0 2.5px var(--red);text-align:center}
 .size li b{font:400 19px/1.2 var(--t)}.size li span{font:700 15px/1 var(--n);color:var(--sub)}.size li em{font:700 18px/1.1 var(--n);color:var(--red);font-style:normal}
-.size li.hot{background:var(--red);color:#fff}.size li.hot span{color:#FFD7D2}.size li.hot em{color:#fff}
+.size li.hot{background:var(--red);color:#fff}.size li.hot span{color:#fff}.size li.hot em{color:#fff}
 .size .note{margin-top:12px;color:var(--sub);font-size:14px}
 .dip ul{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .dip li{padding:8px 16px;border-radius:999px;background:var(--red);color:#fff;font:400 17px/1.3 var(--t)}
@@ -432,19 +428,11 @@ html.gate-open{overflow:hidden}
 @media(min-width:900px){.kit .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 </style>
 <section class="blk kit flags" id="kitchen">
- <img class="stk r park" src="img/tent.svg" width="140" height="160" alt="" loading="lazy">
  <div class="w">
-  <span class="lb">KITCHEN</span>
-  <h2>마리마리<br>주방 공개</h2>
+  <div class="hd2"><h2>마리마리<br>주방 공개</h2><img class="pk" src="img/tent.svg" width="140" height="160" alt="" loading="lazy"></div>
   <p class="lead">우리 딸이 좋아하는 닭강정, 이렇게 만듭니다. (48초)</p>
   <div class="cols">
    <video src="v/kitchen2.mp4" poster="v/kitchen2.jpg" controls playsinline preload="none" aria-label="마리마리 주방에서 닭다리살 손질, 염지, 반죽, 튀김, 소스 버무림까지 닭강정을 만드는 과정 영상"></video>
-   <ol>
-    <li>매장에서 직접 닭 손질과 염지</li>
-    <li>반죽 입혀 바삭하게</li>
-    <li>주문 들어오면 소스에 버무리기</li>
-    <li>사이드 메뉴도 직접</li>
-   </ol>
   </div>
  </div>
 </section>
@@ -459,7 +447,6 @@ html.gate-open{overflow:hidden}
 </style>
 <section class="blk chars" id="character">
  <div class="w">
-  <span class="lb">CHARACTER</span>
   <h2>불꽃이 타오르는<br>열정적인 닭</h2>
   <p class="lead">흰 닭에 빨간 볏과 불꽃, 이마의 빨간 점. 마리마리닭강정 캐릭터입니다.</p>
   <div class="row">
@@ -479,12 +466,12 @@ html.gate-open{overflow:hidden}
 .ident .g.sq img{aspect-ratio:1;object-fit:contain}
 .ident .g figcaption{margin-top:8px;text-align:center;font:400 16px/1.3 var(--t);color:var(--ink)}
 .ident .g .wide{grid-column:1/-1}
+.ident .g.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:900px){.ident .g{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.ident .g.four{grid-template-columns:repeat(4,minmax(0,1fr))}.ident .g .wide{grid-column:auto}}
 </style>
 <div class="check" aria-hidden="true"></div>
 <section class="blk ident" id="identity">
  <div class="w">
-  <span class="lb">BRAND IDENTITY</span>
   <h2>마리마리<br>로고와 유니폼</h2>
   <h3 class="gt">로고</h3>
   <div class="g sq">
@@ -500,11 +487,9 @@ html.gate-open{overflow:hidden}
    <figure><img src="img/id-plush.jpg" width="800" height="800" alt="마리마리 닭 캐릭터 인형" loading="lazy"><figcaption>마리 인형</figcaption></figure>
   </div>
   <h3 class="gt">유니폼</h3>
-  <div class="g four">
+  <div class="g two">
    <figure><img src="img/id-uniform.jpg" width="900" height="1125" alt="마리마리 빨간 티셔츠와 모자를 입은 모습, 앞과 뒤" loading="lazy"><figcaption>티셔츠·모자</figcaption></figure>
    <figure><img src="img/id-uniform2.jpg" width="900" height="1125" alt="흰 티셔츠와 빨간 티셔츠 등판의 마리마리 캐릭터, 주방에서" loading="lazy"><figcaption>주방 유니폼</figcaption></figure>
-   <figure><img src="img/id-cap.jpg" width="900" height="1125" alt="마리마리 5패널 캠프캡 디자인" loading="lazy"><figcaption>모자 디자인</figcaption></figure>
-   <figure><img src="img/id-tee.jpg" width="900" height="1125" alt="마리마리 반팔 티셔츠 디자인" loading="lazy"><figcaption>티셔츠 디자인</figcaption></figure>
   </div>
  </div>
 </section>
@@ -514,7 +499,6 @@ html.gate-open{overflow:hidden}
 <figure class="banner"><picture><source media="(max-width:700px)" srcset="img/banner-menu-s.jpg"><img src="img/banner-menu.jpg" width="1600" height="893" alt="빨강·노랑 바탕 위에 양념, 후라이드, 양파슈프림, 치즈톡톡 프링클, 고추마요, 슈프림 닭강정 접시를 펼쳐 놓은 모습" loading="lazy"></picture></figure>
 <section class="blk menu flags" id="menu">
  <div class="w">
-  <span class="lb">MENU</span>
   <h2>골라 드세요</h2>
   <div class="tabs" role="group" aria-label="메뉴 종류">
    <button type="button" data-f="all" aria-pressed="true">전체</button>
@@ -594,7 +578,7 @@ html.gate-open{overflow:hidden}
 .steps{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
 .steps li{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.13);border-radius:999px;padding:12px 22px 12px 12px}
 .steps li::before{counter-increment:s;content:counter(s);flex:none;width:50px;height:50px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font:700 24px var(--n)}
-.steps b{font:400 21px/1.2 var(--t)}.steps span{display:block;font-size:14px;opacity:.9}
+.steps b{font:400 21px/1.2 var(--t)}.steps span{display:block;font-size:14px}
 .group{background:#fff;color:var(--ink);border-radius:32px;padding:26px 22px;display:grid;gap:14px;scroll-margin-top:90px}
 .red .group .lb{font-size:13px;color:var(--red)}
 .group h3{font-size:clamp(34px,9vw,40px);line-height:1.1;color:var(--red)}
@@ -612,7 +596,6 @@ html.gate-open{overflow:hidden}
 <div class="check" aria-hidden="true"></div>
 <section class="blk red order" id="order">
  <div class="w">
-  <span class="lb">ORDER</span>
   <h2>전화 한 통이면<br>10분 뒤 픽업</h2>
   <p class="lead">전화로 주문하시면 그때 버무려 드립니다.</p>
   <div class="cols">
@@ -622,7 +605,6 @@ html.gate-open{overflow:hidden}
     <li><div><b>10분 픽업</b><span>매장에서 바로 받아 가세요</span></div></li>
    </ol>
    <div class="group" id="group">
-    <span class="lb">GROUP ORDER</span>
     <h3>단체 주문</h3>
     <img class="rider" src="img/group-rider.jpg" width="700" height="608" alt="빨간 스쿠터에 마리마리 배달통을 싣고 달리는 마리 캐릭터" loading="lazy">
     <dl><dt>최대</dt><dd><b>500</b>개까지</dd><dt>배달</dt><dd><b>50</b>개부터 배달해 드립니다</dd></dl>
@@ -663,10 +645,8 @@ html.gate-open{overflow:hidden}
 @media(min-width:900px){.faq .list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
 </style>
 <section class="blk faq" id="faq">
- <img class="stk l park" src="img/wheel.svg" width="140" height="160" alt="" loading="lazy">
  <div class="w">
-  <span class="lb">FAQ</span>
-  <h2>자주 묻는 질문</h2>
+  <div class="hd2"><h2>자주 묻는 질문</h2><img class="pk" src="img/wheel.svg" width="140" height="160" alt="" loading="lazy"></div>
   <div class="list"><details><summary>뼈 있는 닭강정도 있나요?</summary><div class="ans"><p>아니요. 100% 통닭다리살 순살만 씁니다.</p></div></details><details><summary>미리 만들어 둔 걸 주나요?</summary><div class="ans"><p>미리 양념을 버무려 놓지 않습니다. 주문이 들어오면 그때 버무립니다.</p></div></details><details><summary>얼마나 기다리면 되나요?</summary><div class="ans"><p>전화로 주문하시면 10분 뒤 픽업할 수 있습니다.</p></div></details><details><summary>배달도 되나요?</summary><div class="ans"><p>배달의민족에서 배달 주문을 받습니다. 배달 가격은 수수료와 배달비 때문에 매장 가격과 다릅니다. 단체 주문은 50개부터 매장에서 직접 배달해 드립니다.</p></div></details><details><summary>맛을 두 가지 고를 수 있나요?</summary><div class="ans"><p>한마리반(750g)과 두마리(1kg)는 2가지 맛을 고를 수 있습니다. 맛을 바꾸면 추가금이 있습니다.</p></div></details><details><summary>치킨무와 음료는요?</summary><div class="ans"><p>치킨무와 음료는 별도입니다.</p></div></details><details><summary>단체 주문은 몇 개까지 되나요?</summary><div class="ans"><p>최대 500개까지 됩니다. 041-417-5957로 전화 주세요.</p></div></details><details><summary>주차는 어디에 하나요?</summary><div class="ans"><p>하나로마트 맞은편 불당파크푸르지오2단지 상가주차장을 이용해 주세요.</p></div></details></div>
  </div>
 </section>
@@ -674,7 +654,6 @@ html.gate-open{overflow:hidden}
 
 <section class="blk store" id="store">
  <div class="w">
-  <span class="lb">STORE</span>
   <h2>천안 불당동에<br>있어요</h2>
   <div class="box">
    <img class="mini" src="img/char.jpg" width="100" height="100" alt="">
@@ -701,8 +680,8 @@ html.gate-open{overflow:hidden}
 .ft{background:var(--red);color:#fff;padding:56px 0 40px;font-size:14px}
 .ft .flogo{display:block;width:240px;margin:0 0 20px -12px}.ft .flogo img{width:100%;height:auto}
 .ft dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0}
-.ft dt{color:#FFD7D2}.ft dd{margin:0}
-.ft .c{margin-top:22px;color:#FFD7D2;font-size:13px}
+.ft dt{color:#fff}.ft dd{margin:0}
+.ft .c{margin-top:22px;color:#fff;font-size:13px}
 @media(min-width:900px){.ft{padding-bottom:56px}}
 </style>
 <div class="check" aria-hidden="true"></div>
@@ -737,7 +716,7 @@ html.gate-open{overflow:hidden}
  background:radial-gradient(circle 4.5px at 13px 13px,#FFC83D 92%,transparent),radial-gradient(circle 4.5px at calc(100% - 13px) 13px,#FFC83D 92%,transparent),
   radial-gradient(circle 13px at 13px 13px,#2B1A14 92%,transparent),radial-gradient(circle 13px at calc(100% - 13px) 13px,#2B1A14 92%,transparent)}
 .train .card::before{content:"";position:absolute;left:-25px;bottom:14px;width:26px;height:6px;border-radius:3px;background:#2B1A14}
-.train .card[hidden]{display:none}
+.train .card[hidden],html.ym .train .card[hidden]{display:none!important}
 .train .card .bd{top:28px}
 .menu .tn{display:none}
 .card:hover,.card:active{transform:translateY(-4px)}
@@ -774,7 +753,7 @@ html.gate-open{overflow:hidden}
 @media(min-width:900px){.kit li{font-size:22px;padding:14px 24px 14px 14px}.kit li::before{width:46px;height:46px;font-size:20px}.kit li+li::after{left:36px}}
 </style>
 <style>.menu .grid.train.auto{scroll-snap-type:none}.train .cl{pointer-events:auto}</style>
-<style>.train .card .ds{display:block;font-size:13px;line-height:1.45;color:var(--sub);margin-top:-2px}.train .card.big .ds{color:#FFE3DF;font-size:14px}</style>
+<style>.train .card .ds{display:block;font-size:13px;line-height:1.45;color:var(--sub);margin-top:-2px}.train .card.big .ds{color:#fff;font-size:14px}</style>
 <style>
 /* 메뉴: 꼬불꼬불 둥근 선로를 도는 기차 */
 .loopon .menu .rail,.loopon .menu .tn{display:none}
@@ -802,7 +781,7 @@ html.gate-open{overflow:hidden}
 .loop .station .card::before,.loop .station .card::after{display:none}
 .loop .station .card .ph{aspect-ratio:16/10}
 .loop .station .card .ds{display:block;font-size:14px;line-height:1.5;color:var(--sub);margin-top:4px}
-.loop .station .card.big .ds{color:#FFE3DF}
+.loop .station .card.big .ds{color:#fff}
 .loop .station .card.big .p{font-size:40px}
 .loop .station .card .bd{display:none}
 .loop .station .card .sk{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
@@ -1016,17 +995,22 @@ html.ym .ydetail .card>.phw .ph,html.ym .ydetail .card>.dot .ph{max-width:520px}
 .gate .langbar ul{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin:0;padding:0;list-style:none}
 .gate .langbar button{width:auto;min-height:40px;padding:0 10px;gap:6px;font-size:13px;border-radius:999px}
 .gate .langbar button[aria-pressed=true]{background:var(--red);color:#fff}
-@media(max-width:520px){.gate .langbar{border-radius:20px;padding:4px 6px}.gate .langbar .gl{display:none}.gate .langbar button{padding:0 8px;gap:5px;font-size:12px;min-height:34px}.gate .langbar .flag{width:18px}}
-html[data-lang=zh] *,html[data-lang=ja] *{word-break:normal!important;line-break:strict}
+@media(max-width:520px){.gate .langbar{border-radius:20px;padding:4px 6px}.gate .langbar ul{flex-wrap:nowrap;gap:2px}.gate .langbar button{white-space:nowrap;padding:0 7px;gap:4px}.gate .langbar button span{display:none}.gate .langbar button::after{content:attr(data-s);font-weight:700}.gate .langbar .gl{display:none}.gate .langbar button{padding:0 8px;gap:5px;font-size:12px;min-height:34px}.gate .langbar .flag{width:18px}}
+html[data-lang=zh] *,html[data-lang=th] *{word-break:normal!important;line-break:strict}
 html[data-lang] .tubs span,html[data-lang] .card b{overflow-wrap:anywhere}
 html[data-lang=vi]{--t:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--n:"Segoe UI",Roboto,Arial,sans-serif}
 html[data-lang=vi] body,html[data-lang=vi] .calc *{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html[data-lang=th]{--t:"Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif;--n:"Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif}
+html[data-lang=th] body,html[data-lang=th] .calc *{font-family:"Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif}
+html[data-lang=uz]{--t:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--n:"Segoe UI",Roboto,Arial,sans-serif}
+html[data-lang=uz] body,html[data-lang=uz] .calc *{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 html[data-lang=zh]{--t:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
-html[data-lang=ja]{--t:"Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo","Noto Sans JP",sans-serif}
 html.ym[data-lang=en] .ydetail .fl::before{content:"Pick a flavor · no extra charge"}
 html.ym[data-lang=zh] .ydetail .fl::before{content:"选择口味 · 换口味不加价"}
 html.ym[data-lang=vi] .ydetail .fl::before{content:"Chọn vị · đổi vị không tính thêm"}
-html.ym[data-lang=ja] .ydetail .fl::before{content:"味を選ぶ · 味の変更は追加料金なし"}
+html.ym[data-lang=th] .ydetail .fl::before{content:"เลือกรสชาติ · เปลี่ยนรสไม่คิดเพิ่ม"}
+html.ym[data-lang=uz] .ydetail .fl::before{content:"Taʼmni tanlang · almashtirish bepul"}
+html.ym[data-lang=fil] .ydetail .fl::before{content:"Pumili ng flavor · walang dagdag sa pagpalit"}
 </style>
 <footer class="ft">
  <div class="w">
@@ -1093,6 +1077,7 @@ html.ym[data-lang=ja] .ydetail .fl::before{content:"味を選ぶ · 味の変更
   for(const x of bs) x.setAttribute('aria-pressed',x===b?'true':'false');
   const f=b.dataset.f; for(const c of cs){ c.hidden=!(f==='all'||c.dataset.k===f); c.classList.add('in','dn'); }
  });
+ { const g0=bs.find(x=>x.dataset.f==='g'); if(g0) g0.click(); }
  /* 전구 간판: 둥근 알약 모양 둘레에 전구를 일정 간격으로 */
  const bulbs=(el,o,gap)=>{ const box=document.createElement('span'); box.className='bl'; box.setAttribute('aria-hidden','true'); el.appendChild(box);
   const draw=()=>{ box.textContent=''; const W=el.offsetWidth,H=el.offsetHeight,r=H/2,R=r+o,L=Math.max(0,W-2*r),P=2*L+2*Math.PI*R,n=Math.max(8,Math.round(P/gap));
@@ -1204,7 +1189,7 @@ html.ym[data-lang=ja] .ydetail .fl::before{content:"味を選ぶ · 味の変更
  const apply=(root=document.body)=>{ scan(root).forEach(setBlock); setAttrs(root);
    document.documentElement.lang=cur==='zh'?'zh-Hans':cur; document.documentElement.dataset.lang=cur;
    if(D[cur]&&D[cur].title) document.title=D[cur].title; else if(window.__t0) document.title=window.__t0;
-   const LAB={ko:'언어선택',en:'Language',zh:'语言',vi:'Ngôn ngữ',ja:'言語'};
+   const LAB={ko:'언어선택',en:'Language',zh:'语言',vi:'Ngôn ngữ',th:'ภาษา',uz:'Til',fil:'Wika'};
    document.querySelectorAll('.langsel .lab').forEach(e=>{ e.textContent=LAB[cur]; });
    document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===cur?'true':'false'));
    const f=document.querySelector('.lmenu [data-l="'+cur+'"] .flag'); document.querySelectorAll('.langsel .cur').forEach(c=>{ if(f) c.innerHTML=f.outerHTML; }); };
@@ -1218,9 +1203,27 @@ html.ym[data-lang=ja] .ydetail .fl::before{content:"味を選ぶ · 味の変更
  if(btn){ btn.addEventListener('click',e=>{ e.stopPropagation(); openM(menu.hidden); }); document.addEventListener('click',e=>{ if(!e.target.closest('.langsel')) openM(false); }); document.addEventListener('keydown',e=>{ if(e.key==='Escape') openM(false); }); }
  document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{ openM(false); mmLang(b.dataset.l); }));
  let saved='ko'; try{ localStorage.removeItem('mm-lang'); saved=sessionStorage.getItem('mm-lang')||'ko'; }catch(e){}
- const q=new URLSearchParams(location.search).get('lang'); if(q) saved=q;
+ const q=new URLSearchParams(location.search).get('lang'); if(q) saved=q; if(!['ko','en','zh','vi','th','uz','fil'].includes(saved)) saved='ko';
  if(saved!=='ko') mmLang(saved); else { scan(document.body); apply(); }
 })();
 </script>
+<style>
+/* 제목 옆 놀이공원 그림: 제목과 나란히 정렬 */
+.hd2{display:flex;align-items:center;justify-content:flex-start;gap:clamp(14px,4vw,28px)}
+.hd2 h2{margin:0}
+.hd2 .pk{flex:none;width:clamp(64px,17vw,100px);height:auto}
+/* 약속 풍선: 진짜 풍선처럼 살짝 흔들림 */
+@keyframes mm-sway{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-5px) rotate(2.5deg)}}
+.why .k{position:relative;transform-origin:50% 130%;animation:mm-sway 4.2s ease-in-out infinite}
+.why li:nth-child(2) .k{animation-duration:4.8s;animation-delay:-1.2s}
+.why li:nth-child(3) .k{animation-duration:3.9s;animation-delay:-2.1s}
+.why li:nth-child(4) .k{animation-duration:4.5s;animation-delay:-.6s}
+.why li:nth-child(5) .k{animation-duration:5s;animation-delay:-3s}
+@media (prefers-reduced-motion:reduce){.why .k{animation:none}}
+/* 맨 아래 놀이기구: 작게, 한 줄로 */
+.ft .fun{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-areas:"vk fw mgr" "bye bye bye"!important;align-items:end!important;justify-items:center!important;gap:12px 10px!important;width:100%;max-width:400px;margin:0 auto 22px!important}
+.ft .vk,.ft .fw,.ft .mgr{width:100%!important;max-width:104px}
+.ft .fun .bye{grid-area:bye!important;grid-column:1/-1!important;justify-self:center!important;white-space:nowrap;margin-top:8px!important}
+</style>
 </body>
 </html>
