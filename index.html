@@ -1209,7 +1209,7 @@ html.ym[data-lang=ja] .ydetail .fl::before{content:"味を選ぶ · 味の変更
    document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===cur?'true':'false'));
    const f=document.querySelector('.lmenu [data-l="'+cur+'"] .flag'); document.querySelectorAll('.langsel .cur').forEach(c=>{ if(f) c.innerHTML=f.outerHTML; }); };
  const load=l=>l==='ko'||D[l]?Promise.resolve():fetch('i18n/'+l+'.json').then(r=>r.json()).then(j=>{ D[l]=j; });
- window.mmLang=l=>load(l).then(()=>{ cur=l; try{ localStorage.setItem('mm-lang',l); }catch(e){} apply(); }).catch(()=>{});
+ window.mmLang=l=>load(l).then(()=>{ cur=l; try{ sessionStorage.setItem('mm-lang',l); }catch(e){} apply(); }).catch(()=>{});
  window.mmI18nRefresh=root=>apply(root||document.body);
  window.mmI18nCollect=()=>{ scan(document.body); const at=[]; document.querySelectorAll('[alt],[aria-label]').forEach(e=>{ for(const a of ATTRS){ const v=e.getAttribute(a); if(v&&HAN.test(v)&&!at.includes(v)) at.push(v);} }); return {blocks:keys.slice(),attrs:at}; };
  window.__t0=document.title;
@@ -1217,7 +1217,7 @@ html.ym[data-lang=ja] .ydetail .fl::before{content:"味を選ぶ · 味の変更
  const openM=o=>{ if(!btn) return; menu.hidden=!o; btn.setAttribute('aria-expanded',o?'true':'false'); };
  if(btn){ btn.addEventListener('click',e=>{ e.stopPropagation(); openM(menu.hidden); }); document.addEventListener('click',e=>{ if(!e.target.closest('.langsel')) openM(false); }); document.addEventListener('keydown',e=>{ if(e.key==='Escape') openM(false); }); }
  document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{ openM(false); mmLang(b.dataset.l); }));
- let saved='ko'; try{ saved=localStorage.getItem('mm-lang')||'ko'; }catch(e){}
+ let saved='ko'; try{ localStorage.removeItem('mm-lang'); saved=sessionStorage.getItem('mm-lang')||'ko'; }catch(e){}
  const q=new URLSearchParams(location.search).get('lang'); if(q) saved=q;
  if(saved!=='ko') mmLang(saved); else { scan(document.body); apply(); }
 })();
