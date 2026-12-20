@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마리마리닭강정 | 아빠가 딸을 위해 만든 닭강정</title>
-<meta name="claude:search" content="마리마리닭강정 공식 홈페이지. 흰 바탕에 빨간색 하나로 강하게 밀고, 흰 닭 캐릭터를 주인공으로 세운 귀엽고 경쾌한 닭강정 가게 웹사이트입니다. 브랜드 이야기와 100% 통닭다리살 순살 닭강정 메뉴와 가격, 전화 주문과 10분 픽업, 단체 주문, 천안 불당본점 위치와 영업시간을 보여 줍니다.">
-<meta name="description" content="아빠가 딸을 위해 만든 닭강정. 100% 통닭다리살 순살, 주문 즉시 버무려 10분 픽업. 후라이드 한마리 500g 9,900원. 천안 불당본점 041-417-5957.">
+<meta name="claude:search" content="마리마리닭강정 공식 홈페이지. 흰 바탕에 빨간색 하나로 강하게 밀고, 흰 닭 캐릭터를 주인공으로 세운 귀엽고 경쾌한 닭강정 가게 웹사이트입니다. 브랜드 이야기와 100% 통닭다리살 순살 닭강정 메뉴와 가격, 전화 주문과 포장 픽업, 단체 주문, 천안 불당본점 위치와 영업시간을 보여 줍니다.">
+<meta name="description" content="아빠가 딸을 위해 만든 닭강정. 100% 통닭다리살 순살, 주문 즉시 버무림, 전화 주문 가능. 후라이드 한마리 500g 9,900원. 천안 불당본점 041-417-5957.">
 <link rel="canonical" href="https://mari-mari.co.kr/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="마리마리닭강정">
 <meta property="og:title" content="마리마리닭강정 | 아빠가 딸을 위해 만든 닭강정">
-<meta property="og:description" content="100% 통닭다리살 순살, 주문 즉시 버무려 10분 픽업. 후라이드 한마리 500g 9,900원. 천안 불당본점.">
+<meta property="og:description" content="100% 통닭다리살 순살, 주문 즉시 버무림, 전화 주문 가능. 후라이드 한마리 500g 9,900원. 천안 불당본점.">
 <meta property="og:url" content="https://mari-mari.co.kr/">
 <meta property="og:image" content="https://mari-mari.co.kr/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -315,13 +315,13 @@ html.gate-open{overflow:hidden}
 <section class="hero" id="top">
  <div class="w">
   <div class="art">
-   <video id="hero-v" data-src="v/hero.mp4" poster="v/hero.jpg" muted loop playsinline preload="none" aria-label="마리마리 캐릭터 앞에서 장갑 낀 손 위로 닭강정에 소스를 붓는 영상"></video>
+   <video id="hero-v" data-src="v/hero-clay.mp4" poster="v/hero-clay.jpg" muted loop playsinline preload="none" aria-label="마리마리 닭 캐릭터가 즉석카메라로 셀카를 찍고, 새우 캐릭터와 껴안고 함께 사진을 남기는 클레이 애니메이션"></video>
   </div>
   <div class="txt">
    <img class="mc" src="img/mari.png" width="355" height="431" alt="빨간 불꽃 방패 앞에 선 흰 닭, 마리마리 캐릭터" fetchpriority="high">
    <p class="price">후라이드 한마리 500g <b>9,900</b>원</p>
    <h1>아빠가 딸을 위해<br>만든 <em>닭강정</em></h1>
-   <p class="sub"><b>100% 통닭다리살</b> 순살,<br>주문 즉시 버무려 <b>10분 픽업</b></p>
+   <p class="sub"><b>100% 통닭다리살</b> 순살,<br>주문 즉시 버무림 · <b>전화 주문 가능</b></p>
    <div class="acts"><a class="btn r" href="tel:041-417-5957">전화 주문하기</a><a class="btn o" href="#menu">메뉴 보기</a></div>
    <p class="tel">불당본점 041-417-5957 · 매일 14:00~23:00</p>
   </div>
@@ -330,20 +330,84 @@ html.gate-open{overflow:hidden}
 <div class="check" aria-hidden="true"></div>
 
 <style>
-.brand .w{display:grid;gap:28px}
-.brand .story{font:400 clamp(22px,5.6vw,30px)/1.5 var(--t);margin-top:22px}
-.brand .story em{font-style:normal;color:var(--red)}
-.brand .by{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 18px;border-radius:999px;color:var(--red);box-shadow:inset 0 0 0 2.5px var(--red);font-weight:700}
-@media(min-width:900px){.brand .w{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}}
+/* 앨범: 종이 팝업 (papercraft) — 그림마다 뒷장(배경) + 앞장(오려 낸 아빠·딸) + 이름표. 화면에 들어오면 한 번 일어서고 멈춤 */
+.trip{--page2:#F6E3D6;--core:#FFF8F1;--cutc:74 44 34;
+ --cut:inset 1px 1px 0 rgb(255 248 241/.8),0 0 0 1px rgb(var(--cutc)/.78),1px 1px 0 1px rgb(var(--cutc)/.78);
+ --paper-up:linear(0,0.024,0.087,0.18,0.297,0.431,0.574,0.72,0.861,0.993,1.091,1.124,1.095,1.032,0.971,0.936,0.936,0.964,1.003,1.033,1.043,1.032,1.009,0.986,0.974,0.975,0.987,1.002,1.013,1.016,1.011,1.003,0.995,0.992,0.993,0.996,1,1.002,1.003,1.002,1);
+ --fibre:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .6' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .24 0 0 0 0 .16 .34 0 0 0 -.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+ position:relative;overflow:hidden;background:var(--fibre),radial-gradient(120% 80% at 20% 0%,var(--cream) 55%,var(--page2) 100%)}
+.trip .w{text-align:center}
+.trip .sub{margin-top:14px;font:400 clamp(20px,5.2vw,28px)/1.4 var(--t);color:var(--red)}
+.trip .album{list-style:none;margin:30px 0 0;padding:26px 8vw 34px;display:grid;grid-auto-flow:column;grid-auto-columns:58vw;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.trip .album::-webkit-scrollbar{display:none}
+.trip .album li{scroll-snap-align:center}
+.trip .swipe{margin-top:2px;font-size:14px;font-weight:700;color:var(--sub)}
+.trip .unit{all:unset;display:block;position:relative;width:100%;cursor:zoom-in;perspective:1100px;perspective-origin:50% calc(100% - 26px);padding-bottom:26px;-webkit-tap-highlight-color:transparent}
+.trip .unit:focus-visible{outline:2px dashed var(--ink);outline-offset:4px}
+.trip .scene{position:relative;display:block;aspect-ratio:2/3;transform-style:preserve-3d}
+.trip .scene::before{content:"";position:absolute;left:-4%;right:-10%;bottom:-10px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgb(110 52 36/.42),rgb(110 52 36/.18) 60%,transparent);transform:translateZ(-30px);pointer-events:none;transition:opacity .7s ease-out}
+.trip .layer{position:absolute;inset:0;display:block;transform-origin:50% 100%;backface-visibility:hidden;transition:transform .9s var(--paper-up)}
+.trip .layer img{display:block;width:100%;height:100%}
+.trip .back{transform:translateZ(-40px) scale(1.0364);border-radius:3px 5px 2px 4px;overflow:hidden;box-shadow:var(--cut),2px 2px 0 1px #C9A893,4px 6px 4px rgb(110 52 36/.32),14px 18px 26px rgb(110 52 36/.18)}
+.trip .back img{filter:saturate(.94) brightness(.97)}
+.trip .front{transform:translateZ(0) scale(1.03);filter:drop-shadow(2px 2px 1.2px rgb(90 38 24/.42)) drop-shadow(7px 6px 7px rgb(110 52 36/.3))}
+.trip .tab{left:50%;right:auto;top:auto;bottom:-14px;width:auto;height:auto;transform:translateX(-50%) translateZ(24px);padding:9px 16px 8px;white-space:nowrap;font:400 clamp(15px,4.1vw,17px)/1.1 var(--t);color:var(--ink);background:var(--fibre),var(--core);border-radius:3px 5px 3px 6px;box-shadow:var(--cut),1px 2px 0 #E2C8B6,2px 3px 2px rgb(var(--cutc)/.42),6px 9px 12px rgb(110 52 36/.22)}
+.trip .home .tab{background:var(--fibre),var(--red);color:var(--core);box-shadow:inset 1px 1px 0 rgb(255 220 214/.6),0 0 0 1px rgb(90 10 8/.85),1px 1px 0 1px rgb(90 10 8/.85),1px 2px 0 #7E0809,2px 3px 2px rgb(var(--cutc)/.45),6px 9px 12px rgb(110 52 36/.22)}
+.pop-js .trip li:not(.up) .back{transform:translateZ(-40px) scale(1.0364) rotateX(90deg)}
+.pop-js .trip li:not(.up) .front{transform:translateZ(0) scale(1.03) rotateX(90deg)}
+.pop-js .trip li:not(.up) .tab{transform:translateX(-50%) translateZ(24px) rotateX(90deg)}
+.pop-js .trip li:not(.up) .layer{transition:none}
+.pop-js .trip li:not(.up) .scene::before{opacity:0;transition:none}
+.trip li.up .tab{transition-delay:.2s}
+@media(min-width:900px){
+ .trip .album{display:grid;grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px 48px;max-width:1080px;margin:56px auto 0;overflow:visible;padding:0 var(--pad)}
+ .trip .tab{font-size:19px;padding:11px 20px 10px}
+ .trip .swipe{display:none}
+}
+@media(prefers-reduced-motion:reduce){.trip .layer{transition:none!important}}
+.tv{border:0;padding:0;background:transparent;max-width:min(92vw,520px);width:100%;overflow:visible}
+.tv::backdrop{background:rgb(42 26 18/.76)}
+.tv figure{margin:0;background:var(--fibre),var(--cream);padding:12px 12px 0;border-radius:3px 6px 4px 5px;box-shadow:var(--cut),2px 3px 0 #C9A893,14px 20px 40px rgb(20 10 5/.45)}
+.tv img{display:block;width:100%;height:auto;max-height:74vh;object-fit:contain;border-radius:2px}
+.tv figcaption{font:400 20px/1.2 var(--t);text-align:center;padding:13px 0 15px;color:var(--ink)}
+.tv button{position:absolute;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:3px 5px 3px 6px;background:var(--fibre),var(--core);color:var(--ink);font:700 24px/1 Pretendard,sans-serif;cursor:pointer;box-shadow:var(--cut),1px 2px 0 #E2C8B6,3px 4px 4px rgb(20 10 5/.35)}
+.tv button:active{transform:translate(1px,2px)}
+.tv button:focus-visible{outline:2px dashed var(--core);outline-offset:3px}
+.tv .x{top:-16px;right:-12px}.tv .pv{left:-18px;top:42%}.tv .nx{right:-18px;top:42%}
+@media(max-width:520px){.tv .pv{left:6px}.tv .nx{right:6px}.tv .x{right:6px;top:6px}}
 </style>
-<section class="blk brand" id="brand">
+<script>document.documentElement.classList.add('pop-js')</script>
+<section class="blk trip" id="brand">
  <div class="w">
-  <div><h2>딸이 너무 좋아해서<br>만들었어요</h2></div>
-  <div class="posters">
-   <figure><img src="img/poster-daughter.jpg" width="900" height="1272" alt="마리마리 포스터: 닭강정을 너무 좋아하는 딸을 위해 아빠가 만들었습니다. 우리 딸이 맛있게 먹는다고 생각하고 만듭니다." loading="lazy"></figure>
-  </div>
+  <h2>닭강정을 너무 좋아하는<br>딸을 위해 아빠가 만들었습니다.</h2>
+  <p class="sub">우리 딸이 맛있게 먹는다고 생각하고 만듭니다.</p>
  </div>
+ <ul class="album"><li><button type="button" class="unit" data-full="img/trip-namsan.jpg"><span class="scene"><span class="layer back"><img src="img/pop-namsan-back.webp" width="540" height="810" alt=""></span><span class="layer front"><img src="img/pop-namsan-front.webp" width="540" height="810" alt="벚꽃 핀 남산 길에서 딸이 닭강정 가게를 가리키고 아빠가 웃는 그림"></span><span class="layer tab">서울 남산</span></span></button></li><li><button type="button" class="unit" data-full="img/trip-busan.jpg"><span class="scene"><span class="layer back"><img src="img/pop-busan-back.webp" width="540" height="810" alt="" loading="lazy"></span><span class="layer front"><img src="img/pop-busan-front.webp" width="540" height="810" alt="바닷가 가게에서 아빠가 닭강정 상자를 받고 딸이 신나서 손을 뻗는 그림" loading="lazy"></span><span class="layer tab">부산 광안리</span></span></button></li><li><button type="button" class="unit" data-full="img/trip-hanok.jpg"><span class="scene"><span class="layer back"><img src="img/pop-hanok-back.webp" width="540" height="810" alt="" loading="lazy"></span><span class="layer front"><img src="img/pop-hanok-front.webp" width="540" height="810" alt="눈 내린 한옥 골목에서 김이 나는 닭강정을 든 아빠와 딸이 웃는 그림" loading="lazy"></span><span class="layer tab">눈 내린 한옥마을</span></span></button></li><li><button type="button" class="unit" data-full="img/trip-gyeongju.jpg"><span class="scene"><span class="layer back"><img src="img/pop-gyeongju-back.webp" width="540" height="810" alt="" loading="lazy"></span><span class="layer front"><img src="img/pop-gyeongju-front.webp" width="540" height="810" alt="코스모스 길에서 닭강정 상자를 든 아빠와 딸이 함께 걷는 그림" loading="lazy"></span><span class="layer tab">경주 첨성대</span></span></button></li><li><button type="button" class="unit" data-full="img/trip-jeju.jpg"><span class="scene"><span class="layer back"><img src="img/pop-jeju-back.webp" width="540" height="810" alt="" loading="lazy"></span><span class="layer front"><img src="img/pop-jeju-front.webp" width="540" height="810" alt="제주 돌담에 앉은 아빠에게 딸이 닭강정을 먹여 주는 그림" loading="lazy"></span><span class="layer tab">제주 유채꽃길</span></span></button></li><li><button type="button" class="unit" data-full="img/trip-yeosu.jpg"><span class="scene"><span class="layer back"><img src="img/pop-yeosu-back.webp" width="540" height="810" alt="" loading="lazy"></span><span class="layer front"><img src="img/pop-yeosu-front.webp" width="540" height="810" alt="밤바다 앞 닭강정 수레로 딸이 아빠 옷자락을 끄는 그림" loading="lazy"></span><span class="layer tab">여수 밤바다</span></span></button></li><li><button type="button" class="unit" data-full="img/trip-farm.jpg"><span class="scene"><span class="layer back"><img src="img/pop-farm-back.webp" width="540" height="810" alt="" loading="lazy"></span><span class="layer front"><img src="img/pop-farm-front.webp" width="540" height="810" alt="양이 아빠의 손수건을 물어당기고 딸이 웃는 그림" loading="lazy"></span><span class="layer tab">대관령 양떼목장</span></span></button></li><li><button type="button" class="unit" data-full="img/trip-maple.jpg"><span class="scene"><span class="layer back"><img src="img/pop-maple-back.webp" width="540" height="810" alt="" loading="lazy"></span><span class="layer front"><img src="img/pop-maple-front.webp" width="540" height="810" alt="단풍길에서 아빠가 닭강정 상자를 내밀고 딸이 쉿 하며 웃는 그림" loading="lazy"></span><span class="layer tab">단풍길</span></span></button></li><li class="home"><button type="button" class="unit" data-full="img/trip-store.jpg"><span class="scene"><span class="layer back"><img src="img/pop-store-back.webp" width="540" height="810" alt="" loading="lazy"></span><span class="layer front"><img src="img/pop-store-front.webp" width="540" height="810" alt="마리마리닭강정 가게 앞에서 딸을 목말 태운 아빠 그림" loading="lazy"></span><span class="layer tab">마리마리 불당본점</span></span></button></li></ul>
+ <div class="w"><p class="swipe">옆으로 넘겨 보세요 →</p></div>
+ <dialog class="tv" id="tv" aria-label="사진 크게 보기"><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="x" aria-label="닫기">×</button><button type="button" class="pv" aria-label="이전 사진">‹</button><button type="button" class="nx" aria-label="다음 사진">›</button></dialog>
 </section>
+<script>
+/* 앨범: 종이 팝업이 화면에 들어오면 한 번만 일어섬 / 누르면 원래 그림을 크게, 좌우로 넘기기 */
+{
+ const items=[...document.querySelectorAll('.trip .album li')];
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce||!('IntersectionObserver' in window)) items.forEach(li=>li.classList.add('up'));
+ else{ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const li=e.target; setTimeout(()=>li.classList.add('up'),(items.indexOf(li)%3)*90); io.unobserve(li); } }),{threshold:.35}); items.forEach(li=>io.observe(li)); }
+ const tv=document.getElementById('tv'), units=items.map(li=>li.querySelector('.unit'));
+ if(tv&&tv.showModal&&units.length){
+  const im=tv.querySelector('img'), cap=tv.querySelector('figcaption'); let i=0;
+  const show=n=>{ i=(n+units.length)%units.length; im.src=units[i].dataset.full; im.alt=units[i].querySelector('.front img').alt; cap.innerHTML=units[i].querySelector('.tab').innerHTML; };
+  units.forEach((u,n)=>u.addEventListener('click',()=>{ show(n); tv.showModal(); }));
+  tv.querySelector('.x').onclick=()=>tv.close();
+  tv.querySelector('.pv').onclick=()=>show(i-1);
+  tv.querySelector('.nx').onclick=()=>show(i+1);
+  tv.addEventListener('click',e=>{ if(e.target===tv) tv.close(); });
+  tv.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft') show(i-1); if(e.key==='ArrowRight') show(i+1); });
+  let x0=null; tv.addEventListener('touchstart',e=>{ x0=e.touches[0].clientX; },{passive:true});
+  tv.addEventListener('touchend',e=>{ if(x0==null) return; const d=e.changedTouches[0].clientX-x0; if(Math.abs(d)>40) show(i+(d<0?1:-1)); x0=null; });
+ }
+}
+</script>
 <div class="check" aria-hidden="true"></div>
 
 <figure class="banner"><picture><source media="(max-width:700px)" srcset="img/banner-brand-s.jpg"><img src="img/banner-brand.jpg" width="1600" height="893" alt="빨강·노랑 바탕 위에 슈프림, 양파슈프림, 치즈톡톡 프링클, 고추마요, 후라이드 닭강정 접시와 마리마리 포장 상자" loading="lazy"></picture></figure>
@@ -361,7 +425,7 @@ html.gate-open{overflow:hidden}
   <div class="hd2"><h2>마리마리가<br>지키는 다섯 가지</h2><img class="pk" src="img/balloons.svg" width="140" height="160" alt="" loading="lazy"></div>
   <ul class="list">
    <li><span class="k">다리살<br>100%</span><h3>100% 통닭다리살 순살</h3><p>닭다리살만 통으로 씁니다. 뼈 없는 순살이라 먹기 편합니다.</p></li>
-   <li><span class="k">매장<br>직접</span><h3>매장에서 직접 손질·염지</h3><p>닭은 매장에서 직접 손질하고, 튀기기 전에 5시간 동안 물염지를 합니다.</p></li>
+   <li><span class="k">매장<br>직접</span><h3>매장에서 직접 손질·염지</h3><p>닭은 매장에서 직접 손질하고, 튀기기 전에 2시간 동안 물염지를 합니다.</p></li>
    <li><span class="k">쌀<br>반죽</span><h3>쌀파우더 물반죽</h3><p>쌀파우더로 만든 물반죽을 입혀 튀깁니다.</p></li>
    <li><span class="k">주문<br>즉시</span><h3>주문 즉시 버무림</h3><p>미리 양념을 버무려 놓지 않습니다. 주문이 들어오면 그때 버무립니다.</p></li>
    <li><span class="k">하루<br>100마리</span><h3>하루 100마리 한정</h3><p>하루에 준비하는 양은 100마리까지입니다.</p></li>
@@ -596,13 +660,13 @@ html.gate-open{overflow:hidden}
 <div class="check" aria-hidden="true"></div>
 <section class="blk red order" id="order">
  <div class="w">
-  <h2>전화 한 통이면<br>10분 뒤 픽업</h2>
+  <h2>전화로 주문하고<br>매장에서 픽업</h2>
   <p class="lead">전화로 주문하시면 그때 버무려 드립니다.</p>
   <div class="cols">
    <ol class="steps">
     <li><div><b>전화 주문</b><span>041-417-5957</span></div></li>
     <li><div><b>주문 즉시 버무림</b><span>미리 버무려 놓지 않습니다</span></div></li>
-    <li><div><b>10분 픽업</b><span>매장에서 바로 받아 가세요</span></div></li>
+    <li><div><b>매장 픽업</b><span>매장에 오셔서 받아 가세요</span></div></li>
    </ol>
    <div class="group" id="group">
     <h3>단체 주문</h3>
@@ -647,7 +711,7 @@ html.gate-open{overflow:hidden}
 <section class="blk faq" id="faq">
  <div class="w">
   <div class="hd2"><h2>자주 묻는 질문</h2><img class="pk" src="img/wheel.svg" width="140" height="160" alt="" loading="lazy"></div>
-  <div class="list"><details><summary>뼈 있는 닭강정도 있나요?</summary><div class="ans"><p>아니요. 100% 통닭다리살 순살만 씁니다.</p></div></details><details><summary>미리 만들어 둔 걸 주나요?</summary><div class="ans"><p>미리 양념을 버무려 놓지 않습니다. 주문이 들어오면 그때 버무립니다.</p></div></details><details><summary>얼마나 기다리면 되나요?</summary><div class="ans"><p>전화로 주문하시면 10분 뒤 픽업할 수 있습니다.</p></div></details><details><summary>배달도 되나요?</summary><div class="ans"><p>배달의민족에서 배달 주문을 받습니다. 배달 가격은 수수료와 배달비 때문에 매장 가격과 다릅니다. 단체 주문은 50개부터 매장에서 직접 배달해 드립니다.</p></div></details><details><summary>맛을 두 가지 고를 수 있나요?</summary><div class="ans"><p>한마리반(750g)과 두마리(1kg)는 2가지 맛을 고를 수 있습니다. 맛을 바꾸면 추가금이 있습니다.</p></div></details><details><summary>치킨무와 음료는요?</summary><div class="ans"><p>치킨무와 음료는 별도입니다.</p></div></details><details><summary>단체 주문은 몇 개까지 되나요?</summary><div class="ans"><p>최대 500개까지 됩니다. 041-417-5957로 전화 주세요.</p></div></details><details><summary>주차는 어디에 하나요?</summary><div class="ans"><p>하나로마트 맞은편 불당파크푸르지오2단지 상가주차장을 이용해 주세요.</p></div></details></div>
+  <div class="list"><details><summary>뼈 있는 닭강정도 있나요?</summary><div class="ans"><p>아니요. 100% 통닭다리살 순살만 씁니다.</p></div></details><details><summary>미리 만들어 둔 걸 주나요?</summary><div class="ans"><p>미리 양념을 버무려 놓지 않습니다. 주문이 들어오면 그때 버무립니다.</p></div></details><details><summary>얼마나 기다리면 되나요?</summary><div class="ans"><p>전화로 미리 주문해 주세요. 주문이 몰리는 시간엔 조금 더 걸릴 수 있으니, 전화 주실 때 픽업 시간을 여쭤봐 주세요.</p></div></details><details><summary>배달도 되나요?</summary><div class="ans"><p>배달의민족에서 배달 주문을 받습니다. 배달 가격은 수수료와 배달비 때문에 매장 가격과 다릅니다. 단체 주문은 50개부터 매장에서 직접 배달해 드립니다.</p></div></details><details><summary>맛을 두 가지 고를 수 있나요?</summary><div class="ans"><p>한마리반(750g)과 두마리(1kg)는 2가지 맛을 고를 수 있습니다. 맛을 바꾸면 추가금이 있습니다.</p></div></details><details><summary>치킨무와 음료는요?</summary><div class="ans"><p>치킨무와 음료는 별도입니다.</p></div></details><details><summary>단체 주문은 몇 개까지 되나요?</summary><div class="ans"><p>최대 500개까지 됩니다. 041-417-5957로 전화 주세요.</p></div></details><details><summary>주차는 어디에 하나요?</summary><div class="ans"><p>하나로마트 맞은편 불당파크푸르지오2단지 상가주차장을 이용해 주세요.</p></div></details></div>
  </div>
 </section>
 <div class="check" aria-hidden="true"></div>
@@ -736,8 +800,6 @@ html.gate-open{overflow:hidden}
 .dip ul.tubs img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block}
 @media(min-width:900px){.dip ul.tubs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
-<style>.brand .posters{display:grid;gap:18px;max-width:1000px;margin:36px auto 0}.brand .posters figure{margin:0}.brand .posters img{display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 0 0 3px var(--red),0 10px 26px rgba(43,26,20,.12)}@media(min-width:700px){.brand .posters{grid-template-columns:1fr 1fr;gap:28px}}</style>
-<style>.brand .w{display:block;text-align:center}.brand .lb{margin-inline:auto}.brand h2{font-size:clamp(36px,9vw,68px);line-height:1.25;margin-top:16px}</style>
 <style>
 .train .card.skewer{background:linear-gradient(#FFF6EC,#FFF6EC)}
 .train .card .sk{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
@@ -1153,7 +1215,7 @@ html.ym[data-lang=fil] .ydetail .fl::before{content:"Pumili ng flavor · walang 
   const N=6, rs=[], cols=['#D60D0F','#FFC83D','#fff','#D60D0F','#FFC83D','#fff'];
   for(let i=0;i<N;i++){ const d=document.createElement('div'); d.className='rd';
    d.innerHTML='<i></i><svg viewBox="0 0 240 250"><use href="#mari"/></svg>'; d.querySelector('i').style.background=cols[i]==='#fff'?'#FFC83D':cols[i]; box.appendChild(d); rs.push(d); }
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; let on=true, t0=performance.now();
+  const reduce=true; let on=true, t0=performance.now();
   const draw=now=>{ const t=(now-t0)/1000, W=box.clientWidth, H=box.clientHeight;
    rs.forEach((d,i)=>{ const a=t*0.55+i*2*Math.PI/N, x=Math.sin(a)*W*0.36, dep=Math.cos(a), sc=0.7+0.3*(dep+1)/2,
      y=H*0.52+dep*H*0.06+(reduce?0:Math.sin(t*2.4+i*1.3)*H*0.035);
@@ -1224,6 +1286,27 @@ html.ym[data-lang=fil] .ydetail .fl::before{content:"Pumili ng flavor · walang 
 .ft .fun{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-areas:"vk fw mgr" "bye bye bye"!important;align-items:end!important;justify-items:center!important;gap:12px 10px!important;width:100%;max-width:400px;margin:0 auto 22px!important}
 .ft .vk,.ft .fw,.ft .mgr{width:100%!important;max-width:104px}
 .ft .fun .bye{grid-area:bye!important;grid-column:1/-1!important;justify-self:center!important;white-space:nowrap;margin-top:8px!important}
+</style>
+<style>
+/* ===== 2026-12-19 정리: 안쪽을 덜 어지럽게 (첫 화면은 원래대로) ===== */
+/* 1) 첫 화면(입구)은 원래대로 두고, 안쪽의 깜빡임·흔들림·회전은 멈춤 (종이 앨범이 한 번 일어서는 것만 남김) */
+:not(.gate):not(.gate *):not(.cft):not(.cft *):not(.trip .front),:not(.gate *)::before,:not(.gate *)::after{animation:none!important}
+.bl{display:none!important}
+.card:hover,.card:active{transform:none!important}.card:hover .ph,.card:active .ph{transform:none!important}
+/* 2) 섹션마다 있던 천막 줄·깃발 줄·점무늬 바탕을 빼고 여백으로 나눔 */
+.check{display:none!important}
+.flags::before{display:none!important}
+.why{background:#fff}
+</style>
+
+<style>
+/* 앨범 액자 안 인물(오려 낸 앞장)만 접힌 선을 축으로 천천히 살짝 앞뒤로 기울어짐. 배경·액자·다른 섹션은 그대로 멈춤 */
+@keyframes pc-nod{0%{transform:translateZ(0) scale(1.03) rotateX(0deg)}55%{transform:translateZ(0) scale(1.03) rotateX(-5deg)}100%{transform:translateZ(0) scale(1.03) rotateX(1.5deg)}}
+.trip li.up .front{animation:pc-nod 4.6s ease-in-out 1.4s infinite alternate}
+.trip li.up:nth-child(3n+2) .front{animation-duration:5.4s;animation-delay:1.9s}
+.trip li.up:nth-child(3n) .front{animation-duration:4.1s;animation-delay:2.5s}
+.trip li.up:nth-child(4n) .front{animation-duration:5s}
+@media (prefers-reduced-motion:reduce){.trip li.up .front{animation:none!important}}
 </style>
 </body>
 </html>
