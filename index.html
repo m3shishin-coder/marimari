@@ -723,6 +723,18 @@ html.gate-open{overflow:hidden}
 </section>
 <div class="check" aria-hidden="true"></div>
 
+<style>
+@media(min-width:900px){
+ .store .box{grid-template-rows:1fr auto auto auto 1fr;column-gap:56px;row-gap:28px;padding:48px 56px 48px 48px}
+ .store .shop{grid-row:1/-1;grid-column:1;aspect-ratio:4/5}
+ .store .box h3{grid-column:2;grid-row:2;font-size:clamp(34px,3.2vw,44px)}
+ .store dl{grid-column:2;grid-row:3;gap:0;border-top:1px solid var(--line)}
+ .store dt,.store dd{padding:18px 0;border-bottom:1px solid var(--line);font-size:19px;line-height:1.5}
+ .store dt{font-size:20px}
+ .store .acts{grid-column:2;grid-row:4;gap:12px}
+ .store .acts .btn{min-height:58px;padding:0 32px;font-size:18px}
+}
+</style>
 <section class="blk store" id="store">
  <div class="w">
   <h2>천안 불당동에<br>있어요</h2>
