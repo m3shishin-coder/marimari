@@ -79,7 +79,8 @@ a{color:inherit;text-decoration:none}img,svg{display:block}
 
 <style>
 .lb{display:block;font:700 15px/1 var(--n);letter-spacing:.16em;color:var(--red)}
-.blk{position:relative;padding:clamp(64px,12vw,168px) 0}
+.blk{position:relative;padding:clamp(64px,9vw,120px) 0}
+@media(min-width:1440px){.blk>.w{max-width:1320px}}
 .blk h2{font-size:clamp(34px,9vw,56px);margin-top:12px}
 .stk{position:absolute;top:22px;width:clamp(58px,15vw,84px);height:auto;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(43,26,20,.16))}
 .stk.r{right:var(--pad);rotate:8deg}.stk.l{left:var(--pad);rotate:-8deg}
@@ -489,7 +490,7 @@ html.gate-open{overflow:hidden}
 .kit ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:k}
 .kit li{display:flex;gap:14px;align-items:center;font:400 19px/1.3 var(--t)}
 .kit li::before{counter-increment:k;content:counter(k);flex:none;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 18px var(--n)}
-@media(min-width:900px){.kit .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(min-width:900px){.kit .cols{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px}.kit video{max-width:none}}
 </style>
 <section class="blk kit flags" id="kitchen">
  <div class="w">
@@ -497,6 +498,12 @@ html.gate-open{overflow:hidden}
   <p class="lead">우리 딸이 좋아하는 닭강정, 이렇게 만듭니다. (48초)</p>
   <div class="cols">
    <video src="v/kitchen2.mp4" poster="v/kitchen2.jpg" controls playsinline preload="none" aria-label="마리마리 주방에서 닭다리살 손질, 염지, 반죽, 튀김, 소스 버무림까지 닭강정을 만드는 과정 영상"></video>
+   <ol>
+    <li>매장에서 직접 닭 손질과 염지</li>
+    <li>반죽 입혀 바삭하게</li>
+    <li>주문 들어오면 소스에 버무리기</li>
+    <li>사이드 메뉴도 직접</li>
+   </ol>
   </div>
  </div>
 </section>
