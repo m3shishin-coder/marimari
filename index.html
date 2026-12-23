@@ -1544,5 +1544,26 @@ html.ym[data-lang=fil] .ydetail .fl::before{content:"Pumili ng flavor · walang 
 .trip li.up:nth-child(4n) .front{animation-duration:5s}
 @media (prefers-reduced-motion:reduce){.trip li.up .front{animation:none!important}}
 </style>
+<script>
+/* 네이버 애널리틱스: 방문 수 + 전화·메뉴·인스타 클릭 (실제 주소에서만 집계) */
+if(location.hostname.replace('www.','')==='mari-mari.co.kr'){
+ window.wcs_add=window.wcs_add||{}; wcs_add.wa='38530e86d9e4c8';
+ const s=document.createElement('script'); s.src='https://wcs.naver.net/wcslog.js'; s.async=true;
+ s.onload=()=>{ if(window.wcs) wcs_do(); }; document.head.appendChild(s);
+ const log=(c,a)=>{ try{ if(window.wcs) wcs.event(c,a); }catch(e){} }, once=new Set(), log1=(c,a)=>{ if(!once.has(c+a)){ once.add(c+a); log(c,a); } };
+ let jumped=false;
+ document.addEventListener('click',e=>{ const a=e.target.closest('a[href]'); if(!a) return; const u=a.getAttribute('href');
+  if(u.startsWith('tel:')) log('전화클릭', a.closest('.mbar')?'아래 고정버튼':a.closest('.hd')?'맨위 버튼':a.closest('.quick')?'PC 옆버튼':a.closest('.group')?'단체주문':a.closest('.store')?'매장안내':a.closest('#pg-brand')?'브랜드 첫화면':'맨아래 정보');
+  else if(u.includes('instagram.com/reel')) log('인스타클릭','릴스');
+  else if(u.includes('instagram.com')) log('인스타클릭','계정');
+  else if(u.includes('naver.me')) log('네이버클릭', a.closest('.gate')?'이벤트 입장권':'지도');
+  else if(u.startsWith('#')){ jumped=true; if(a.classList.contains('skip')) log('소스장면','메뉴판 바로보기 누름'); }
+ },true);
+ const seen=()=>{ if(document.documentElement.dataset.pg==='menu') log1('화면','메뉴 화면 열기'); };
+ new MutationObserver(()=>{ jumped=false; seen(); }).observe(document.documentElement,{attributes:true,attributeFilter:['data-pg']}); s.addEventListener('load',seen);
+ const pour=document.getElementById('pour');
+ pour&&addEventListener('scroll',()=>{ if(jumped) return; const r=pour.getBoundingClientRect(); if(r.height&&r.bottom<innerHeight*1.15&&r.bottom>innerHeight*.5) log1('소스장면','끝까지 봄'); },{passive:true});
+}
+</script>
 </body>
 </html>
