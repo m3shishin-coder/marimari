@@ -570,10 +570,10 @@ html.gate-open{overflow:hidden}
 <!--pour-->
 <style>
 /* 소스 붓기: 스크롤에 맞춰 후라이드 → 양념 → 슈프림 */
-.pour{height:460vh;position:relative;background:var(--red)}
+.pour{height:460vh;position:relative;background:var(--cream)}
 .pour .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 .pour .lay,.pour .edge{position:absolute;inset:0}
-.pour .lay{background:#fff;color:var(--red)}.pour .lay.r{background:var(--red);color:#fff}
+.pour .lay{background:#fff;color:var(--red)}.pour .lay.r{background:var(--red);color:#fff}.pour .lay.c{background:var(--cream);color:var(--red)}
 .pour .word{position:absolute;left:0;right:0;transform:translateY(-50%);text-align:center;font-family:var(--t);font-weight:400;line-height:1;white-space:nowrap}
 .pour .cap{position:absolute;left:18px;right:18px;text-align:center}
 .pour .cap h3{font-size:clamp(20px,5.6vw,30px);line-height:1.2}
@@ -591,8 +591,8 @@ html.gate-open{overflow:hidden}
  <div class="lay"><p class="word">후라이드</p><div class="cap"><h3>후라이드 한마리</h3><p class="p">9,900<span>원</span></p><p class="d">쌀파우더 물반죽을 입혀 바삭하게 튀긴 기본 닭강정</p></div></div>
  <div class="edge" style="background:#8E0A08"></div>
  <div class="lay r"><p class="word">양념</p><div class="cap"><h3>시그니처 양념닭강정</h3><p class="p">10,900<span>원</span></p><p class="d">맵기 선택: 순한(아이들) · 보통(신라면) · 매운(핵매운)</p></div></div>
- <div class="edge" style="background:#FFF6E6"></div>
- <div class="lay r"><p class="word">슈프림</p><div class="cap"><h3>시그니처 슈프림</h3><p class="p">11,900<span>원</span></p><p class="d">양념 위에 달콤한 슈프림 소스를 듬뿍</p></div></div>
+ <div class="edge" style="background:#F0D9BF"></div>
+ <div class="lay r c"><p class="word">슈프림</p><div class="cap"><h3>시그니처 슈프림</h3><p class="p">11,900<span>원</span></p><p class="d">양념 위에 달콤한 슈프림 소스를 듬뿍</p></div></div>
  <canvas role="img" aria-label="후라이드 닭강정 접시 위로 빨간 양념과 흰 슈프림 소스가 차례로 뿌려지는 장면"></canvas>
  <a class="skip" href="#menu">메뉴판 바로 보기 ↓</a>
  </div>
@@ -626,7 +626,7 @@ void main(){
  float e=10.;float H0=HR(q);vec3 N=normalize(vec3(H0-HR(q+vec2(e,0.)),H0-HR(q+vec2(0.,e)),e*1.05));
  float df=max(dot(N,L),0.),sp=pow(max(dot(reflect(-L,N),vec3(0.,0.,1.)),0.),34.);
  float lum=dot(a.rgb,vec3(.3,.59,.11));
- vec3 sau=mix(vec3(.30,.015,.005),vec3(.86,.10,.03),clamp(df*.85+lum*.16+.02,0.,1.))+sp*vec3(1.,.86,.74)*.85;
+ vec3 sau=mix(vec3(.25,.03,.006),vec3(.79,.17,.035),clamp(df*.85+lum*.16+.02,0.,1.))+sp*vec3(1.,.84,.66)*.8;
  float th=1.-smoothstep(.16,.62,k);
  vec4 y=mix(b,vec4(sau,1.),th*smoothstep(.3,.7,m.b));
  float all=smoothstep(.8,1.,p1);
@@ -651,7 +651,7 @@ void main(){
   wd*=sqrt(clamp((tip-q.y)/26.+.0,0.,1.))*sqrt(clamp((q.y-tail)/70.,0.,1.));
   float u=(q.x-cx)/max(wd,.01),al=smoothstep(1.,1.-1.6/max(wd*sc,1.6),abs(u))*step(.6,wd);
   float nz=sqrt(max(1.-u*u,0.));vec3 n=vec3(u,0.,nz);
-  vec3 s=mix(vec3(.38,.015,.01),vec3(.86,.09,.03),clamp(nz*.75-u*.28,0.,1.));
+  vec3 s=mix(vec3(.30,.03,.008),vec3(.79,.16,.035),clamp(nz*.75-u*.28,0.,1.));
   s+=vec3(1.,.8,.7)*(.75*smoothstep(.13,.0,abs(u+.42))+.22*smoothstep(.07,0.,abs(u-.62)));
   s=mix(s,sau,smoothstep(land-34.,land+4.,q.y)*step(.02,m.b));
   al*=1.-smoothstep(land-6.,land+26.,q.y)*step(.02,m.b)*.999;
@@ -685,8 +685,8 @@ function size(){W=stage.clientWidth;H=stage.clientHeight;if(!W||!H)return;
  s=Math.min(W*.97/1080,A*(side?.62:.45)/760);ox=W/2-600*s;oy=T+A*(side?.58:.5)-690*s;
  stage.classList.toggle('low',A<560);
  const top=oy+290*s;
- words.forEach(w=>{w.style.fontSize='100px';const r=document.createRange();r.selectNodeContents(w);const k=r.getBoundingClientRect().width||300;
-  const f=Math.min(W*.9/k*100,A*(side?.27:.3));w.style.fontSize=f+'px';w.style.top=Math.max(T+8+f*.5,T+(top-T)*.54)+'px'});
+ const ks=[...words].map(w=>{w.style.fontSize='100px';const r=document.createRange();r.selectNodeContents(w);return r.getBoundingClientRect().width||300}),f=Math.min(W*.88/Math.max(...ks)*100,A*(side?.25:.27));
+ words.forEach(w=>{w.style.fontSize=f+'px';w.style.top=Math.max(T+10+f*.5,T+(top-T)*.55)+'px'});
  caps.forEach(c=>{c.style.top=side?(T+A*.42)+'px':(oy+1052*s+6)+'px';c.style.width=side?Math.max(180,ox+50*s-W*.06)+'px':''});
  skip.style.top=(T+A-46)+'px';
  const d=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
@@ -737,7 +737,18 @@ new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){begin();kick()}},
 }
 </script>
 <!--/pour-->
-<figure class="banner"><picture><source media="(max-width:700px)" srcset="img/banner-menu-s.jpg"><img src="img/banner-menu.jpg" width="1600" height="893" alt="빨강·노랑 바탕 위에 양념, 후라이드, 양파슈프림, 치즈톡톡 프링클, 고추마요, 슈프림 닭강정 접시를 펼쳐 놓은 모습" loading="lazy"></picture></figure>
+<style>
+/* 소스 장면 → 전체메뉴 사진 → 메뉴판을 한 바탕색으로 잇기 */
+.allmenu{background:var(--cream);padding:6px 16px 26px}
+.allmenu .banner{max-width:1160px;margin:0 auto;border-radius:26px;overflow:hidden}
+.dripline{display:block;margin-top:-1px;pointer-events:none}
+#menu{padding-top:12px}
+#menu h2{text-align:center}
+html.ym #menu .rail{background:var(--cream)}
+@media(min-width:900px){.allmenu{padding:10px 40px 44px}.allmenu .banner{border-radius:40px}#menu{padding-top:20px}}
+</style>
+<div class="allmenu"><figure class="banner"><picture><source media="(max-width:700px)" srcset="img/banner-menu-s.jpg"><img src="img/banner-menu.jpg" width="1600" height="893" alt="빨강·노랑 바탕 위에 양념, 후라이드, 양파슈프림, 치즈톡톡 프링클, 고추마요, 슈프림 닭강정 접시를 펼쳐 놓은 모습" loading="lazy"></picture></figure></div>
+<svg class="dripline" aria-hidden="true" width="100%" height="84"><defs><pattern id="dl" width="390" height="84" patternUnits="userSpaceOnUse"><path d="M0 0H390V14C385 14 382 17 382 23V26C382 38 364 38 364 26V23C364 17 361 14 356 14C351 14 348 17 348 30V42C348 54 330 54 330 42V30C330 17 327 14 322 14C312 14 309 17 309 24V28C309 48 279 48 279 28V24C279 17 276 14 266 14C261 14 258 17 258 34V52C258 65 238 65 238 52V34C238 17 235 14 230 14C221 14 218 17 218 26V34C218 53 190 53 190 34V26C190 17 187 14 178 14C172 14 169 17 169 38V64C169 79 147 79 147 64V38C147 17 144 14 138 14C129 14 126 17 126 25V30C126 50 96 50 96 30V25C96 17 93 14 84 14C78 14 75 17 75 32V48C75 62 55 62 55 48V32C55 17 52 14 46 14C38 14 35 17 35 23V26C35 43 11 43 11 26V23C11 17 8 14 0 14Z" fill="#FFF3EC"/></pattern></defs><rect width="100%" height="84" fill="url(#dl)"/></svg>
 <section class="blk menu flags" id="menu">
  <div class="w">
   <h2>골라 드세요</h2>
