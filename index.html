@@ -568,6 +568,175 @@ html.gate-open{overflow:hidden}
 </div>
 <div class="pg" id="pg-menu" data-pg="menu">
 <figure class="banner"><picture><source media="(max-width:700px)" srcset="img/banner-menu-s.jpg"><img src="img/banner-menu.jpg" width="1600" height="893" alt="빨강·노랑 바탕 위에 양념, 후라이드, 양파슈프림, 치즈톡톡 프링클, 고추마요, 슈프림 닭강정 접시를 펼쳐 놓은 모습" loading="lazy"></picture></figure>
+<!--pour-->
+<style>
+/* 소스 붓기: 스크롤에 맞춰 후라이드 → 양념 → 슈프림 */
+.pour{height:460vh;position:relative;background:var(--red)}
+.pour .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+.pour .lay,.pour .edge{position:absolute;inset:0}
+.pour .lay{background:#fff;color:var(--red)}.pour .lay.r{background:var(--red);color:#fff}
+.pour .word{position:absolute;left:0;right:0;transform:translateY(-50%);text-align:center;font-family:var(--t);font-weight:400;line-height:1;white-space:nowrap}
+.pour .cap{position:absolute;left:18px;right:18px;text-align:center}
+.pour .cap h3{font-size:clamp(20px,5.6vw,30px);line-height:1.2}
+.pour .cap h3 small{display:block;font-size:14px;font-family:Pretendard,sans-serif}
+.pour .cap .p{font:700 clamp(36px,10.5vw,60px)/1.1 var(--n)}.pour .cap .p span{font-family:var(--t);font-weight:400;font-size:.5em;margin-left:2px}
+.pour .cap .d{font-size:15px;line-height:1.45}.pour .low .cap .d,.pour .low .skip{display:none}
+.pour canvas,.pour .fb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pour .skip{position:absolute;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;color:var(--red);box-shadow:inset 0 0 0 2px var(--red);font-weight:700;font-size:14px;white-space:nowrap}
+.pour .probe{position:absolute;top:0;width:0;height:100vh;height:100svh;visibility:hidden}
+@media(min-width:900px) and (orientation:landscape){.pour .cap{left:6vw;right:auto;width:25vw;text-align:left}.pour .cap .p{font-size:clamp(48px,5.4vw,84px)}.pour .cap .d{font-size:17px}}
+.mbar .btn:not(:focus-visible),.quick a:not(:focus-visible){outline:2px solid #fff}
+</style>
+<section class="pour" id="pour" aria-label="소스 붓는 장면">
+ <div class="stage"><i class="probe"></i>
+ <div class="lay"><p class="word">후라이드</p><div class="cap"><h3>후라이드 한마리</h3><p class="p">9,900<span>원</span></p><p class="d">쌀파우더 물반죽을 입혀 바삭하게 튀긴 기본 닭강정</p></div></div>
+ <div class="edge" style="background:#8E0A08"></div>
+ <div class="lay r"><p class="word">양념</p><div class="cap"><h3>시그니처 양념닭강정</h3><p class="p">10,900<span>원</span></p><p class="d">맵기 선택: 순한(아이들) · 보통(신라면) · 매운(핵매운)</p></div></div>
+ <div class="edge" style="background:#FFF6E6"></div>
+ <div class="lay r"><p class="word">슈프림</p><div class="cap"><h3>시그니처 슈프림</h3><p class="p">11,900<span>원</span></p><p class="d">양념 위에 달콤한 슈프림 소스를 듬뿍</p></div></div>
+ <canvas role="img" aria-label="후라이드 닭강정 접시 위로 빨간 양념과 흰 슈프림 소스가 차례로 뿌려지는 장면"></canvas>
+ <a class="skip" href="#menu">메뉴판 바로 보기 ↓</a>
+ </div>
+</section>
+<script id="pour-fs" type="x-shader/x-fragment">
+precision highp float;
+uniform sampler2D A,B,C,M;uniform vec2 off,res;uniform float sc,p1,p2,tm;
+const vec2 S=vec2(1200.,1060.);
+float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float inb(vec2 q){return step(0.,q.x)*step(q.x,S.x)*step(0.,q.y)*step(q.y,S.y);}
+vec4 tx(sampler2D t,vec2 q){vec4 c=texture2D(t,clamp(q/S,0.,1.));c.a*=inb(q);return c;}
+// red sauce: how far past the front this point is
+float kR(vec2 q,float hh){vec2 d=q-vec2(600.,320.);
+ float r=length(d*vec2(.82,.92));
+ float fing=ns(vec2(q.x*.017,3.+q.y*.0016))*230.+ns(q*.012+7.)*70.;
+ return mix(-.12,1.95,p1)-(r+fing*smoothstep(0.,260.,r)-(hh-.5)*95.)/640.;}
+float HR(vec2 q){float hh=texture2D(M,q/S).b;float k=kR(q,hh);
+ return hh*95.+smoothstep(0.,.09,k)*26.+ns(q*.022+vec2(0.,-p1*9.))*9.;}
+float frontW(float x,float hx){return mix(-.1,1.25,p2)+.085*exp(-pow((x-hx)/170.,2.));}
+float TW(vec2 q){return ((q.y-290.)*.93+(600.-q.x)*.18+ns(vec2(q.x*.03,q.y*.006))*70.)/700.;}
+void main(){
+ vec2 q=(vec2(gl_FragCoord.x,res.y-gl_FragCoord.y)-off)/sc;
+ vec4 a=tx(A,q),b=tx(B,q),c=tx(C,q);vec3 m=texture2D(M,clamp(q/S,0.,1.)).bgr*inb(q);
+ vec3 L=normalize(vec3(-.45,-.7,.62));
+ // plate shadow on the floor
+ vec2 sd=(q-vec2(612.,742.))/vec2(560.,350.);float sh=.30*(1.-smoothstep(.72,1.12,length(sd)));
+ vec4 o=vec4(vec3(.16,.02,.02),0.);
+ // 1. red sauce over fried chicken
+ float k=kR(q,m.r),cov=smoothstep(0.,.018,k)*smoothstep(.3,.7,m.b);
+ float e=10.;float H0=HR(q);vec3 N=normalize(vec3(H0-HR(q+vec2(e,0.)),H0-HR(q+vec2(0.,e)),e*1.05));
+ float df=max(dot(N,L),0.),sp=pow(max(dot(reflect(-L,N),vec3(0.,0.,1.)),0.),34.);
+ float lum=dot(a.rgb,vec3(.3,.59,.11));
+ vec3 sau=mix(vec3(.30,.015,.005),vec3(.86,.10,.03),clamp(df*.85+lum*.16+.02,0.,1.))+sp*vec3(1.,.86,.74)*.85;
+ float th=1.-smoothstep(.16,.62,k);
+ vec4 y=mix(b,vec4(sau,1.),th*smoothstep(.3,.7,m.b));
+ float all=smoothstep(.8,1.,p1);
+ vec4 col=mix(mix(a,b,all),y,cov);
+ // 2. white sauce drizzle
+ float hx=600.+300.*sin(p2*25.);float kw=frontW(q.x,hx)-TW(q);
+ float base=smoothstep(.06,.30,kw);
+ vec4 w=c;w.rgb+=(1.-smoothstep(0.,.12,kw))*vec3(.06,.05,.03);
+ col=mix(col,c,max(base,smoothstep(.9,1.,p2)));
+ float wm=smoothstep(.35,.65,m.g)*smoothstep(0.,.02,kw)*step(.001,p2);
+ col=mix(col,vec4(w.rgb,max(w.a,col.a)),wm*(1.-smoothstep(.9,1.,p2)));
+ o=vec4(o.rgb*sh,sh);o=vec4(col.rgb*col.a+o.rgb*(1.-col.a),col.a+o.a*(1.-col.a));
+ // red stream
+ float top=-off.y/sc-40.;
+ if(p1>0.&&p1<.9){
+  float land=372.,tip=mix(top,land,smoothstep(0.,.13,p1)),tail=mix(top,land+30.,pow(smoothstep(.66,.88,p1),1.6));
+  float cx=600.+sin(q.y*.011-tm*2.2)*5.*smoothstep(land,land-300.,q.y);
+  float g=smoothstep(tip-420.,tip,q.y);
+  float wd=mix(44.,25.,smoothstep(top,land-60.,q.y))+sin(q.y*.03-tm*5.)*1.6;
+  wd+=20.*smoothstep(land-46.,land+10.,q.y);
+  wd+=9.*exp(-pow((q.y-tip+22.)/26.,2.))*(1.-smoothstep(.13,.16,p1));
+  wd*=sqrt(clamp((tip-q.y)/26.+.0,0.,1.))*sqrt(clamp((q.y-tail)/70.,0.,1.));
+  float u=(q.x-cx)/max(wd,.01),al=smoothstep(1.,1.-1.6/max(wd*sc,1.6),abs(u))*step(.6,wd);
+  float nz=sqrt(max(1.-u*u,0.));vec3 n=vec3(u,0.,nz);
+  vec3 s=mix(vec3(.38,.015,.01),vec3(.86,.09,.03),clamp(nz*.75-u*.28,0.,1.));
+  s+=vec3(1.,.8,.7)*(.75*smoothstep(.13,.0,abs(u+.42))+.22*smoothstep(.07,0.,abs(u-.62)));
+  s=mix(s,sau,smoothstep(land-34.,land+4.,q.y)*step(.02,m.b));
+  al*=1.-smoothstep(land-6.,land+26.,q.y)*step(.02,m.b)*.999;
+  o=vec4(s*al+o.rgb*(1.-al),al+o.a*(1.-al));}
+ // three white streams, as from the shop's nozzle bottle
+ if(p2>0.&&p2<.97){
+  for(int i=0;i<3;i++){float fi=float(i)-1.;float x0=hx+fi*36.;
+   float ly=clamp((mix(-.1,1.25,p2)+.06)*700./.93+290.+(x0-600.)*.19-30.,330.+abs(x0-600.)*.55,890.-abs(x0-600.)*.35);
+   float sw=cos(p2*25.);
+   float tip=mix(top,ly,smoothstep(0.,.09,p2)),tail=mix(top,ly,pow(smoothstep(.86,.97,p2),1.5));
+   float up=(ly-q.y)/900.;float cx=x0+sw*70.*up*up*2.+fi*10.*up+sin(q.y*.02+fi*2.-tm*4.)*2.5;
+   float wd=10.+3.*up+sin(q.y*.05+fi*3.-tm*7.)*1.1+7.*smoothstep(ly-26.,ly,q.y);
+   wd*=sqrt(clamp((tip-q.y)/14.,0.,1.))*sqrt(clamp((q.y-tail)/40.,0.,1.));
+   float u=(q.x-cx)/max(wd,.01),al=smoothstep(1.,1.-1.5/max(wd*sc,1.5),abs(u))*step(.5,wd);
+   vec3 s=mix(vec3(.80,.73,.62),vec3(1.,.985,.94),clamp(1.15-pow(abs(u+.2),2.)*.9,0.,1.));
+   o=vec4(s*al+o.rgb*(1.-al),al+o.a*(1.-al));}}
+ gl_FragColor=o;}
+</script>
+<script>
+/* 소스 붓기 장면: 사진 3장을 겹쳐 두고 스크롤 위치만큼 소스를 흘림 (WebGL이 안 되면 사진만 바뀜) */
+{
+const sec=document.getElementById('pour'),stage=sec.querySelector('.stage'),cv=sec.querySelector('canvas'),probe=sec.querySelector('.probe'),skip=sec.querySelector('.skip');
+const edges=sec.querySelectorAll('.edge'),reds=sec.querySelectorAll('.lay.r'),words=sec.querySelectorAll('.word'),caps=sec.querySelectorAll('.cap'),hd=document.querySelector('.hd');
+const SRC=['img/pour-fried.webp','img/pour-yangnyeom.webp','img/pour-supreme.webp','img/pour-mask.jpg'],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W=0,H=0,s=1,ox=0,oy=0,P=0,goal=0,gl=null,U={},ready=false,last=-1,run=false,fb=[],begun=false;
+const cl=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a)));
+/* 위 메뉴줄과 폰 아래 전화 버튼을 뺀 나머지 자리에 배치 */
+function size(){W=stage.clientWidth;H=stage.clientHeight;if(!W||!H)return;
+ const T=hd?hd.offsetHeight:0,B=W<900?84:24,A=probe.offsetHeight-T-B,side=W>=900&&W>H;
+ s=Math.min(W*.97/1080,A*(side?.62:.45)/760);ox=W/2-600*s;oy=T+A*(side?.58:.5)-690*s;
+ stage.classList.toggle('low',A<560);
+ const top=oy+290*s;
+ words.forEach(w=>{w.style.fontSize='100px';const r=document.createRange();r.selectNodeContents(w);const k=r.getBoundingClientRect().width||300;
+  const f=Math.min(W*.9/k*100,A*(side?.27:.3));w.style.fontSize=f+'px';w.style.top=Math.max(T+8+f*.5,T+(top-T)*.54)+'px'});
+ caps.forEach(c=>{c.style.top=side?(T+A*.42)+'px':(oy+1052*s+6)+'px';c.style.width=side?Math.max(180,ox+50*s-W*.06)+'px':''});
+ skip.style.top=(T+A-46)+'px';
+ const d=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
+ if(gl){gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U.res,cv.width,cv.height);gl.uniform2f(U.off,ox*d,oy*d);gl.uniform1f(U.sc,s*d)}
+ fb.forEach(place);last=-1;kick()}
+const place=i=>i.style.cssText=`inset:auto;left:${ox}px;top:${oy}px;width:${1200*s}px;height:${1060*s}px;max-width:none;opacity:0;transition:opacity .4s`;
+function drip(el,p,extra,seed){const y=-150+(H+440)*p+extra,rnd=i=>Math.abs(Math.sin((i+1)*12.9898+seed)*43758.5)%1,thin=extra?1.2:0;
+ const col=[];for(let x=0,i=0;x<W;i++){const w=34+rnd(i+40)*62;col.push([x,w,i]);x+=w}
+ const R=W+90;let d=`M0 -10H${R}V${y}`;
+ for(const [x,w,i] of col.reverse()){const r=rnd(i),len=(8+r*r*r*230)*Math.min(1,p*3),t=Math.max(7,w*(.2+.1*rnd(i+9)))-thin,m=x+w/2;
+  d+=`${i==col.length-1?`L${x+w} ${y}`:''}C${m+t+3} ${y} ${m+t} ${y+4} ${m+t} ${y+14+len*.4}V${y+14+len}C${m+t} ${y+14+len+t*1.35} ${m-t} ${y+14+len+t*1.35} ${m-t} ${y+14+len}V${y+14+len*.4}C${m-t} ${y+4} ${m-t-3} ${y} ${x} ${y}`}
+ el.style.clipPath=p<=0?'inset(0 0 100% 0)':p>=1?'none':`path("${d}Z")`}
+function draw(t){const p1=cl(P,.04,.47),p2=cl(P,.55,.93),c1=cl(p1,.1,.85),c2=cl(p2,.1,.9);
+ drip(edges[0],c1,26,1);drip(reds[0],c1,0,1);drip(edges[1],c2,34,5);drip(reds[1],c2,0,5);
+ if(gl){gl.uniform1f(U.p1,p1);gl.uniform1f(U.p2,p2);gl.uniform1f(U.tm,still?0:t/1000%600);gl.drawArrays(5,0,4)}
+ else fb.forEach((im,i)=>{im.style.opacity=i===(p2>.5?2:p1>.5?1:0)?1:0})}
+function tick(t){const r=sec.getBoundingClientRect();
+ if(!r.height||r.bottom<0||r.top>innerHeight){run=false;return}
+ goal=cl(-r.top,0,r.height-H);P+=still?goal-P:(goal-P)*.16;if(Math.abs(goal-P)<.0004)P=goal;
+ const flow=!still&&((P>.04&&P<.46)||(P>.55&&P<.93));
+ if(ready&&(P!==last||flow)){draw(t);last=P}
+ if(P!==goal||flow||!ready||last!==P)requestAnimationFrame(tick);else run=false}
+function kick(){if(begun&&!run){run=true;requestAnimationFrame(tick)}}
+function fallback(){gl=null;cv.style.display='none';if(!fb.length)fb=SRC.slice(0,3).map(u=>{const i=new Image;i.src=u;i.alt='';i.className='fb';stage.insertBefore(i,skip);return i});ready=true;size()}
+async function begin(){if(begun)return;begun=true;
+ try{gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true});if(!gl)throw Error('no webgl');
+  const pr=gl.createProgram();
+  for(const [k,c] of [[gl.VERTEX_SHADER,'attribute vec2 v;void main(){gl_Position=vec4(v,0.,1.);}'],[gl.FRAGMENT_SHADER,document.getElementById('pour-fs').textContent]]){const h=gl.createShader(k);gl.shaderSource(h,c.trim());gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(pr,h)}
+  gl.linkProgram(pr);gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const v=gl.getAttribLocation(pr,'v');gl.enableVertexAttribArray(v);gl.vertexAttribPointer(v,2,gl.FLOAT,false,0,0);
+  for(const n of ['A','B','C','M','off','res','sc','p1','p2','tm'])U[n]=gl.getUniformLocation(pr,n);
+  const ims=await Promise.all(SRC.map(u=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=u})));
+  if(!gl)return;
+  ims.forEach((im,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+   for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.uniform1i(U['ABCM'[i]],i)});
+  ready=true;size();
+ }catch(e){fallback()}}
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()});
+reds.forEach(e=>{e.style.clipPath='inset(0 0 100% 0)'});edges.forEach(e=>{e.style.clipPath='inset(0 0 100% 0)'});
+new ResizeObserver(size).observe(stage);
+document.fonts&&document.fonts.ready.then(size);
+new MutationObserver(()=>size()).observe(words[0],{childList:true,characterData:true,subtree:true});
+addEventListener('scroll',kick,{passive:true});
+/* 메뉴 페이지를 열었을 때만 사진을 받음 */
+new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){begin();kick()}},{rootMargin:'1200px 0px'}).observe(sec);
+}
+</script>
+<!--/pour-->
 <section class="blk menu flags" id="menu">
  <div class="w">
   <h2>골라 드세요</h2>
