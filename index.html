@@ -113,8 +113,7 @@ a{color:inherit;text-decoration:none}img,svg{display:block}
 .ft .bye{position:relative;display:inline-block;margin:0 0 34px 10px;padding:14px 28px;border-radius:999px;background:#fff;color:var(--red);font:400 clamp(22px,5vw,30px)/1 var(--t)}
 @media(prefers-reduced-motion:reduce){.bl i{animation:none}}
 </style>
-<link rel="preload" as="image" href="v/eat-tall.jpg" media="(max-aspect-ratio: 1/1)">
-<link rel="preload" as="image" href="v/eat-wide.jpg" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="v/eat-wide.jpg">
 <style>
 /* 아기자기 놀이공원 소품 (움직임 없음) */
 .flags::before{content:"";position:absolute;left:0;right:0;top:0;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 44'%3E%3Cpath d='M0 6Q60 38 120 6' fill='none' stroke='%232B1A14' stroke-width='1.6'/%3E%3Cpath d='M8 10.6L32 15.6L18 38Z' fill='%23D60D0F' stroke='%232B1A14' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M48 20.6L72 20.6L60 43Z' fill='%23FFC83D' stroke='%232B1A14' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M88 15.6L112 10.6L102 38Z' fill='%23fff' stroke='%232B1A14' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/120px 44px repeat-x;pointer-events:none}
@@ -145,98 +144,6 @@ a{color:inherit;text-decoration:none}img,svg{display:block}
 </style>
 </head>
 <body>
-<!-- 인트로: 화면 가득 드라마 영상 + 반원 두 개 (신사우물갈비 첫 화면과 같은 방식) -->
-<style>
-html.gate-open{overflow:hidden}
-.gate{position:fixed;inset:0;z-index:60;background:#000;overflow:hidden;transition:opacity .3s ease-in}
-.gate video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.gate::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.22);pointer-events:none}
-.gate .disc{position:absolute;z-index:2;--d:min(90vw,46vh);width:var(--d);aspect-ratio:1;border-radius:50%;background:rgba(214,13,15,.6);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);color:#fff;display:flex;flex-direction:column;justify-content:center;transition:transform .3s cubic-bezier(.2,.7,.2,1),background-color .2s}
-.gate .disc b{text-shadow:0 1px 10px rgba(0,0,0,.35);font:400 max(28px,calc(var(--d) * .092))/1.12 var(--t);white-space:nowrap}
-.gate .disc small{display:flex;align-items:center;gap:6px;font:700 max(15px,calc(var(--d) * .034)) Pretendard,sans-serif;margin-top:12px}
-.gate .disc svg{width:.8em;height:.8em}
-.gate .l{left:calc(var(--d) / -2);top:30%;transform:translateY(-50%);padding-left:calc(var(--d) * .56)}
-.gate .r{right:calc(var(--d) / -2);top:72%;transform:translateY(-50%);padding-left:calc(var(--d) * .075)}
-@media (hover:hover) and (pointer:fine){.gate .disc:hover,.gate .disc:focus-visible{z-index:3;transform:translateY(-50%) scale(1.32);background:rgba(214,13,15,.72)}}
-.gate .disc:focus-visible{outline:3px solid #fff;outline-offset:4px}
-.gate .bar{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 0 18px;color:#fff}
-.gate .mark{display:grid;line-height:1;text-shadow:0 1px 10px rgba(0,0,0,.6)}.gate .mark span{font:700 20px/1 var(--n);letter-spacing:.03em}.gate .mark small{font:400 14px/1.3 var(--t)}
-.gate .skip,.gate .snd{min-height:44px;padding:0 16px;border-radius:999px;cursor:pointer;font:700 14px Pretendard,sans-serif}
-.gate .skip{background:#fff;color:var(--red);border:0}
-.gate .snd{position:absolute;z-index:3;left:18px;bottom:calc(18px + env(safe-area-inset-bottom));background:rgba(0,0,0,.55);color:#fff;border:1.5px solid rgba(255,255,255,.7)}
-.gate .skip:focus-visible,.gate .snd:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.gate.open{opacity:0}.gate.open .l{transform:translate(-100%,-50%)}.gate.open .r{transform:translate(100%,-50%)}
-.gate.gone{display:none}
-@media(min-width:900px) and (min-aspect-ratio:1/1){.gate .disc{--d:min(74vh,46vw)}.gate .l,.gate .r{top:50%}.gate .l{padding-left:calc(var(--d) * .6)}.gate .bar{padding:22px 28px 0 34px}.gate .snd{left:34px;bottom:28px}}
-
-/* 놀이공원 입구: 줄무늬 천막, 전구 간판, 입장권, 색종이 */
-.gate .awn{position:absolute;z-index:4;top:0;left:0;right:0;height:var(--ah);pointer-events:none;--ah:34px;--sw:44px;--q:calc(var(--sw) / 4);
- background:radial-gradient(circle var(--q) at 25% 0,var(--red) 96%,transparent 100%) 0 100%/var(--sw) var(--q) repeat-x,
-  radial-gradient(circle var(--q) at 75% 0,#fff 96%,transparent 100%) 0 100%/var(--sw) var(--q) repeat-x,
-  repeating-linear-gradient(90deg,var(--red) 0 calc(var(--sw) / 2),#fff calc(var(--sw) / 2) var(--sw)) 0 0/100% calc(100% - var(--q)) no-repeat;
- filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
-.gate .bar{top:34px}
-@media(min-width:900px) and (min-aspect-ratio:1/1){.gate .bar{top:48px}}
-.gate .bulbs{position:absolute;inset:-7px;pointer-events:none}
-.gate .bulbs i{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#FFE7A0;box-shadow:0 0 6px 2px rgba(255,200,61,.85);transform:rotate(var(--a)) translateY(calc(var(--d) / -2 - 7px));animation:bulb 1s steps(1) 3}
-.gate .bulbs i:nth-child(odd){animation-delay:.5s}
-@keyframes bulb{50%{background:#8a6a2a;box-shadow:none}}
-.gate .ticket{position:relative;white-space:nowrap;min-height:46px;padding:0 22px;border:0;cursor:pointer;color:#fff;background:var(--yel);color:var(--ink);font:400 16px/1 var(--t);display:flex;align-items:center;gap:10px;
- -webkit-mask:radial-gradient(circle 8px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 8px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat}
-.gate .ticket small{font:700 12px/1 var(--n);letter-spacing:.12em;padding-left:10px;border-left:2px dashed rgba(43,26,20,.45)}
-.gate .ticket:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.cft{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
-.cft i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:cft 1.4s cubic-bezier(.2,.6,.4,1) forwards}
-@keyframes cft{to{transform:translate(var(--x),calc(100vh + 40px)) rotate(var(--r));opacity:.9}}
-@media(min-width:900px) and (min-aspect-ratio:1/1){.gate .awn{--ah:48px;--sw:64px}.gate .bulbs i{width:12px;height:12px;margin:-6px}.gate .ticket{min-height:52px;font-size:18px;padding:0 26px}}
-@media(prefers-reduced-motion:reduce){.gate .bulbs i{animation:none}}
-</style>
-<div class="gate" id="gate" role="dialog" aria-label="마리마리닭강정 인트로 영상">
- <video id="gv" muted autoplay loop playsinline preload="auto" data-wide="v/eat-wide.mp4" data-wide-poster="v/eat-wide.jpg" data-tall="v/eat-tall.mp4" data-tall-poster="v/eat-tall.jpg" aria-label="마리마리닭강정 메뉴를 젓가락으로 집어 들고, 치즈가 쭉 늘어나는 장면"></video>
- <a class="disc l" href="#brand"><b>브랜드<br>소개</b><small>바로가기 <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></small></a>
- <a class="disc r" href="#menu"><b>메뉴/<br>매장안내</b><small>바로가기 <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></small></a>
- <div class="awn" aria-hidden="true"></div>
- <div class="langbar" role="group" aria-label="Language"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg><ul><li><button type="button" data-l="ko" data-s="한" lang="ko"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><g transform="translate(15 10)"><circle r="5" fill="#CD2E3A"/><path d="M-5 0a5 5 0 0 0 10 0a2.5 2.5 0 0 0-5 0a2.5 2.5 0 0 1-5 0z" fill="#0047A0" transform="rotate(33.7)"/></g><g fill="#000"><g transform="translate(15 10) rotate(-56.3) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="5" height=".8"/><rect x="-2.5" y="-.4" width="5" height=".8"/><rect x="-2.5" y=".8" width="5" height=".8"/></g><g transform="translate(15 10) rotate(56.3) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="5" height=".8"/><rect x="-2.5" y="-.4" width="2.2" height=".8"/><rect x=".3" y="-.4" width="2.2" height=".8"/><rect x="-2.5" y=".8" width="5" height=".8"/></g><g transform="translate(15 10) rotate(123.7) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="2.2" height=".8"/><rect x=".3" y="-1.6" width="2.2" height=".8"/><rect x="-2.5" y="-.4" width="5" height=".8"/><rect x="-2.5" y=".8" width="2.2" height=".8"/><rect x=".3" y=".8" width="2.2" height=".8"/></g><g transform="translate(15 10) rotate(-123.7) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="2.2" height=".8"/><rect x=".3" y="-1.6" width="2.2" height=".8"/><rect x="-2.5" y="-.4" width="2.2" height=".8"/><rect x=".3" y="-.4" width="2.2" height=".8"/><rect x="-2.5" y=".8" width="2.2" height=".8"/><rect x=".3" y=".8" width="2.2" height=".8"/></g></g></svg><span>한국어</span></button></li><li><button type="button" data-l="en" data-s="EN" lang="en"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#B22234"/><rect y="3.077" width="30" height="1.538" fill="#B22234"/><rect y="6.154" width="30" height="1.538" fill="#B22234"/><rect y="9.231" width="30" height="1.538" fill="#B22234"/><rect y="12.308" width="30" height="1.538" fill="#B22234"/><rect y="15.385" width="30" height="1.538" fill="#B22234"/><rect y="18.462" width="30" height="1.538" fill="#B22234"/><rect width="13" height="10.769" fill="#3C3B6E"/><circle cx="1.2" cy="1.1" r=".38" fill="#fff"/><circle cx="3.4" cy="1.1" r=".38" fill="#fff"/><circle cx="5.6" cy="1.1" r=".38" fill="#fff"/><circle cx="7.8" cy="1.1" r=".38" fill="#fff"/><circle cx="10.0" cy="1.1" r=".38" fill="#fff"/><circle cx="12.2" cy="1.1" r=".38" fill="#fff"/><circle cx="2.3" cy="2.3" r=".38" fill="#fff"/><circle cx="4.5" cy="2.3" r=".38" fill="#fff"/><circle cx="6.7" cy="2.3" r=".38" fill="#fff"/><circle cx="8.9" cy="2.3" r=".38" fill="#fff"/><circle cx="11.1" cy="2.3" r=".38" fill="#fff"/><circle cx="1.2" cy="3.5" r=".38" fill="#fff"/><circle cx="3.4" cy="3.5" r=".38" fill="#fff"/><circle cx="5.6" cy="3.5" r=".38" fill="#fff"/><circle cx="7.8" cy="3.5" r=".38" fill="#fff"/><circle cx="10.0" cy="3.5" r=".38" fill="#fff"/><circle cx="12.2" cy="3.5" r=".38" fill="#fff"/><circle cx="2.3" cy="4.7" r=".38" fill="#fff"/><circle cx="4.5" cy="4.7" r=".38" fill="#fff"/><circle cx="6.7" cy="4.7" r=".38" fill="#fff"/><circle cx="8.9" cy="4.7" r=".38" fill="#fff"/><circle cx="11.1" cy="4.7" r=".38" fill="#fff"/><circle cx="1.2" cy="5.9" r=".38" fill="#fff"/><circle cx="3.4" cy="5.9" r=".38" fill="#fff"/><circle cx="5.6" cy="5.9" r=".38" fill="#fff"/><circle cx="7.8" cy="5.9" r=".38" fill="#fff"/><circle cx="10.0" cy="5.9" r=".38" fill="#fff"/><circle cx="12.2" cy="5.9" r=".38" fill="#fff"/><circle cx="2.3" cy="7.1" r=".38" fill="#fff"/><circle cx="4.5" cy="7.1" r=".38" fill="#fff"/><circle cx="6.7" cy="7.1" r=".38" fill="#fff"/><circle cx="8.9" cy="7.1" r=".38" fill="#fff"/><circle cx="11.1" cy="7.1" r=".38" fill="#fff"/><circle cx="1.2" cy="8.3" r=".38" fill="#fff"/><circle cx="3.4" cy="8.3" r=".38" fill="#fff"/><circle cx="5.6" cy="8.3" r=".38" fill="#fff"/><circle cx="7.8" cy="8.3" r=".38" fill="#fff"/><circle cx="10.0" cy="8.3" r=".38" fill="#fff"/><circle cx="12.2" cy="8.3" r=".38" fill="#fff"/><circle cx="2.3" cy="9.5" r=".38" fill="#fff"/><circle cx="4.5" cy="9.5" r=".38" fill="#fff"/><circle cx="6.7" cy="9.5" r=".38" fill="#fff"/><circle cx="8.9" cy="9.5" r=".38" fill="#fff"/><circle cx="11.1" cy="9.5" r=".38" fill="#fff"/><circle cx="1.2" cy="10.7" r=".38" fill="#fff"/><circle cx="3.4" cy="10.7" r=".38" fill="#fff"/><circle cx="5.6" cy="10.7" r=".38" fill="#fff"/><circle cx="7.8" cy="10.7" r=".38" fill="#fff"/><circle cx="10.0" cy="10.7" r=".38" fill="#fff"/><circle cx="12.2" cy="10.7" r=".38" fill="#fff"/></svg><span>English</span></button></li><li><button type="button" data-l="zh" data-s="中" lang="zh-Hans"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#EE1C25"/><path d="M5.00 2.00 L5.67 4.07 L7.85 4.07 L6.09 5.35 L6.76 7.43 L5.00 6.15 L3.24 7.43 L3.91 5.35 L2.15 4.07 L4.33 4.07Z" fill="#FFFF00"/><path d="M10.39 1.08 L10.33 1.80 L11.00 2.09 L10.29 2.25 L10.22 2.97 L9.85 2.35 L9.14 2.52 L9.62 1.97 L9.25 1.34 L9.91 1.63Z" fill="#FFFF00"/><path d="M12.71 3.29 L12.38 3.94 L12.89 4.45 L12.17 4.34 L11.84 4.99 L11.73 4.27 L11.01 4.16 L11.66 3.83 L11.55 3.11 L12.06 3.62Z" fill="#FFFF00"/><path d="M12.94 6.66 L12.37 7.11 L12.62 7.79 L12.01 7.38 L11.44 7.83 L11.64 7.13 L11.04 6.72 L11.76 6.70 L11.97 6.00 L12.21 6.68Z" fill="#FFFF00"/><path d="M10.34 8.06 L10.32 8.79 L11.00 9.03 L10.30 9.24 L10.28 9.96 L9.87 9.36 L9.17 9.56 L9.62 8.99 L9.21 8.38 L9.89 8.63Z" fill="#FFFF00"/></svg><span>中文</span></button></li><li><button type="button" data-l="vi" data-s="VI" lang="vi"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#DA251D"/><path d="M15.00 4.60 L16.35 8.75 L20.71 8.75 L17.18 11.31 L18.53 15.45 L15.00 12.89 L11.47 15.45 L12.82 11.31 L9.29 8.75 L13.65 8.75Z" fill="#FFFF00"/></svg><span>Tiếng Việt</span></button></li><li><button type="button" data-l="th" data-s="TH" lang="th"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#A51931"/><rect y="3.33" width="30" height="13.34" fill="#F4F5F8"/><rect y="6.67" width="30" height="6.66" fill="#2D2A4A"/></svg><span>ไทย</span></button></li><li><button type="button" data-l="uz" data-s="UZ" lang="uz"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#1EB53A"/><rect width="30" height="13.6" fill="#CE1126"/><rect width="30" height="13.1" fill="#fff"/><rect width="30" height="6.9" fill="#CE1126"/><rect width="30" height="6.4" fill="#0099B5"/><circle cx="4.6" cy="3.2" r="2.1" fill="#fff"/><circle cx="5.4" cy="3.2" r="1.8" fill="#0099B5"/><circle cx="8.3" cy="4.6" r=".45" fill="#fff"/><circle cx="9.7" cy="4.6" r=".45" fill="#fff"/><circle cx="11.1" cy="4.6" r=".45" fill="#fff"/><circle cx="9.7" cy="3.2" r=".45" fill="#fff"/><circle cx="11.1" cy="3.2" r=".45" fill="#fff"/><circle cx="11.1" cy="1.8" r=".45" fill="#fff"/></svg><span>Oʻzbekcha</span></button></li><li><button type="button" data-l="fil" data-s="PH" lang="fil"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="10" fill="#0038A8"/><rect y="10" width="30" height="10" fill="#CE1126"/><path d="M0 0L17.32 10L0 20Z" fill="#fff"/><circle cx="5.8" cy="10" r="2.1" fill="#FCD116"/><circle cx="1.7" cy="2.7" r=".75" fill="#FCD116"/><circle cx="1.7" cy="17.3" r=".75" fill="#FCD116"/><circle cx="14.2" cy="10" r=".75" fill="#FCD116"/></svg><span>Filipino</span></button></li></ul></div>
- <div class="bar"><span class="mark"><span>MARI MARI</span><small>닭강정</small></span><a class="ticket" id="naver" href="https://naver.me/FFqd7lYw" target="_blank" rel="noopener">이벤트 입장권<small>NAVER PLACE</small></a></div>
-</div>
-<noscript><style>.gate{display:none!important}html.gate-open{overflow:auto}</style></noscript>
-<script>
-{
- const html=document.documentElement, gate=document.getElementById('gate'), gv=document.getElementById('gv');
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const stop=()=>{ gv.pause(); gv.removeAttribute('src'); gv.load(); };
- /* 첫 화면 영상이 먼저 다 받아지도록, 아래 캐릭터 영상은 입장한 뒤에 불러옴 */
- const heroV=()=>{ const h=document.getElementById('hero-v'); if(h&&!h.src&&h.dataset.src){ h.src=h.dataset.src; if(!reduce) h.play().catch(()=>{}); } };
- const done=()=>{ gate.classList.add('gone'); html.classList.remove('gate-open'); stop(); heroV(); };
- /* 들어올 때마다 첫 화면(인트로)을 보여 줌. 주소 끝의 #표시는 지움 */
- const openGate=()=>{
-  gate.classList.remove('gone','open'); html.classList.add('gate-open');
-  const wide=matchMedia('(min-aspect-ratio: 1/1)').matches;
-  gv.poster=wide?gv.dataset.widePoster:gv.dataset.tallPoster;
-  if(!reduce){ gv.src=wide?gv.dataset.wide:gv.dataset.tall; gv.play().catch(()=>{}); } else gv.removeAttribute('autoplay');
- };
- if(location.hash) try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
- openGate();
- /* 홈페이지 안에서 로고를 누르면 첫 화면으로 다시 */
- addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.hd .logo').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); scrollTo(0,0); openGate(); })));
- gate.querySelectorAll('.disc').forEach(d=>{ const w=document.createElement('span'); w.className='bulbs'; w.setAttribute('aria-hidden','true');
-   for(let k=0;k<28;k++){ const i=document.createElement('i'); i.style.setProperty('--a',(k*360/28)+'deg'); w.appendChild(i); } d.appendChild(w); });
- const party=()=>{ if(reduce) return; const c=document.createElement('div'); c.className='cft'; const cols=['#D60D0F','#FFC83D','#fff','#D60D0F','#2B1A14'];
-   for(let k=0;k<70;k++){ const i=document.createElement('i'); i.style.left=Math.random()*100+'vw'; i.style.background=cols[k%5];
-     i.style.setProperty('--x',(Math.random()*160-80)+'px'); i.style.setProperty('--r',(Math.random()*900-450)+'deg'); i.style.animationDelay=(Math.random()*.35)+'s'; c.appendChild(i); }
-   document.body.appendChild(c); setTimeout(()=>c.remove(),2000); };
- const close=(instant,target)=>{
-  party();
-  const after=()=>{ done(); const pg=target==='#menu'?'menu':'brand'; if(window.mmGo) mmGo(pg); else html.dataset.pg=pg; };
-  if(instant||reduce) return after();
-  gate.classList.add('open'); setTimeout(after,320);
- };
- /* 네이버 입장하기: 새 창으로 네이버 플레이스 */
- gate.querySelectorAll('.disc').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); close(false,a.getAttribute('href')); }));
- document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!gate.classList.contains('gone')) close(true); });
-}
-</script>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
   <symbol id="mari" viewBox="0 0 240 250">
@@ -292,43 +199,54 @@ html.gate-open{overflow:hidden}
 <style>
 .hero{position:relative;background:#fff;overflow:hidden}
 .hero .w{display:grid;justify-items:center;text-align:center;padding-top:20px;padding-bottom:56px}
-.hero .art{position:relative;width:100%;max-width:560px;margin-top:8px;aspect-ratio:4/5;border-radius:32px;overflow:hidden;background:var(--red);box-shadow:0 0 0 4px var(--red)}
+.hero .art{position:relative;overflow:hidden;background:var(--red)}
 .hero .art video{width:100%;height:100%;object-fit:cover;display:block}
 .hero .price{display:inline-flex;align-items:baseline;gap:8px;margin-top:18px;padding:10px 20px;border-radius:999px;background:var(--red);color:#fff;font:400 16px/1 var(--t)}
 .hero .price b{font:700 24px/1 var(--n)}
-.hero h1{margin-top:20px}
-.hero .mc{display:block;width:clamp(128px,36vw,190px);height:auto;margin:0 auto 6px;overflow:visible;animation:bob 3.2s ease-in-out infinite alternate}
-.hero .mc .fl{transform-box:fill-box;transform-origin:50% 100%;animation:fire 2.4s ease-in-out infinite alternate}
-.hero .mc .ey{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5s infinite}
-@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-7px)}}
-@keyframes fire{0%{transform:rotate(-2deg) scaleY(.97)}100%{transform:rotate(2deg) scaleY(1.04)}}
-@keyframes blink{0%,90%,96%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}}
-@media(min-width:900px){.hero .mc{margin:0 0 8px}}
-@media(max-width:899px){.hero .txt{order:-1}.hero .art{margin-top:28px}}
-.hero h1{font-size:clamp(40px,11vw,76px);margin-top:10px}
+/* 첫 화면: 음식 영상이 먼저 크게, 그 아래 가격·전화·영업시간·메뉴 */
+@media(max-width:899px){.hero .w{padding-top:0;padding-bottom:30px}.hero .art{width:calc(100% + var(--pad) * 2);margin:0 calc(var(--pad) * -1);height:38vh;height:38svh;min-height:220px}.hero .txt .price{margin:16px 0 0}}
+.hero h1{font-size:clamp(34px,9.6vw,68px);margin-top:12px}
 .hero h1 em{font-style:normal;color:var(--red)}
 .hero .sub{margin-top:14px;font-size:17px;font-weight:700;color:var(--ink)}
 .hero .sub b{color:var(--red)}
-.hero .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
-.hero .tel{margin-top:14px;font:600 15px/1 var(--n);color:var(--sub)}
-@media(min-width:900px){.hero .w{grid-template-columns:minmax(0,1fr) minmax(0,1fr);text-align:left;justify-items:start;align-items:center;padding-top:28px;padding-bottom:80px}.hero .art{justify-self:center;margin:0;width:min(100%,420px);aspect-ratio:9/16;max-height:78vh}.hero .txt{order:-1}.hero .acts{justify-content:flex-start}.hero .lb{margin-top:0}}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+.hero .tel{margin-top:10px;font:600 15px/1.4 var(--n);color:var(--ink)}
+.hero .ticket{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:14px;padding:0 20px;border-radius:12px;background:var(--yel);color:var(--ink);font:400 16px/1 var(--t)}
+.hero .ticket small{font:700 12px/1 var(--n);letter-spacing:.12em;padding-left:10px;border-left:2px dashed rgba(43,26,20,.45)}
+@media(max-width:480px){.hero .acts{flex-wrap:nowrap;gap:8px}.hero .acts .btn{padding:0 16px;font-size:16px}}
+@media(min-width:900px){.hero .w{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;text-align:left;justify-items:start;align-items:center;padding-top:32px;padding-bottom:48px}.hero .art{width:100%;aspect-ratio:4/3;max-height:72vh;border-radius:32px}.hero .txt .price{margin-top:0}.hero .acts{justify-content:flex-start}}
+/* 첫 화면 바로 아래: 대표 메뉴와 가격 */
+.pick{padding:0 0 clamp(32px,6vw,64px)}
+.pick ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pick a{display:grid;gap:6px;height:100%;align-content:start;text-align:center;border-radius:18px;padding:10px 10px 14px;background:var(--cream)}
+.pick img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.pick b{font:400 18px/1.25 var(--t)}.pick b small{display:none}
+.pick .p{font:700 22px/1 var(--n);color:var(--red)}.pick .p span{font:400 14px/1 var(--t)}
+@media(min-width:700px){.pick ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
 </style>
 <div class="pg" id="pg-brand" data-pg="brand">
 <section class="hero" id="top">
  <div class="w">
   <div class="art">
-   <video id="hero-v" data-src="v/hero-clay.mp4" poster="v/hero-clay.jpg" muted loop playsinline preload="none" aria-label="마리마리 닭 캐릭터가 즉석카메라로 셀카를 찍고, 새우 캐릭터와 껴안고 함께 사진을 남기는 클레이 애니메이션"></video>
+   <video id="hero-v" src="v/eat-wide.mp4" poster="v/eat-wide.jpg" muted autoplay loop playsinline aria-label="마리마리닭강정 메뉴를 젓가락으로 집어 들고, 치즈가 쭉 늘어나는 장면"></video>
+   <script>if(matchMedia('(prefers-reduced-motion: reduce)').matches){ const v=document.getElementById('hero-v'); v.removeAttribute('autoplay'); v.pause(); }</script>
   </div>
   <div class="txt">
-   <img class="mc" src="img/mari.png" width="355" height="431" alt="빨간 불꽃 방패 앞에 선 흰 닭, 마리마리 캐릭터" fetchpriority="high">
    <p class="price">후라이드 한마리 500g <b>9,900</b>원</p>
    <h1>아빠가 딸을 위해<br>만든 <em>닭강정</em></h1>
    <p class="sub"><b>100% 통닭다리살</b> 순살,<br>주문 즉시 버무림 · <b>전화 주문 가능</b></p>
-   <div class="acts"><a class="btn r" href="tel:041-417-5957">불당본점 전화주문</a><a class="btn o" href="#menu">메뉴 보기</a></div>
    <p class="tel">불당본점 041-417-5957 · 매일 14:00~23:00</p>
+   <div class="acts"><a class="btn r" href="tel:041-417-5957">불당본점 전화주문</a><a class="btn o" href="#menu">메뉴 보기</a></div>
+   <a class="ticket" href="https://naver.me/FFqd7lYw" target="_blank" rel="noopener">이벤트 입장권<small>NAVER PLACE</small></a>
   </div>
  </div>
 </section>
+<div class="pick"><div class="w"><ul>
+ <li><a href="#menu"><img src="img/m-fried.jpg?v=2" width="1080" height="1080" alt="접시에 담긴 후라이드 닭강정"><b>후라이드 한마리</b><p class="p">9,900<span>원</span></p></a></li>
+ <li><a href="#menu"><img src="img/m-yangnyeom.jpg" width="600" height="600" alt="깨를 뿌린 시그니처 양념 닭강정"><b>시그니처 양념닭강정</b><p class="p">10,900<span>원</span></p></a></li>
+ <li><a href="#menu"><img src="img/m-supreme.jpg" width="600" height="600" alt="빨간 양념 위에 흰 소스를 뿌린 슈프림 닭강정"><b>시그니처 슈프림</b><p class="p">11,900<span>원</span></p></a></li>
+ <li><a href="#menu"><img src="img/m-onion.jpg?v=2" width="1080" height="1080" alt="채 썬 양파와 소스를 올린 양파슈프림 닭강정"><b>양파슈프림</b><p class="p">12,900<span>원</span></p></a></li>
+</ul></div></div>
 <div class="check" aria-hidden="true"></div>
 
 <style>
@@ -340,10 +258,7 @@ html.gate-open{overflow:hidden}
  position:relative;overflow:hidden;background:var(--fibre),radial-gradient(120% 80% at 20% 0%,var(--cream) 55%,var(--page2) 100%)}
 .trip .w{text-align:center}
 .trip .sub{margin-top:14px;font:400 clamp(20px,5.2vw,28px)/1.4 var(--t);color:var(--red)}
-.trip .album{list-style:none;margin:30px 0 0;padding:26px 8vw 34px;display:grid;grid-auto-flow:column;grid-auto-columns:58vw;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.trip .album::-webkit-scrollbar{display:none}
-.trip .album li{scroll-snap-align:center}
-.trip .swipe{margin-top:2px;font-size:14px;font-weight:700;color:var(--sub)}
+.trip .album{list-style:none;margin:30px 0 0;padding:0 calc(var(--pad) + 4px) 34px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 26px}
 .trip .unit{all:unset;display:block;position:relative;width:100%;cursor:zoom-in;perspective:1100px;perspective-origin:50% calc(100% - 26px);padding-bottom:26px;-webkit-tap-highlight-color:transparent}
 .trip .unit:focus-visible{outline:2px dashed var(--ink);outline-offset:4px}
 .trip .scene{position:relative;display:block;aspect-ratio:2/3;transform-style:preserve-3d}
@@ -364,8 +279,8 @@ html.gate-open{overflow:hidden}
 @media(min-width:900px){
  .trip .album{display:grid;grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px 48px;max-width:1080px;margin:56px auto 0;overflow:visible;padding:0 var(--pad)}
  .trip .tab{font-size:19px;padding:11px 20px 10px}
- .trip .swipe{display:none}
 }
+@media(max-width:899px){.trip .tab{font-size:14px;padding:8px 11px 7px}.trip .home{grid-column:1/-1;justify-self:center;width:calc(50% - 13px)}}
 @media(prefers-reduced-motion:reduce){.trip .layer{transition:none!important}}
 .tv{border:0;padding:0;background:transparent;max-width:min(92vw,520px);width:100%;overflow:visible}
 .tv::backdrop{background:rgb(42 26 18/.76)}
@@ -385,7 +300,6 @@ html.gate-open{overflow:hidden}
   <p class="sub">우리 딸이 맛있게 먹는다고 생각하고 만듭니다.</p>
  </div>
  <ul class="album"><li><button type="button" class="unit" data-full="img/trip-namsan.jpg"><span class="scene"><span class="layer back"><img src="img/pop-namsan-back.webp" width="540" height="810" alt=""></span><span class="layer front"><img src="img/pop-namsan-front.webp" width="540" height="810" alt="벚꽃 핀 남산 길에서 딸이 닭강정 가게를 가리키고 아빠가 웃는 그림"></span><span class="layer tab">서울 남산</span></span></button></li><li><button type="button" class="unit" data-full="img/trip-busan.jpg"><span class="scene"><span class="layer back"><img src="img/pop-busan-back.webp" width="540" height="810" alt="" loading="lazy"></span><span class="layer front"><img src="img/pop-busan-front.webp" width="540" height="810" alt="바닷가 가게에서 아빠가 닭강정 상자를 받고 딸이 신나서 손을 뻗는 그림" loading="lazy"></span><span class="layer tab">부산 광안리</span></span></button></li><li><button type="button" class="unit" data-full="img/trip-hanok.jpg"><span class="scene"><span class="layer back"><img src="img/pop-hanok-back.webp" width="540" height="810" alt="" loading="lazy"></span><span class="layer front"><img src="img/pop-hanok-front.webp" width="540" height="810" alt="눈 내린 한옥 골목에서 김이 나는 닭강정을 든 아빠와 딸이 웃는 그림" loading="lazy"></span><span class="layer tab">눈 내린 한옥마을</span></span></button></li><li><button type="button" class="unit" data-full="img/trip-gyeongju.jpg"><span class="scene"><span class="layer back"><img src="img/pop-gyeongju-back.webp" width="540" height="810" alt="" loading="lazy"></span><span class="layer front"><img src="img/pop-gyeongju-front.webp" width="540" height="810" alt="코스모스 길에서 닭강정 상자를 든 아빠와 딸이 함께 걷는 그림" loading="lazy"></span><span class="layer tab">경주 첨성대</span></span></button></li><li><button type="button" class="unit" data-full="img/trip-jeju.jpg"><span class="scene"><span class="layer back"><img src="img/pop-jeju-back.webp" width="540" height="810" alt="" loading="lazy"></span><span class="layer front"><img src="img/pop-jeju-front.webp" width="540" height="810" alt="제주 돌담에 앉은 아빠에게 딸이 닭강정을 먹여 주는 그림" loading="lazy"></span><span class="layer tab">제주 유채꽃길</span></span></button></li><li><button type="button" class="unit" data-full="img/trip-yeosu.jpg"><span class="scene"><span class="layer back"><img src="img/pop-yeosu-back.webp" width="540" height="810" alt="" loading="lazy"></span><span class="layer front"><img src="img/pop-yeosu-front.webp" width="540" height="810" alt="밤바다 앞 닭강정 수레로 딸이 아빠 옷자락을 끄는 그림" loading="lazy"></span><span class="layer tab">여수 밤바다</span></span></button></li><li><button type="button" class="unit" data-full="img/trip-farm.jpg"><span class="scene"><span class="layer back"><img src="img/pop-farm-back.webp" width="540" height="810" alt="" loading="lazy"></span><span class="layer front"><img src="img/pop-farm-front.webp" width="540" height="810" alt="양이 아빠의 손수건을 물어당기고 딸이 웃는 그림" loading="lazy"></span><span class="layer tab">대관령 양떼목장</span></span></button></li><li><button type="button" class="unit" data-full="img/trip-maple.jpg"><span class="scene"><span class="layer back"><img src="img/pop-maple-back.webp" width="540" height="810" alt="" loading="lazy"></span><span class="layer front"><img src="img/pop-maple-front.webp" width="540" height="810" alt="단풍길에서 아빠가 닭강정 상자를 내밀고 딸이 쉿 하며 웃는 그림" loading="lazy"></span><span class="layer tab">단풍길</span></span></button></li><li class="home"><button type="button" class="unit" data-full="img/trip-store.jpg"><span class="scene"><span class="layer back"><img src="img/pop-store-back.webp" width="540" height="810" alt="" loading="lazy"></span><span class="layer front"><img src="img/pop-store-front.webp" width="540" height="810" alt="마리마리닭강정 가게 앞에서 딸을 목말 태운 아빠 그림" loading="lazy"></span><span class="layer tab">마리마리 불당본점</span></span></button></li></ul>
- <div class="w"><p class="swipe">옆으로 넘겨 보세요 →</p></div>
  <dialog class="tv" id="tv" aria-label="사진 크게 보기"><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="x" aria-label="닫기">×</button><button type="button" class="pv" aria-label="이전 사진">‹</button><button type="button" class="nx" aria-label="다음 사진">›</button></dialog>
 </section>
 <script>
@@ -436,7 +350,7 @@ html.gate-open{overflow:hidden}
 </section>
 
 <style>
-.menu .tabs{display:flex;gap:8px;margin-top:28px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.menu .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding-bottom:4px}
 .menu .tabs button{flex:none;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2.5px var(--red);color:var(--red);font:400 17px var(--t);cursor:pointer}
 .menu .tabs button[aria-pressed=true]{background:var(--red);color:#fff}
 .menu .tabs button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
@@ -511,11 +425,9 @@ html.gate-open{overflow:hidden}
 <div class="check" aria-hidden="true"></div>
 
 <style>
-.chars .row{display:flex;gap:12px;margin:32px calc(var(--pad)*-1) 0;padding:0 var(--pad) 8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.chars .row::-webkit-scrollbar{display:none}
-.chars figure{flex:0 0 62%;margin:0;scroll-snap-align:start;border-radius:24px;overflow:hidden;box-shadow:inset 0 0 0 3px var(--red)}
+.chars .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,16px);margin-top:28px;max-width:760px}
+.chars figure{margin:0;border-radius:clamp(12px,3vw,24px);overflow:hidden}
 .chars img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;display:block}
-@media(min-width:900px){.chars .row{margin:32px 0 0;padding:0;overflow:visible}.chars figure{flex:1 1 0}}
 </style>
 <section class="blk chars" id="character">
  <div class="w">
@@ -570,9 +482,9 @@ html.gate-open{overflow:hidden}
 <div class="pg" id="pg-menu" data-pg="menu">
 <!--pour-->
 <style>
-/* 소스 붓기: 스크롤에 맞춰 후라이드 → 양념 → 슈프림 */
-.pour{height:460vh;position:relative;background:var(--cream)}
-.pour .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+/* 소스 붓기: 후라이드 → 양념 → 슈프림. 화면을 붙잡지 않고 저절로 한 번 재생 (스크롤은 평소대로) */
+.pour{position:relative;background:var(--cream)}
+.pour .stage{position:relative;height:100vh;height:100svh;overflow:hidden}
 .pour .lay,.pour .edge{position:absolute;inset:0}
 .pour .lay{background:#fff;color:var(--red)}.pour .lay.r{background:var(--red);color:#fff}.pour .lay.c{background:var(--cream);color:var(--red)}
 .pour .word{position:absolute;left:0;right:0;transform:translateY(-50%);text-align:center;font-family:var(--t);font-weight:400;line-height:1;white-space:nowrap}
@@ -593,7 +505,7 @@ html.gate-open{overflow:hidden}
  <div class="stage"><i class="probe"></i>
  <div class="lay"><p class="word">후라이드</p><div class="cap"><h3>후라이드 한마리</h3><p class="p">9,900<span>원</span></p><p class="d">쌀파우더 물반죽을 입혀 바삭하게 튀긴 기본 닭강정</p></div></div>
  <div class="edge" style="background:#8E0A08"></div>
- <div class="lay r"><p class="word">양념</p><div class="cap"><h3>시그니처 양념닭강정</h3><p class="p">10,900<span>원</span></p><p class="d">맵기 선택: 순한(아이들) · 보통(신라면) · 매운(핵매운)</p></div></div>
+ <div class="lay r"><p class="word">양념</p><div class="cap"><h3>시그니처 양념닭강정</h3><p class="p">10,900<span>원</span></p><p class="d">맵기 선택: 순한맛(아이들) · 보통맛(신라면 정도) · 매운맛</p></div></div>
  <div class="edge" style="background:#F0D9BF"></div>
  <div class="lay r c"><p class="word">슈프림</p><div class="cap"><h3>시그니처 슈프림</h3><p class="p">11,900<span>원</span></p><p class="d">양념 위에 달콤한 슈프림 소스를 듬뿍</p></div></div>
  <canvas role="img" aria-label="후라이드 닭강정 접시 위로 빨간 양념과 흰 슈프림 소스가 차례로 뿌려지는 장면"></canvas>
@@ -674,12 +586,12 @@ void main(){
  gl_FragColor=o;}
 </script>
 <script>
-/* 소스 붓기 장면: 사진 3장을 겹쳐 두고 스크롤 위치만큼 소스를 흘림 (WebGL이 안 되면 사진만 바뀜) */
+/* 소스 붓기 장면: 사진 3장을 겹쳐 두고, 화면에 보이면 8초 동안 소스를 흘림 (WebGL이 안 되면 사진만 바뀜) */
 {
 const sec=document.getElementById('pour'),stage=sec.querySelector('.stage'),cv=sec.querySelector('canvas'),probe=sec.querySelector('.probe'),skip=sec.querySelector('.skip');
 const edges=sec.querySelectorAll('.edge'),reds=sec.querySelectorAll('.lay.r'),words=sec.querySelectorAll('.word'),caps=sec.querySelectorAll('.cap'),hd=document.querySelector('.hd');
 const SRC=['img/pour-fried.webp','img/pour-yangnyeom.webp','img/pour-supreme.webp','img/pour-mask.jpg'],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let W=0,H=0,s=1,ox=0,oy=0,P=0,goal=0,gl=null,U={},ready=false,last=-1,run=false,fb=[],begun=false;
+let W=0,H=0,s=1,ox=0,oy=0,P=0,prev=0,gl=null,U={},ready=false,last=-1,run=false,fb=[],begun=false;
 const cl=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a)));
 /* 위 메뉴줄과 폰 아래 전화 버튼을 뺀 나머지 자리에 배치 */
 function size(){W=stage.clientWidth;H=stage.clientHeight;if(!W||!H)return;
@@ -707,11 +619,12 @@ function draw(t){const p1=cl(P,.04,.47),p2=cl(P,.55,.93),c1=cl(p1,.1,.85),c2=cl(
  if(gl){gl.uniform1f(U.p1,p1);gl.uniform1f(U.p2,p2);gl.uniform1f(U.tm,still?0:t/1000%600);gl.drawArrays(5,0,4)}
  else fb.forEach((im,i)=>{im.style.opacity=i===(p2>.5?2:p1>.5?1:0)?1:0})}
 function tick(t){const r=sec.getBoundingClientRect();
- if(!r.height||r.bottom<0||r.top>innerHeight){run=false;return}
- goal=cl(-r.top,0,r.height-H);P+=still?goal-P:(goal-P)*.16;if(Math.abs(goal-P)<.0004)P=goal;
- const flow=!still&&((P>.04&&P<.46)||(P>.55&&P<.93));
- if(ready&&(P!==last||flow)){draw(t);last=P}
- if(P!==goal||flow||!ready||last!==P)requestAnimationFrame(tick);else run=false}
+ if(!r.height||r.bottom<0||r.top>innerHeight){run=false;prev=0;return}
+ const dt=prev?Math.min(50,t-prev):0;prev=t;
+ if(still)P=1;else if(ready&&r.top<innerHeight*.6)P=Math.min(1,P+dt/8000);
+ if(P===1)sec.dataset.done='1';
+ if(ready&&P!==last){draw(t);last=P}
+ if(P<1||!ready||last!==P)requestAnimationFrame(tick);else{run=false;prev=0}}
 function kick(){if(begun&&!run){run=true;requestAnimationFrame(tick)}}
 function fallback(){gl=null;cv.style.display='none';if(!fb.length)fb=SRC.slice(0,3).map(u=>{const i=new Image;i.src=u;i.alt='';i.className='fb';stage.insertBefore(i,skip);return i});ready=true;size()}
 async function begin(){if(begun)return;begun=true;
@@ -762,7 +675,6 @@ html.ym #menu .rail{background:var(--cream)}
   </div>
   <p class="ride">원하는 메뉴를 눌러 보세요</p>
   <div class="rail">
-  <button class="tn prev" type="button" aria-label="이전 메뉴">‹</button><button class="tn next" type="button" aria-label="다음 메뉴">›</button>
   <div class="grid train" id="mgrid">
 <div class="loco" aria-hidden="true"><svg viewBox="0 0 220 190" width="220" height="190">
  <g stroke="#2B1A14" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
@@ -789,13 +701,15 @@ html.ym #menu .rail{background:var(--cream)}
  </g>
 </svg></div>
    <div class="card big" data-k="g"><span class="bd">대표 메뉴</span><div class="dot"><span class="phw"><img class="ph" src="img/m-fried.jpg?v=2" width="1080" height="1080" alt="접시에 담긴 후라이드 닭강정" loading="lazy"></span></div><b>후라이드 한마리<small>500g · 치킨무·음료 별도</small></b><span class="ds">쌀파우더 물반죽을 입혀 바삭하게 튀긴 기본 닭강정</span><p class="p">9,900<span>원</span></p></div>
-   <div class="card" data-k="g"><span class="phw"><img class="ph" src="img/m-yangnyeom.jpg" width="600" height="600" alt="깨를 뿌린 시그니처 양념 닭강정" loading="lazy"></span><b>시그니처 양념닭강정</b><span class="ds">맵기 선택: 순한(아이들) · 보통(신라면) · 매운(핵매운)</span><p class="p">10,900<span>원</span></p></div>
+   <div class="card" data-k="g"><span class="phw"><img class="ph" src="img/m-yangnyeom.jpg" width="600" height="600" alt="깨를 뿌린 시그니처 양념 닭강정" loading="lazy"></span><b>시그니처 양념닭강정</b><span class="ds">맵기 선택: 순한맛(아이들) · 보통맛(신라면 정도) · 매운맛</span><p class="p">10,900<span>원</span></p></div>
    <div class="card" data-k="g"><span class="phw"><img class="ph" src="img/m-onion.jpg?v=2" width="1080" height="1080" alt="채 썬 양파와 소스를 올린 양파슈프림 닭강정" loading="lazy"></span><b>양파슈프림</b><span class="ds">바삭하게 튀긴 후라이드에 양파 슬라이스를 듬뿍 올리고, 상큼한 양파슈프림 소스를 뿌려 담아낸 강정</span><p class="p">12,900<span>원</span></p></div>
-   <div class="card" data-k="g"><span class="phw"><img class="ph" src="img/m-supreme.jpg" width="600" height="600" alt="빨간 양념 위에 흰 소스를 뿌린 슈프림 닭강정" loading="lazy"></span><b>시그니처 슈프림</b><span class="ds">시그니처 양념에 달콤한 슈프림 소스를 듬뿍 뿌려 담아낸 강정 · 순한/보통/매운</span><p class="p">11,900<span>원</span></p></div>
+   <div class="card" data-k="g"><span class="phw"><img class="ph" src="img/m-supreme.jpg" width="600" height="600" alt="빨간 양념 위에 흰 소스를 뿌린 슈프림 닭강정" loading="lazy"></span><b>시그니처 슈프림</b><span class="ds">시그니처 양념에 달콤한 슈프림 소스를 듬뿍 뿌려 담아낸 강정 · 순한맛/보통맛/매운맛</span><p class="p">11,900<span>원</span></p></div>
    <div class="card" data-k="g"><span class="phw"><img class="ph" src="img/m-cheese.jpg" width="600" height="600" alt="치즈 가루를 듬뿍 뿌린 치즈톡톡 프링클 닭강정" loading="lazy"></span><b>치즈톡톡 프링클</b><span class="ds">치즈 가루를 톡톡, 듬뿍 뿌렸어요</span><p class="p">11,900<span>원</span></p></div>
    <div class="card" data-k="g"><span class="phw"><img class="ph" src="img/m-gochumayo.jpg" width="600" height="600" alt="할라피뇨와 마요 소스를 올린 고추마요 닭강정" loading="lazy"></span><b>할라피뇨 고추마요</b><span class="ds">바삭한 후라이드에 고추마요 소스를 듬뿍 버무리고 할라피뇨로 토핑해 담아낸 강정</span><p class="p">11,900<span>원</span></p></div>
    <div class="card wide" data-k="g"><span class="phw"><img class="ph" src="img/m-ganjang.jpg" width="640" height="640" alt="접시에 담긴 윤기 나는 간장닭강정" loading="lazy"></span><b>간장닭강정</b><q>붓으로 한땀한땀 발라 만드는 간장닭강정</q><span class="ds">바삭한 후라이드에 특제 간장소스를 발라 만든 단짠의 역대급 간장강정</span><span class="pr">맛없으면 환불</span><p class="p">11,900<span>원</span></p></div>
-   <div class="card" data-k="s"><span class="phw"><img class="ph" src="img/m-shrimp.jpg" width="600" height="600" alt="접시에 담긴 바삭한 왕새우튀김" loading="lazy"></span><b>왕새우튀김<small>5가지 맛 중 선택 · 7ps</small></b><span class="ds">큰 새우 7마리를 바삭하게, 맛은 골라 드세요</span><ul class="fl" aria-label="왕새우튀김 맛"><li><img src="img/s-basak.jpg" width="480" height="480" alt="바사삭 왕새우튀김" loading="lazy"><span>바사삭</span></li><li><img src="img/s-yangnyeom.jpg" width="480" height="480" alt="양념 왕새우튀김" loading="lazy"><span>양념</span></li><li><img src="img/s-cream.jpg" width="480" height="480" alt="크림 왕새우튀김" loading="lazy"><span>크림</span></li><li><img src="img/s-gochumayo.jpg" width="480" height="480" alt="고추마요 왕새우튀김" loading="lazy"><span>고추마요</span></li></ul><p class="p">9,900<span>원</span></p></div>
+   <div class="card" data-k="s"><span class="phw"><img class="ph" src="img/m-combo.jpg" width="900" height="585" style="object-fit:cover" alt="상자에 담긴 닭강정과 새우튀김" loading="lazy"></span><b>닭새우콤보<small>닭강정 350g + 새우 7마리 · 2~3인 추천</small></b><span class="ds">닭과 새우 모두 맛을 골라 드세요</span><p class="p">16,900<span>원~</span></p></div>
+   <div class="card" data-k="s"><span class="phw four"><img class="ph" src="img/d-garlic.jpg" width="360" height="360" alt="갈릭치즈딥 소스 통" loading="lazy"><img class="ph" src="img/d-onion.jpg" width="360" height="360" alt="양파체다슈프림딥 소스 통" loading="lazy"><img class="ph" src="img/d-cheddar.jpg" width="360" height="360" alt="체다불마요딥 소스 통" loading="lazy"><img class="ph" src="img/d-chipotle.jpg" width="360" height="360" alt="시그니처 치폴레딥 소스 통" loading="lazy"></span><b>딥소스 4종 세트</b><span class="ds">갈릭치즈딥 · 양파체다슈프림딥 · 체다불마요딥 · 시그니처 치폴레딥</span><p class="p">4,900<span>원</span></p></div>
+   <div class="card" data-k="s"><span class="phw"><img class="ph" src="img/m-shrimp.jpg" width="600" height="600" alt="접시에 담긴 바삭한 왕새우튀김" loading="lazy"></span><b>왕새우튀김<small>4가지 맛 중 선택 · 7ps</small></b><span class="ds">큰 새우 7마리를 바삭하게, 맛은 골라 드세요</span><ul class="fl" aria-label="왕새우튀김 맛"><li><img src="img/s-basak.jpg" width="480" height="480" alt="바사삭 왕새우튀김" loading="lazy"><span>바사삭</span></li><li><img src="img/s-yangnyeom.jpg" width="480" height="480" alt="양념 왕새우튀김" loading="lazy"><span>양념</span></li><li><img src="img/s-cream.jpg" width="480" height="480" alt="크림 왕새우튀김" loading="lazy"><span>크림</span></li><li><img src="img/s-gochumayo.jpg" width="480" height="480" alt="고추마요 왕새우튀김" loading="lazy"><span>고추마요</span></li></ul><p class="p">9,900<span>원</span></p></div>
    <div class="card" data-k="s"><span class="phw"><img class="ph" src="img/s-yangnyeom.jpg" width="480" height="480" alt="양념 왕새우튀김" loading="lazy"></span><b>양념 왕새우튀김<small>7ps</small></b><span class="ds">바삭한 왕새우 7마리를 양념에 버무려</span><p class="p">9,900<span>원</span></p></div>
    <div class="card" data-k="s"><span class="phw"><img class="ph" src="img/s-cream.jpg" width="480" height="480" alt="크림 왕새우튀김" loading="lazy"></span><b>크림 왕새우튀김<small>7ps</small></b><span class="ds">바삭한 왕새우 7마리에 크림 소스</span><p class="p">9,900<span>원</span></p></div>
    <div class="card" data-k="s"><span class="phw"><img class="ph" src="img/s-gochumayo.jpg" width="480" height="480" alt="고추마요 왕새우튀김" loading="lazy"></span><b>고추마요 왕새우튀김<small>7ps</small></b><span class="ds">바삭한 왕새우 7마리에 고추마요</span><p class="p">9,900<span>원</span></p></div>
@@ -844,16 +758,15 @@ html.ym #menu .rail{background:var(--cream)}
 .heat b{display:block;margin-top:8px;font:400 22px/1.2 var(--t)}.heat .lvl p{margin-top:4px;font-size:15px;line-height:1.4;color:var(--sub);word-break:keep-all}
 /* 인스타 릴스 */
 .reels{padding-top:0;text-align:center}.reels .lead{margin-inline:auto}
-.reels ul{list-style:none;margin:24px calc(var(--pad)*-1) 0;padding:0 var(--pad) 6px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);scrollbar-width:none}
-.reels ul::-webkit-scrollbar{display:none}
-.reels li{flex:0 0 62%;scroll-snap-align:start}.reels li a{display:block;color:var(--ink)}
-.reels .pic{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/4;background:var(--cream)}
+.reels ul{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.reels li a{display:block;color:var(--ink)}
+.reels .pic{position:relative;border-radius:clamp(14px,3vw,24px);overflow:hidden;aspect-ratio:3/4;background:var(--cream)}
 .reels .pic img{display:block;width:100%;height:100%;object-fit:cover}
 .reels .pic svg{position:absolute;left:50%;top:58%;width:13%;transform:translate(-40%,-50%);filter:drop-shadow(0 1px 5px rgba(0,0,0,.4))}
-.reels li b{display:block;margin-top:12px;font:400 19px/1.25 var(--t)}
+.reels li b{display:block;margin-top:10px;font:400 clamp(14px,3.8vw,19px)/1.25 var(--t)}
 .reels .go{margin-top:26px;background:var(--red);color:#fff}
 .reels a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:24px}
-@media(min-width:900px){.reels ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:900px;margin-inline:auto;padding:0}.heat{max-width:900px;margin-inline:auto}.heat .lvls{gap:18px}.heat .lvl p{font-size:17px}}
+@media(min-width:900px){.reels ul{gap:24px;max-width:900px;margin-inline:auto}.heat{max-width:900px;margin-inline:auto}.heat .lvls{gap:18px}.heat .lvl p{font-size:17px}}
 </style>
 <section class="blk reels" id="reels">
  <div class="w">
@@ -909,17 +822,17 @@ html.ym #menu .rail{background:var(--cream)}
 .store .box{margin-top:32px;background:#fff;border:3px solid var(--red);border-radius:36px;padding:26px 22px;display:grid;gap:22px;position:relative}
 .store .shop{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:24px}
 .store .box h3{font-size:clamp(26px,7vw,36px)}
-.store dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px 14px;margin:0}
+.store dl{display:grid;grid-template-columns:fit-content(9em) minmax(0,1fr);gap:12px 14px;margin:0}
 .store dt{color:var(--red);font:400 17px/1.5 var(--t)}.store dd{margin:0}
+/* '휴' 자가 Jua 글꼴 파일에 없어 이 이름표만 기기 글꼴로 */
+.store dt.sys{font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-weight:700}
 .store .acts{display:flex;flex-wrap:wrap;gap:10px}
 .store .mini{position:absolute;right:18px;top:-38px;width:76px;height:76px;border-radius:50%;box-shadow:0 0 0 4px #fff}
 @media(min-width:900px){.store .box{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;padding:44px}.store .acts{grid-column:1/-1}.store .shop{grid-row:span 3;aspect-ratio:3/4}.store .mini{width:104px;height:104px;top:-52px;right:44px}}
-.store .gal{display:flex;gap:12px;margin:28px calc(var(--pad)*-1) 0;padding:0 var(--pad) 6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.store .gal::-webkit-scrollbar{display:none}
-.store .gal figure{flex:0 0 64%;margin:0;scroll-snap-align:start}
-.store .gal img{display:block;width:100%;height:auto;aspect-ratio:9/14;object-fit:cover;border-radius:24px;box-shadow:inset 0 0 0 3px var(--red)}
-.store .gal figcaption{margin-top:10px;text-align:center;font:400 17px/1.3 var(--t);color:var(--red)}
-@media(min-width:900px){.store .gal{margin:36px 0 0;padding:0;overflow:visible;gap:20px}.store .gal figure{flex:1 1 0}}
+.store .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,20px);margin-top:28px}
+.store .gal figure{margin:0}
+.store .gal img{display:block;width:100%;height:auto;aspect-ratio:9/14;object-fit:cover;border-radius:clamp(14px,3vw,24px)}
+.store .gal figcaption{margin-top:10px;text-align:center;font:400 clamp(14px,3.8vw,17px)/1.3 var(--t);color:var(--red)}
 </style>
 <style>
 .faq .list{margin-top:28px;display:grid;gap:10px}
@@ -937,7 +850,7 @@ html.ym #menu .rail{background:var(--cream)}
 <section class="blk faq" id="faq">
  <div class="w">
   <div class="hd2"><h2>자주 묻는 질문</h2><img class="pk" src="img/wheel.svg" width="140" height="160" alt="" loading="lazy"></div>
-  <div class="list"><details><summary>뼈 있는 닭강정도 있나요?</summary><div class="ans"><p>아니요. 100% 통닭다리살 순살만 씁니다.</p></div></details><details><summary>미리 만들어 둔 걸 주나요?</summary><div class="ans"><p>미리 양념을 버무려 놓지 않습니다. 주문이 들어오면 그때 버무립니다.</p></div></details><details><summary>얼마나 기다리면 되나요?</summary><div class="ans"><p>전화로 미리 주문해 주세요. 주문이 몰리는 시간엔 조금 더 걸릴 수 있으니, 전화 주실 때 픽업 시간을 여쭤봐 주세요.</p></div></details><details><summary>배달도 되나요?</summary><div class="ans"><p>배달의민족에서 배달 주문을 받습니다. 배달 가격은 수수료와 배달비 때문에 매장 가격과 다릅니다. 단체 주문은 50개부터 매장에서 직접 배달해 드립니다.</p></div></details><details><summary>맛을 두 가지 고를 수 있나요?</summary><div class="ans"><p>한마리반(750g)과 두마리(1kg)는 2가지 맛을 고를 수 있습니다. 맛을 바꾸면 추가금이 있습니다.</p></div></details><details><summary>치킨무와 음료는요?</summary><div class="ans"><p>치킨무와 음료는 별도입니다.</p></div></details><details><summary>단체 주문은 몇 개까지 되나요?</summary><div class="ans"><p>최대 500개까지 됩니다. 041-417-5957로 전화 주세요.</p></div></details><details><summary>주차는 어디에 하나요?</summary><div class="ans"><p>하나로마트 맞은편 불당파크푸르지오2단지 상가주차장을 이용해 주세요.</p></div></details></div>
+  <div class="list"><details><summary>뼈 있는 닭강정도 있나요?</summary><div class="ans"><p>아니요. 100% 통닭다리살 순살만 씁니다.</p></div></details><details><summary>미리 만들어 둔 걸 주나요?</summary><div class="ans"><p>미리 양념을 버무려 놓지 않습니다. 주문이 들어오면 그때 버무립니다.</p></div></details><details><summary>얼마나 기다리면 되나요?</summary><div class="ans"><p>전화로 미리 주문해 주세요. 주문이 몰리는 시간엔 조금 더 걸릴 수 있으니, 전화 주실 때 픽업 시간을 여쭤봐 주세요.</p></div></details><details><summary>배달도 되나요?</summary><div class="ans"><p>배달의민족에서 배달 주문을 받습니다. 배달 가격은 수수료와 배달비 때문에 매장 가격과 다릅니다. 단체 주문은 50개부터 매장에서 직접 배달해 드립니다.</p></div></details><details><summary>맛을 두 가지 고를 수 있나요?</summary><div class="ans"><p>한마리반(750g)과 두마리(1kg)는 2가지 맛을 고를 수 있습니다. 맛을 바꾸면 추가금이 있습니다.</p></div></details><details><summary>치킨무와 음료는요?</summary><div class="ans"><p>치킨무와 음료는 별도입니다.</p></div></details><details><summary>단체 주문은 몇 개까지 되나요?</summary><div class="ans"><p>최대 500개까지 됩니다. 041-417-5957로 전화 주세요.</p></div></details><details><summary>주차는 어디에 하나요?</summary><div class="ans"><p>하나로마트 맞은편 불당파크푸르지오2단지 상가주차장을 이용해 주세요. 상가주차장 무료 이용 가능합니다.</p></div></details></div>
  </div>
 </section>
 <div class="check" aria-hidden="true"></div>
@@ -949,7 +862,7 @@ html.ym #menu .rail{background:var(--cream)}
  .store .box h3{grid-column:2;grid-row:2;font-size:clamp(34px,3.2vw,44px)}
  .store dl{grid-column:2;grid-row:3;gap:0;border-top:1px solid var(--line)}
  .store dt,.store dd{padding:18px 0;border-bottom:1px solid var(--line);font-size:19px;line-height:1.5}
- .store dt{font-size:20px}
+ .store dt{font-size:20px;padding-right:24px}
  .store .acts{grid-column:2;grid-row:4;gap:12px}
  .store .acts .btn{min-height:58px;padding:0 32px;font-size:18px}
 }
@@ -965,7 +878,9 @@ html.ym #menu .rail{background:var(--cream)}
     <dt>주소</dt><dd>충남 천안시 서북구 불당26로 122<br>3동 109호</dd>
     <dt>전화</dt><dd><a href="tel:041-417-5957">041-417-5957</a></dd>
     <dt>영업</dt><dd>매일 14:00~23:00</dd>
-    <dt>주차</dt><dd>하나로마트 맞은편<br>불당파크푸르지오2단지 상가주차장</dd>
+    <dt>라스트오더</dt><dd>마감 전 주문은 전화로 확인해 주세요</dd>
+    <dt class="sys">휴무</dt><dd>매일 14:00~23:00 영업, 임시 휴무 시 네이버 플레이스에 공지</dd>
+    <dt>주차</dt><dd>하나로마트 맞은편<br>불당파크푸르지오2단지 상가주차장<br><b>상가주차장 무료 이용 가능</b></dd>
    </dl>
    <div class="acts"><a class="btn r" href="tel:041-417-5957">불당본점 전화주문</a><a class="btn o" href="https://naver.me/FFqd7lYw" target="_blank" rel="noopener">네이버 지도</a></div>
   </div>
@@ -992,7 +907,7 @@ html.ym #menu .rail{background:var(--cream)}
 .menu .ride{margin-top:22px;font:400 20px/1.3 var(--t);color:var(--red)}
 .menu .ride span{display:inline-block;margin-left:6px;font:700 13px/1 Pretendard,sans-serif;color:var(--sub)}
 .menu .rail{position:relative;margin:10px calc(var(--pad) * -1) 0}
-.menu .grid.train{display:flex;align-items:flex-end;gap:22px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);
+.menu .grid.train{display:flex;align-items:flex-end;gap:22px;
  padding:22px var(--pad) 46px;margin:0;scrollbar-width:none;
  background:linear-gradient(#2B1A14,#2B1A14) 0 calc(100% - 20px)/100% 5px no-repeat,
   repeating-linear-gradient(90deg,#B98E6A 0 12px,transparent 12px 30px) 0 calc(100% - 8px)/100% 14px no-repeat}
@@ -1131,7 +1046,14 @@ html.ym .train .card::before,html.ym .train .card::after{display:none}
 html.ym .train .card .phw,html.ym .train .card .dot{display:block;width:100%;background:none;height:auto;aspect-ratio:auto;overflow:visible}
 html.ym .train .card .ph,html.ym .train .card.big .dot .ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
 html.ym .train .card b{font:400 14px/1.3 var(--t);word-break:keep-all}
-html.ym .train .card small,html.ym .train .card .ds,html.ym .train .card .p,html.ym .train .card q,html.ym .train .card .pr,html.ym .train .card .bd,html.ym .train .card .sk{display:none}
+html.ym .train .card small,html.ym .train .card .ds,html.ym .train .card q,html.ym .train .card .pr,html.ym .train .card .bd,html.ym .train .card .sk{display:none}
+/* 카드에 메뉴명과 가격을 바로 표시 (가격은 줄마다 아래쪽에 맞춤) */
+html.ym .train .card{grid-template-rows:auto 1fr auto;align-content:stretch}
+html.ym .train .card .p{display:block;margin:0;padding:0;font:700 18px/1.1 var(--n);color:var(--red)}
+html.ym .train .card .p span{font:400 13px/1 var(--t)}
+html.ym .train .card.sel .p{color:#fff}
+/* 세트 카드: 딥소스 4종은 사진 네 장을 한 칸에 */
+html.ym .train .card .phw.four,html.ym .ydetail .card .phw.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-width:520px}
 html.ym .train .card.skewer::before{content:"";display:block;width:100%;height:auto;aspect-ratio:1;border-radius:12px;background:#FFF1E0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%23FFF1E0'/%3E%3Cg transform='rotate(-35 60 60)'%3E%3Crect x='14' y='57' width='96' height='6' rx='3' fill='%23B98E6A'/%3E%3Crect x='26' y='44' width='22' height='32' rx='10' fill='%23D9480F' stroke='%232B1A14' stroke-width='3'/%3E%3Crect x='51' y='44' width='22' height='32' rx='10' fill='%23E8590C' stroke='%232B1A14' stroke-width='3'/%3E%3Crect x='76' y='44' width='22' height='32' rx='10' fill='%23D9480F' stroke='%232B1A14' stroke-width='3'/%3E%3Cpath d='M30 50h14M55 50h14M80 50h14' stroke='%23fff' stroke-opacity='.6' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") center/cover;position:static;left:auto;right:auto;bottom:auto}
 html.ym .train .card.skewer{background:#fff}
 html.ym .train .card:hover{background:#FFF0EC}
@@ -1152,15 +1074,6 @@ html.ym .ydetail .pr{justify-self:start}
 html.ym .ydetail .sk{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}
 html.ym .ydetail .sk li{display:flex;justify-content:space-between;font:400 18px/1.3 var(--t);padding-bottom:8px;border-bottom:2px dashed #F2C9C3}
 html.ym .ydetail .sk em{font:700 20px var(--n);color:var(--red);font-style:normal}
-html.ym .ydetail .ysize{margin-top:16px;padding-top:16px;border-top:2px dashed #F2C9C3}
-html.ym .ydetail .ysize h3{font:400 20px var(--t);color:var(--red);margin:0 0 10px}
-html.ym .ydetail .ysize ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-html.ym .ydetail .ysize li{display:grid;justify-items:center;gap:3px;padding:12px 4px;border-radius:18px;box-shadow:inset 0 0 0 2.5px var(--red);text-align:center}
-html.ym .ydetail .ysize li b{font:400 17px var(--t)}.html.ym .ydetail .ysize li span{font-size:13px}
-html.ym .ydetail .ysize li em{font:700 16px var(--n);color:var(--red);font-style:normal}
-html.ym .ydetail .ysize li.hot{background:var(--red);color:#fff}html.ym .ydetail .ysize li.hot em{color:#fff}
-html.ym .ydetail .ysize .note{font-size:13px;color:var(--sub);margin-top:8px}
-html.ym .menu .size{display:none}
 @media(min-width:900px){
  html.ym .menu .rail{margin:20px 0 0;padding:40px 36px 44px;border-radius:44px}
  html.ym .menu .grid.train{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
@@ -1198,14 +1111,14 @@ html[data-pg="brand"] .pgsw a[data-go="brand"],html[data-pg="menu"] .pgsw a[data
 </style>
 <style>
 /* 양 고르기: 4칸 (한마리·한마리반·두마리·닭새우콤보) */
-.size ol,html.ym .ydetail .ysize ol{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(min-width:700px){.size ol,html.ym .ydetail .ysize ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.size li .save,html.ym .ydetail .ysize li .save{font:400 13px/1.25 var(--t);font-style:normal;color:#fff;background:var(--ink);border-radius:999px;padding:5px 10px;margin-top:4px}
-.size li span,html.ym .ydetail .ysize li span{line-height:1.3}
-html.ym .ydetail .ysize li.set,.size li.set{background:#FFF1EF}
-.size li .fc,html.ym .ydetail .ysize li .fc{font:400 14px/1.2 var(--t);color:var(--ink)}.size li.hot .fc,html.ym .ydetail .ysize li.hot .fc{color:#fff}
-.size li .tg,html.ym .ydetail .ysize li .tg{font:400 12px/1.2 var(--t);font-style:normal;color:var(--sub);padding:3px 9px;border-radius:999px;background:#F6EDEA}
-.size li .tg.best,html.ym .ydetail .ysize li .tg.best{background:var(--yel);color:var(--ink);font:700 12px/1.2 var(--n);letter-spacing:.06em}
+.size ol{list-style:none;padding:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){.size ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.size li span{line-height:1.3}
+.size li.set{background:#FFF1EF}
+.size li em{font-size:22px}
+.size li .fc{font:400 14px/1.2 var(--t);color:var(--ink)}.size li.hot .fc{color:#fff}
+.size li .tg{font:400 12px/1.2 var(--t);font-style:normal;color:var(--sub);padding:3px 9px;border-radius:999px;background:#F6EDEA}
+.size li .tg.best{background:var(--yel);color:var(--ink);font:700 12px/1.2 var(--n);letter-spacing:.06em}
 </style>
 <style>
 /* 음식 사진이 잘리지 않게: 정사각 원본을 그대로 */
@@ -1389,8 +1302,6 @@ html.ym[data-lang=fil] .ydetail .fl::before{content:"Pumili ng flavor · walang 
     const i=document.createElement('i'); i.style.left=x+'px'; i.style.top=y+'px'; box.appendChild(i); } };
   draw(); if(window.ResizeObserver) new ResizeObserver(draw).observe(el); };
  document.querySelectorAll('.hero .price,.ft .bye').forEach(el=>bulbs(el,8,17));
- /* 메뉴 기차: PC 화살표로 옆으로 넘기기 */
- { const tr=document.getElementById('mgrid'); document.querySelectorAll('.menu .tn').forEach(b=>b.addEventListener('click',()=>tr.scrollBy({left:(b.classList.contains('next')?1:-1)*tr.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))); }
  /* 터치 화면에서도 누르는 동안 :active 효과가 보이게 */
  addEventListener('touchstart',()=>{},{passive:true});
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1409,7 +1320,7 @@ html.ym[data-lang=fil] .ydetail .fl::before{content:"Pumili ng flavor · walang 
 <script>
 /* 메뉴판: STEP 1 메뉴 고르기 → STEP 2 자세히 보기 */
 {
- const grid=document.getElementById('mgrid'), rail=grid&&grid.closest('.rail'), sizeBox=document.querySelector('.menu .size');
+ const grid=document.getElementById('mgrid'), rail=grid&&grid.closest('.rail');
  if(grid&&rail){
   document.documentElement.classList.add('ym');
   const h1=document.createElement('p'); h1.className='step'; h1.innerHTML='<em>STEP 1.</em>메뉴 고르기'; rail.prepend(h1);
@@ -1418,7 +1329,7 @@ html.ym[data-lang=fil] .ydetail .fl::before{content:"Pumili ng flavor · walang 
   const pick=c=>{ cards.forEach(x=>{ x.classList.toggle('sel',x===c); x.setAttribute('aria-pressed',x===c?'true':'false'); });
    const k=c.cloneNode(true); k.classList.remove('sel'); k.removeAttribute('role'); k.removeAttribute('tabindex'); k.removeAttribute('aria-pressed'); k.querySelectorAll('img').forEach(i=>i.loading='eager');
    det.innerHTML=''; det.appendChild(k);
-   if((c.dataset.k==='g'||c.querySelector('img[src*="m-combo"]'))&&sizeBox){ const z=document.createElement('div'); z.className='ysize'; z.innerHTML='<h3>양 고르기</h3>'; z.appendChild(sizeBox.querySelector('ol').cloneNode(true)); const n=sizeBox.querySelector('.note'); if(n) z.appendChild(n.cloneNode(true)); det.appendChild(z); } if(window.mmI18nRefresh) mmI18nRefresh(det); };
+   if(window.mmI18nRefresh) mmI18nRefresh(det); };
   cards.forEach(c=>{ c.setAttribute('role','button'); c.setAttribute('tabindex','0'); const b=c.querySelector('b'); if(b) c.setAttribute('aria-label',(b.childNodes[0]||b).textContent.trim()+' 자세히 보기');
    c.addEventListener('click',()=>{ pick(c); if(innerWidth<900) wrap.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); });
    c.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); c.click(); } }); });
@@ -1435,9 +1346,12 @@ html.ym[data-lang=fil] .ydetail .fl::before{content:"Pumili ng flavor · walang 
   document.querySelectorAll('.pgsw a').forEach(a=>a.setAttribute('aria-current',a.dataset.go===pg?'page':'false'));
   if(el) requestAnimationFrame(()=>el.scrollIntoView({behavior:'auto'})); else scrollTo(0,0);
   dispatchEvent(new Event('scroll')); };
- mmGo(html.dataset.pg||'brand');
+ /* 주소 끝에 #menu 같은 표시가 있으면 그 자리에서 시작 */
+ { const el=location.hash.length>1&&document.getElementById(location.hash.slice(1)), p=el&&el.closest('.pg');
+   mmGo(p?p.dataset.pg:html.dataset.pg||'brand',p&&el.id!=='top'?el:null); }
  document.addEventListener('click',e=>{
-  const a=e.target.closest('a[href^="#"]'); if(!a||a.closest('.gate')||a.closest('.hd .logo')) return;
+  const a=e.target.closest('a[href^="#"]'); if(!a) return;
+  if(a.closest('.hd .logo')){ e.preventDefault(); mmGo('brand'); return; }
   if(a.dataset.go){ e.preventDefault(); mmGo(a.dataset.go); return; }
   const id=a.getAttribute('href').slice(1);
   if(id==='top'){ e.preventDefault(); scrollTo({top:0,behavior:reduce?'auto':'smooth'}); return; }
@@ -1558,13 +1472,13 @@ if(location.hostname.replace('www.','')==='mari-mari.co.kr'){
   if(u.startsWith('tel:')) log('전화클릭', a.closest('.mbar')?'아래 고정버튼':a.closest('.hd')?'맨위 버튼':a.closest('.quick')?'PC 옆버튼':a.closest('.group')?'단체주문':a.closest('.store')?'매장안내':a.closest('#pg-brand')?'브랜드 첫화면':'맨아래 정보');
   else if(u.includes('instagram.com/reel')) log('인스타클릭','릴스');
   else if(u.includes('instagram.com')) log('인스타클릭','계정');
-  else if(u.includes('naver.me')) log('네이버클릭', a.closest('.gate')?'이벤트 입장권':'지도');
+  else if(u.includes('naver.me')) log('네이버클릭', a.closest('.hero')?'이벤트 입장권':'지도');
   else if(u.startsWith('#')){ jumped=true; if(a.classList.contains('skip')) log('소스장면','메뉴판 바로보기 누름'); }
  },true);
  const seen=()=>{ if(document.documentElement.dataset.pg==='menu') log1('화면','메뉴 화면 열기'); };
  new MutationObserver(()=>{ jumped=false; seen(); }).observe(document.documentElement,{attributes:true,attributeFilter:['data-pg']}); s.addEventListener('load',seen);
  const pour=document.getElementById('pour');
- pour&&addEventListener('scroll',()=>{ if(jumped) return; const r=pour.getBoundingClientRect(); if(r.height&&r.bottom<innerHeight*1.15&&r.bottom>innerHeight*.5) log1('소스장면','끝까지 봄'); },{passive:true});
+ pour&&addEventListener('scroll',()=>{ if(jumped) return; if(pour.dataset.done) log1('소스장면','끝까지 봄'); },{passive:true});
 }
 </script>
 </body>
