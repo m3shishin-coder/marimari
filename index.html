@@ -113,7 +113,8 @@ a{color:inherit;text-decoration:none}img,svg{display:block}
 .ft .bye{position:relative;display:inline-block;margin:0 0 34px 10px;padding:14px 28px;border-radius:999px;background:#fff;color:var(--red);font:400 clamp(22px,5vw,30px)/1 var(--t)}
 @media(prefers-reduced-motion:reduce){.bl i{animation:none}}
 </style>
-<link rel="preload" as="image" href="v/eat-wide.jpg">
+<link rel="preload" as="image" href="v/eat-tall.jpg" media="(max-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="v/eat-wide.jpg" media="(min-aspect-ratio: 1/1)">
 <style>
 /* 아기자기 놀이공원 소품 (움직임 없음) */
 .flags::before{content:"";position:absolute;left:0;right:0;top:0;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 44'%3E%3Cpath d='M0 6Q60 38 120 6' fill='none' stroke='%232B1A14' stroke-width='1.6'/%3E%3Cpath d='M8 10.6L32 15.6L18 38Z' fill='%23D60D0F' stroke='%232B1A14' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M48 20.6L72 20.6L60 43Z' fill='%23FFC83D' stroke='%232B1A14' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M88 15.6L112 10.6L102 38Z' fill='%23fff' stroke='%232B1A14' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/120px 44px repeat-x;pointer-events:none}
@@ -144,6 +145,87 @@ a{color:inherit;text-decoration:none}img,svg{display:block}
 </style>
 </head>
 <body>
+<!-- 인트로: 화면 가득 드라마 영상 + 반원 두 개 (신사우물갈비 첫 화면과 같은 방식). 화면을 덮거나 붙잡지 않고 페이지 맨 위 한 화면을 차지해, 그냥 스크롤해도 아래로 넘어감 -->
+<style>
+.gate{position:relative;height:100vh;height:100svh;z-index:60;background:#000;overflow:hidden;transition:opacity .3s ease-in}
+.gate video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gate::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.22);pointer-events:none}
+.gate .disc{position:absolute;z-index:2;--d:min(90vw,46vh);width:var(--d);aspect-ratio:1;border-radius:50%;background:rgba(214,13,15,.6);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);color:#fff;display:flex;flex-direction:column;justify-content:center;transition:transform .3s cubic-bezier(.2,.7,.2,1),background-color .2s}
+.gate .disc b{text-shadow:0 1px 10px rgba(0,0,0,.35);font:400 max(28px,calc(var(--d) * .092))/1.12 var(--t);white-space:nowrap}
+.gate .disc small{display:flex;align-items:center;gap:6px;font:700 max(15px,calc(var(--d) * .034)) Pretendard,sans-serif;margin-top:12px}
+.gate .disc svg{width:.8em;height:.8em}
+.gate .l{left:calc(var(--d) / -2);top:30%;transform:translateY(-50%);padding-left:calc(var(--d) * .56)}
+.gate .r{right:calc(var(--d) / -2);top:72%;transform:translateY(-50%);padding-left:calc(var(--d) * .075)}
+@media (hover:hover) and (pointer:fine){.gate .disc:hover,.gate .disc:focus-visible{z-index:3;transform:translateY(-50%) scale(1.32);background:rgba(214,13,15,.72)}}
+.gate .disc:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.gate .bar{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 0 18px;color:#fff}
+.gate .mark{display:grid;line-height:1;text-shadow:0 1px 10px rgba(0,0,0,.6)}.gate .mark span{font:700 20px/1 var(--n);letter-spacing:.03em}.gate .mark small{font:400 14px/1.3 var(--t)}
+.gate .skip,.gate .snd{min-height:44px;padding:0 16px;border-radius:999px;cursor:pointer;font:700 14px Pretendard,sans-serif}
+.gate .skip{background:#fff;color:var(--red);border:0}
+.gate .snd{position:absolute;z-index:3;left:18px;bottom:calc(18px + env(safe-area-inset-bottom));background:rgba(0,0,0,.55);color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+.gate .skip:focus-visible,.gate .snd:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.gate.open{opacity:0}.gate.open .l{transform:translate(-100%,-50%)}.gate.open .r{transform:translate(100%,-50%)}
+@media(min-width:900px) and (min-aspect-ratio:1/1){.gate .disc{--d:min(74vh,46vw)}.gate .l,.gate .r{top:50%}.gate .l{padding-left:calc(var(--d) * .6)}.gate .bar{padding:22px 28px 0 34px}.gate .snd{left:34px;bottom:28px}}
+
+/* 놀이공원 입구: 줄무늬 천막, 전구 간판, 입장권, 색종이 */
+.gate .awn{position:absolute;z-index:4;top:0;left:0;right:0;height:var(--ah);pointer-events:none;--ah:34px;--sw:44px;--q:calc(var(--sw) / 4);
+ background:radial-gradient(circle var(--q) at 25% 0,var(--red) 96%,transparent 100%) 0 100%/var(--sw) var(--q) repeat-x,
+  radial-gradient(circle var(--q) at 75% 0,#fff 96%,transparent 100%) 0 100%/var(--sw) var(--q) repeat-x,
+  repeating-linear-gradient(90deg,var(--red) 0 calc(var(--sw) / 2),#fff calc(var(--sw) / 2) var(--sw)) 0 0/100% calc(100% - var(--q)) no-repeat;
+ filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.gate .bar{top:34px}
+@media(min-width:900px) and (min-aspect-ratio:1/1){.gate .bar{top:48px}}
+.gate .bulbs{position:absolute;inset:-7px;pointer-events:none}
+.gate .bulbs i{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#FFE7A0;box-shadow:0 0 6px 2px rgba(255,200,61,.85);transform:rotate(var(--a)) translateY(calc(var(--d) / -2 - 7px));animation:bulb 1s steps(1) 3}
+.gate .bulbs i:nth-child(odd){animation-delay:.5s}
+@keyframes bulb{50%{background:#8a6a2a;box-shadow:none}}
+.gate .ticket{position:relative;white-space:nowrap;min-height:46px;padding:0 22px;border:0;cursor:pointer;color:#fff;background:var(--yel);color:var(--ink);font:400 16px/1 var(--t);display:flex;align-items:center;gap:10px;
+ -webkit-mask:radial-gradient(circle 8px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 8px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat}
+.gate .ticket small{font:700 12px/1 var(--n);letter-spacing:.12em;padding-left:10px;border-left:2px dashed rgba(43,26,20,.45)}
+.gate .ticket:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cft{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+.cft i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:cft 1.4s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes cft{to{transform:translate(var(--x),calc(100vh + 40px)) rotate(var(--r));opacity:.9}}
+@media(min-width:900px) and (min-aspect-ratio:1/1){.gate .awn{--ah:48px;--sw:64px}.gate .bulbs i{width:12px;height:12px;margin:-6px}.gate .ticket{min-height:52px;font-size:18px;padding:0 26px}}
+@media(prefers-reduced-motion:reduce){.gate .bulbs i{animation:none}}
+</style>
+<div class="gate" id="gate" role="region" aria-label="마리마리닭강정 인트로 영상">
+ <video id="gv" muted loop playsinline preload="auto" data-wide="v/eat-wide.mp4" data-wide-poster="v/eat-wide.jpg" data-tall="v/eat-tall.mp4" data-tall-poster="v/eat-tall.jpg" aria-label="마리마리닭강정 메뉴를 젓가락으로 집어 들고, 치즈가 쭉 늘어나는 장면"></video>
+ <a class="disc l" href="#brand"><b>브랜드<br>소개</b><small>바로가기 <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></small></a>
+ <a class="disc r" href="#menu"><b>메뉴/<br>매장안내</b><small>바로가기 <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></small></a>
+ <div class="awn" aria-hidden="true"></div>
+ <div class="langbar" role="group" aria-label="Language"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg><ul><li><button type="button" data-l="ko" data-s="한" lang="ko"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><g transform="translate(15 10)"><circle r="5" fill="#CD2E3A"/><path d="M-5 0a5 5 0 0 0 10 0a2.5 2.5 0 0 0-5 0a2.5 2.5 0 0 1-5 0z" fill="#0047A0" transform="rotate(33.7)"/></g><g fill="#000"><g transform="translate(15 10) rotate(-56.3) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="5" height=".8"/><rect x="-2.5" y="-.4" width="5" height=".8"/><rect x="-2.5" y=".8" width="5" height=".8"/></g><g transform="translate(15 10) rotate(56.3) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="5" height=".8"/><rect x="-2.5" y="-.4" width="2.2" height=".8"/><rect x=".3" y="-.4" width="2.2" height=".8"/><rect x="-2.5" y=".8" width="5" height=".8"/></g><g transform="translate(15 10) rotate(123.7) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="2.2" height=".8"/><rect x=".3" y="-1.6" width="2.2" height=".8"/><rect x="-2.5" y="-.4" width="5" height=".8"/><rect x="-2.5" y=".8" width="2.2" height=".8"/><rect x=".3" y=".8" width="2.2" height=".8"/></g><g transform="translate(15 10) rotate(-123.7) translate(0 -8.5)"><rect x="-2.5" y="-1.6" width="2.2" height=".8"/><rect x=".3" y="-1.6" width="2.2" height=".8"/><rect x="-2.5" y="-.4" width="2.2" height=".8"/><rect x=".3" y="-.4" width="2.2" height=".8"/><rect x="-2.5" y=".8" width="2.2" height=".8"/><rect x=".3" y=".8" width="2.2" height=".8"/></g></g></svg><span>한국어</span></button></li><li><button type="button" data-l="en" data-s="EN" lang="en"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#B22234"/><rect y="3.077" width="30" height="1.538" fill="#B22234"/><rect y="6.154" width="30" height="1.538" fill="#B22234"/><rect y="9.231" width="30" height="1.538" fill="#B22234"/><rect y="12.308" width="30" height="1.538" fill="#B22234"/><rect y="15.385" width="30" height="1.538" fill="#B22234"/><rect y="18.462" width="30" height="1.538" fill="#B22234"/><rect width="13" height="10.769" fill="#3C3B6E"/><circle cx="1.2" cy="1.1" r=".38" fill="#fff"/><circle cx="3.4" cy="1.1" r=".38" fill="#fff"/><circle cx="5.6" cy="1.1" r=".38" fill="#fff"/><circle cx="7.8" cy="1.1" r=".38" fill="#fff"/><circle cx="10.0" cy="1.1" r=".38" fill="#fff"/><circle cx="12.2" cy="1.1" r=".38" fill="#fff"/><circle cx="2.3" cy="2.3" r=".38" fill="#fff"/><circle cx="4.5" cy="2.3" r=".38" fill="#fff"/><circle cx="6.7" cy="2.3" r=".38" fill="#fff"/><circle cx="8.9" cy="2.3" r=".38" fill="#fff"/><circle cx="11.1" cy="2.3" r=".38" fill="#fff"/><circle cx="1.2" cy="3.5" r=".38" fill="#fff"/><circle cx="3.4" cy="3.5" r=".38" fill="#fff"/><circle cx="5.6" cy="3.5" r=".38" fill="#fff"/><circle cx="7.8" cy="3.5" r=".38" fill="#fff"/><circle cx="10.0" cy="3.5" r=".38" fill="#fff"/><circle cx="12.2" cy="3.5" r=".38" fill="#fff"/><circle cx="2.3" cy="4.7" r=".38" fill="#fff"/><circle cx="4.5" cy="4.7" r=".38" fill="#fff"/><circle cx="6.7" cy="4.7" r=".38" fill="#fff"/><circle cx="8.9" cy="4.7" r=".38" fill="#fff"/><circle cx="11.1" cy="4.7" r=".38" fill="#fff"/><circle cx="1.2" cy="5.9" r=".38" fill="#fff"/><circle cx="3.4" cy="5.9" r=".38" fill="#fff"/><circle cx="5.6" cy="5.9" r=".38" fill="#fff"/><circle cx="7.8" cy="5.9" r=".38" fill="#fff"/><circle cx="10.0" cy="5.9" r=".38" fill="#fff"/><circle cx="12.2" cy="5.9" r=".38" fill="#fff"/><circle cx="2.3" cy="7.1" r=".38" fill="#fff"/><circle cx="4.5" cy="7.1" r=".38" fill="#fff"/><circle cx="6.7" cy="7.1" r=".38" fill="#fff"/><circle cx="8.9" cy="7.1" r=".38" fill="#fff"/><circle cx="11.1" cy="7.1" r=".38" fill="#fff"/><circle cx="1.2" cy="8.3" r=".38" fill="#fff"/><circle cx="3.4" cy="8.3" r=".38" fill="#fff"/><circle cx="5.6" cy="8.3" r=".38" fill="#fff"/><circle cx="7.8" cy="8.3" r=".38" fill="#fff"/><circle cx="10.0" cy="8.3" r=".38" fill="#fff"/><circle cx="12.2" cy="8.3" r=".38" fill="#fff"/><circle cx="2.3" cy="9.5" r=".38" fill="#fff"/><circle cx="4.5" cy="9.5" r=".38" fill="#fff"/><circle cx="6.7" cy="9.5" r=".38" fill="#fff"/><circle cx="8.9" cy="9.5" r=".38" fill="#fff"/><circle cx="11.1" cy="9.5" r=".38" fill="#fff"/><circle cx="1.2" cy="10.7" r=".38" fill="#fff"/><circle cx="3.4" cy="10.7" r=".38" fill="#fff"/><circle cx="5.6" cy="10.7" r=".38" fill="#fff"/><circle cx="7.8" cy="10.7" r=".38" fill="#fff"/><circle cx="10.0" cy="10.7" r=".38" fill="#fff"/><circle cx="12.2" cy="10.7" r=".38" fill="#fff"/></svg><span>English</span></button></li><li><button type="button" data-l="zh" data-s="中" lang="zh-Hans"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#EE1C25"/><path d="M5.00 2.00 L5.67 4.07 L7.85 4.07 L6.09 5.35 L6.76 7.43 L5.00 6.15 L3.24 7.43 L3.91 5.35 L2.15 4.07 L4.33 4.07Z" fill="#FFFF00"/><path d="M10.39 1.08 L10.33 1.80 L11.00 2.09 L10.29 2.25 L10.22 2.97 L9.85 2.35 L9.14 2.52 L9.62 1.97 L9.25 1.34 L9.91 1.63Z" fill="#FFFF00"/><path d="M12.71 3.29 L12.38 3.94 L12.89 4.45 L12.17 4.34 L11.84 4.99 L11.73 4.27 L11.01 4.16 L11.66 3.83 L11.55 3.11 L12.06 3.62Z" fill="#FFFF00"/><path d="M12.94 6.66 L12.37 7.11 L12.62 7.79 L12.01 7.38 L11.44 7.83 L11.64 7.13 L11.04 6.72 L11.76 6.70 L11.97 6.00 L12.21 6.68Z" fill="#FFFF00"/><path d="M10.34 8.06 L10.32 8.79 L11.00 9.03 L10.30 9.24 L10.28 9.96 L9.87 9.36 L9.17 9.56 L9.62 8.99 L9.21 8.38 L9.89 8.63Z" fill="#FFFF00"/></svg><span>中文</span></button></li><li><button type="button" data-l="vi" data-s="VI" lang="vi"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#DA251D"/><path d="M15.00 4.60 L16.35 8.75 L20.71 8.75 L17.18 11.31 L18.53 15.45 L15.00 12.89 L11.47 15.45 L12.82 11.31 L9.29 8.75 L13.65 8.75Z" fill="#FFFF00"/></svg><span>Tiếng Việt</span></button></li><li><button type="button" data-l="th" data-s="TH" lang="th"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#A51931"/><rect y="3.33" width="30" height="13.34" fill="#F4F5F8"/><rect y="6.67" width="30" height="6.66" fill="#2D2A4A"/></svg><span>ไทย</span></button></li><li><button type="button" data-l="uz" data-s="UZ" lang="uz"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#1EB53A"/><rect width="30" height="13.6" fill="#CE1126"/><rect width="30" height="13.1" fill="#fff"/><rect width="30" height="6.9" fill="#CE1126"/><rect width="30" height="6.4" fill="#0099B5"/><circle cx="4.6" cy="3.2" r="2.1" fill="#fff"/><circle cx="5.4" cy="3.2" r="1.8" fill="#0099B5"/><circle cx="8.3" cy="4.6" r=".45" fill="#fff"/><circle cx="9.7" cy="4.6" r=".45" fill="#fff"/><circle cx="11.1" cy="4.6" r=".45" fill="#fff"/><circle cx="9.7" cy="3.2" r=".45" fill="#fff"/><circle cx="11.1" cy="3.2" r=".45" fill="#fff"/><circle cx="11.1" cy="1.8" r=".45" fill="#fff"/></svg><span>Oʻzbekcha</span></button></li><li><button type="button" data-l="fil" data-s="PH" lang="fil"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="10" fill="#0038A8"/><rect y="10" width="30" height="10" fill="#CE1126"/><path d="M0 0L17.32 10L0 20Z" fill="#fff"/><circle cx="5.8" cy="10" r="2.1" fill="#FCD116"/><circle cx="1.7" cy="2.7" r=".75" fill="#FCD116"/><circle cx="1.7" cy="17.3" r=".75" fill="#FCD116"/><circle cx="14.2" cy="10" r=".75" fill="#FCD116"/></svg><span>Filipino</span></button></li></ul></div>
+ <div class="bar"><span class="mark"><span>MARI MARI</span><small>닭강정</small></span><a class="ticket" id="naver" href="https://naver.me/FFqd7lYw" target="_blank" rel="noopener">이벤트 입장권<small>NAVER PLACE</small></a></div>
+</div>
+<noscript><style>.gate{display:none!important}</style></noscript>
+<script>
+{
+ const gate=document.getElementById('gate'), gv=document.getElementById('gv');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const wide=matchMedia('(min-aspect-ratio: 1/1)').matches;
+ gv.poster=wide?gv.dataset.widePoster:gv.dataset.tallPoster;
+ if(!reduce) gv.src=wide?gv.dataset.wide:gv.dataset.tall;
+ /* 영상은 화면에 보일 때만 재생. 아래쪽 음식 영상(hero-v)도 보일 때 불러와서 첫 화면 영상이 먼저 받아짐 */
+ window.mmSeen=v=>{ if(reduce) return; if(!window.IntersectionObserver){ v.play().catch(()=>{}); return; }
+  new IntersectionObserver(es=>{ if(es[es.length-1].isIntersecting) v.play().catch(()=>{}); else v.pause(); }).observe(v); };
+ mmSeen(gv);
+ gate.querySelectorAll('.disc').forEach(d=>{ const w=document.createElement('span'); w.className='bulbs'; w.setAttribute('aria-hidden','true');
+   for(let k=0;k<28;k++){ const i=document.createElement('i'); i.style.setProperty('--a',(k*360/28)+'deg'); w.appendChild(i); } d.appendChild(w); });
+ const party=()=>{ if(reduce) return; const c=document.createElement('div'); c.className='cft'; const cols=['#D60D0F','#FFC83D','#fff','#D60D0F','#2B1A14'];
+   for(let k=0;k<70;k++){ const i=document.createElement('i'); i.style.left=Math.random()*100+'vw'; i.style.background=cols[k%5];
+     i.style.setProperty('--x',(Math.random()*160-80)+'px'); i.style.setProperty('--r',(Math.random()*900-450)+'deg'); i.style.animationDelay=(Math.random()*.35)+'s'; c.appendChild(i); }
+   document.body.appendChild(c); setTimeout(()=>c.remove(),2000); };
+ /* 원을 누르면 색종이와 함께 열리고, 인트로 바로 아래의 해당 화면으로 내려감 */
+ const enter=target=>{
+  party();
+  const after=()=>{ mmGo(target==='#menu'?'menu':'brand'); gate.classList.remove('open'); };
+  if(reduce) return after();
+  gate.classList.add('open'); setTimeout(after,320);
+ };
+ gate.querySelectorAll('.disc').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); enter(a.getAttribute('href')); }));
+}
+</script>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
   <symbol id="mari" viewBox="0 0 240 250">
@@ -228,8 +310,8 @@ a{color:inherit;text-decoration:none}img,svg{display:block}
 <section class="hero" id="top">
  <div class="w">
   <div class="art">
-   <video id="hero-v" src="v/eat-wide.mp4" poster="v/eat-wide.jpg" muted autoplay loop playsinline aria-label="마리마리닭강정 메뉴를 젓가락으로 집어 들고, 치즈가 쭉 늘어나는 장면"></video>
-   <script>if(matchMedia('(prefers-reduced-motion: reduce)').matches){ const v=document.getElementById('hero-v'); v.removeAttribute('autoplay'); v.pause(); }</script>
+   <video id="hero-v" src="v/eat-wide.mp4" poster="v/eat-wide.jpg" muted loop playsinline preload="none" aria-label="마리마리닭강정 메뉴를 젓가락으로 집어 들고, 치즈가 쭉 늘어나는 장면"></video>
+   <script>mmSeen(document.getElementById('hero-v'));</script>
   </div>
   <div class="txt">
    <p class="price">후라이드 한마리 500g <b>9,900</b>원</p>
@@ -1284,7 +1366,7 @@ html.ym[data-lang=fil] .ydetail .fl::before{content:"Pumili ng flavor · walang 
 <script>
 {
  const q=document.querySelector('.quick'), hero=document.getElementById('top');
- const tog=()=>q.classList.toggle('on',scrollY>hero.offsetHeight-200); addEventListener('scroll',tog,{passive:true}); tog();
+ const tog=()=>q.classList.toggle('on',hero.getBoundingClientRect().bottom<200); addEventListener('scroll',tog,{passive:true}); tog();
  const bs=[...document.querySelectorAll('.menu .tabs button')], cs=[...document.querySelectorAll('#mgrid .card')];
  for(const b of bs) b.addEventListener('click',()=>{
   for(const x of bs) x.setAttribute('aria-pressed',x===b?'true':'false');
@@ -1342,19 +1424,22 @@ html.ym[data-lang=fil] .ydetail .fl::before{content:"Pumili ng flavor · walang 
 /* 두 페이지 사이 이동: 다른 페이지 안에 있는 곳을 누르면 그 페이지를 열고 그 자리로 */
 {
  const html=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- window.mmGo=(pg,el)=>{ html.dataset.pg=pg;
+ /* 각 페이지의 시작 = 인트로 바로 아래 */
+ const start=()=>document.getElementById('gate').offsetHeight;
+ window.mmGo=(pg,el,y=start())=>{ html.dataset.pg=pg;
   document.querySelectorAll('.pgsw a').forEach(a=>a.setAttribute('aria-current',a.dataset.go===pg?'page':'false'));
-  if(el) requestAnimationFrame(()=>el.scrollIntoView({behavior:'auto'})); else scrollTo(0,0);
+  if(el) requestAnimationFrame(()=>el.scrollIntoView({behavior:'auto'})); else scrollTo(0,y);
   dispatchEvent(new Event('scroll')); };
  /* 주소 끝에 #menu 같은 표시가 있으면 그 자리에서 시작 */
  { const el=location.hash.length>1&&document.getElementById(location.hash.slice(1)), p=el&&el.closest('.pg');
-   mmGo(p?p.dataset.pg:html.dataset.pg||'brand',p&&el.id!=='top'?el:null); }
+   mmGo(p?p.dataset.pg:html.dataset.pg||'brand',p&&el.id!=='top'?el:null,0); }
  document.addEventListener('click',e=>{
-  const a=e.target.closest('a[href^="#"]'); if(!a) return;
-  if(a.closest('.hd .logo')){ e.preventDefault(); mmGo('brand'); return; }
+  const a=e.target.closest('a[href^="#"]'); if(!a||a.closest('.gate')) return;
+  /* 로고를 누르면 첫 화면(인트로)으로 */
+  if(a.closest('.hd .logo')){ e.preventDefault(); mmGo('brand',null,0); return; }
   if(a.dataset.go){ e.preventDefault(); mmGo(a.dataset.go); return; }
   const id=a.getAttribute('href').slice(1);
-  if(id==='top'){ e.preventDefault(); scrollTo({top:0,behavior:reduce?'auto':'smooth'}); return; }
+  if(id==='top'){ e.preventDefault(); scrollTo({top:start(),behavior:reduce?'auto':'smooth'}); return; }
   const el=document.getElementById(id), p=el&&el.closest('.pg');
   if(p&&p.dataset.pg!==html.dataset.pg){ e.preventDefault(); mmGo(p.dataset.pg,el); }
  });
@@ -1472,7 +1557,7 @@ if(location.hostname.replace('www.','')==='mari-mari.co.kr'){
   if(u.startsWith('tel:')) log('전화클릭', a.closest('.mbar')?'아래 고정버튼':a.closest('.hd')?'맨위 버튼':a.closest('.quick')?'PC 옆버튼':a.closest('.group')?'단체주문':a.closest('.store')?'매장안내':a.closest('#pg-brand')?'브랜드 첫화면':'맨아래 정보');
   else if(u.includes('instagram.com/reel')) log('인스타클릭','릴스');
   else if(u.includes('instagram.com')) log('인스타클릭','계정');
-  else if(u.includes('naver.me')) log('네이버클릭', a.closest('.hero')?'이벤트 입장권':'지도');
+  else if(u.includes('naver.me')) log('네이버클릭', a.closest('.gate,.hero')?'이벤트 입장권':'지도');
   else if(u.startsWith('#')){ jumped=true; if(a.classList.contains('skip')) log('소스장면','메뉴판 바로보기 누름'); }
  },true);
  const seen=()=>{ if(document.documentElement.dataset.pg==='menu') log1('화면','메뉴 화면 열기'); };
