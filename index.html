@@ -1443,7 +1443,7 @@ html.ym[data-lang=fil] .ydetail .fl::before{content:"Pumili ng flavor · walang 
    const k=c.cloneNode(true); k.classList.remove('sel'); k.removeAttribute('role'); k.removeAttribute('tabindex'); k.removeAttribute('aria-pressed'); k.querySelectorAll('img').forEach(i=>i.loading='eager');
    det.innerHTML='';
    /* 만드는 영상: 소리 없이 자동재생·반복, 화면에 보일 때만 내려받아 재생 */
-   if(k.dataset.v){ const v=document.createElement('video'), u='v/mk-'+k.dataset.v; v.className='mk'; v.muted=v.defaultMuted=v.loop=v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.setAttribute('aria-hidden','true'); v.tabIndex=-1; v.preload='none'; v.width=960; v.height=640; v.poster=u+'.jpg?v=1210'; v.src=u+'.mp4?v=1210'; k.classList.add('hasv'); k.appendChild(v);
+   if(k.dataset.v){ const v=document.createElement('video'), u='v/mk-'+k.dataset.v; v.className='mk'; v.muted=v.defaultMuted=v.loop=v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.setAttribute('aria-hidden','true'); v.tabIndex=-1; v.preload='none'; v.width=960; v.height=640; v.poster=u+'.jpg?v=1227'; v.src=u+'.mp4?v=1227'; k.classList.add('hasv'); k.appendChild(v);
     if(mkIO) mkIO.disconnect(); if(matchMedia('(prefers-reduced-motion: reduce)').matches){ v.controls=true; v.removeAttribute('aria-hidden'); v.removeAttribute('tabindex'); }
     else if(window.IntersectionObserver){ mkIO=new IntersectionObserver(es=>{ if(es[es.length-1].isIntersecting) v.play().catch(()=>{ v.controls=true; }); else v.pause(); },{threshold:.2}); mkIO.observe(v); } else v.autoplay=true; }
    det.appendChild(k);
