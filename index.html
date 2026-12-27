@@ -1171,6 +1171,30 @@ html.ym .ydetail .sk em{font:700 20px var(--n);color:var(--red);font-style:norma
 }
 </style>
 <style>
+/* 메뉴판 빈칸 없애기: 대표 메뉴(후라이드)를 크게. PC 5칸(대표 2x2), 휴대폰 3칸(대표 한 줄) */
+html.ym .menu .grid.train .card[hidden]{display:none}
+html.ym .menu .grid.train .card.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:14px;row-gap:6px;justify-items:start;align-content:stretch;text-align:left;padding:10px}
+html.ym .menu .grid.train .card.big .dot{grid-column:1;grid-row:1/-1}
+html.ym .menu .grid.train .card.big b{grid-column:2;grid-row:2;font-size:20px}
+html.ym .menu .grid.train .card.big small{display:block;margin-top:4px;font:500 13px/1.4 Pretendard,sans-serif;color:var(--sub)}
+html.ym .menu .grid.train .card.big .ds{display:block;grid-column:2;grid-row:3;margin:0;font-size:14px;line-height:1.5;color:var(--sub);word-break:keep-all}
+html.ym .menu .grid.train .card.big .p{grid-column:2;grid-row:4;font-size:28px}
+html.ym .menu .grid.train .card.big .p span{font-size:18px}
+html.ym .menu .grid.train .card.big.sel small,html.ym .menu .grid.train .card.big.sel .ds{color:#fff}
+@media(min-width:900px){
+ html.ym .menu .grid.train{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+ html.ym .menu .grid.train .card b{font-size:17px}
+ html.ym .menu .grid.train .card .p{font-size:20px}
+ html.ym .menu .grid.train .card.big{grid-column:1/span 2;grid-row:1/span 2;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:14px 14px 22px;border-radius:24px}
+ html.ym .menu .grid.train .card.big .dot{position:relative;flex:1 1 0;min-height:0}
+ html.ym .menu .grid.train .card.big .dot .phw{position:absolute;inset:0;height:100%}
+ html.ym .menu .grid.train .card.big .dot .ph{height:100%;aspect-ratio:auto;object-fit:cover;border-radius:16px}
+ html.ym .menu .grid.train .card.big b{font-size:28px}
+ html.ym .menu .grid.train .card.big .ds{font-size:16px}
+ html.ym .menu .grid.train .card.big .p{font-size:38px}
+}
+</style>
+<style>
 .card .fl{display:none}
 html.ym .ydetail .fl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;margin:6px 0 0;padding:0}
 html.ym .ydetail .fl li{display:grid;gap:4px;justify-items:center;font:400 14px/1.2 var(--t)}
